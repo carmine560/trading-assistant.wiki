@@ -218,7 +218,8 @@ window with new ones recognized in the “Rankings” window.
 
 > **Note**: Hyper SBI updates the “Rankings” window in real time, but the text
 > recognition by Tesseract is not as accurate as the scraped market data in the
-> “[Create Startup Script](#create-startup-script)” section.
+> “[Create Startup Script](README.md#create-startup-script)” section of the
+> README.md file.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -255,7 +256,8 @@ watch_tick_count = [
 
 The following `watch_active_stocks` action replaces the stocks in the
 “Watchlists” window with new ones scraped from the current market data in the
-“[Create Startup Script](#create-startup-script)” section.
+“[Create Startup Script](README.md#create-startup-script)” section of the
+README.md file.
 
 > **Note**: The free market data provided by Kabutan has a 20-minute delay.
 

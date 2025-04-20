@@ -220,7 +220,7 @@ window with new ones recognized in the “Rankings” window.
 > recognition by Tesseract is not as accurate as the scraped market data in the
 > “[Create Startup
 > Script](https://github.com/carmine560/trading-assistant#create-startup-script)”
-> section in the README.md file.
+> section in the `README.md` file.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -259,7 +259,7 @@ The following `watch_active_stocks` action replaces the stocks in the
 “Watchlists” window with new ones scraped from the current market data in the
 “[Create Startup
 Script](https://github.com/carmine560/trading-assistant#create-startup-script)”
-section in the README.md file.
+section in the `README.md` file.
 
 > **Note**: The free market data provided by Kabutan has a 20-minute delay.
 

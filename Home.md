@@ -466,9 +466,6 @@ speak_seconds_until_reopen = [
 speak_seconds_until_close = [
     # Speak seconds until the close.
     ('speak_seconds_until_time', '${Market Data:closing_time}')]
-speak_seconds_until_end = [
-    # Speak seconds until ${HYPERSBI2:end_time}.
-    ('speak_seconds_until_time', '${HYPERSBI2:end_time}')]
 
 [HYPERSBI2 Schedules]
 # Trigger the 'speak_seconds_until_open' action at 08:59:00.
@@ -477,8 +474,6 @@ speak_60_seconds_until_open = ('08:59:00', 'speak_seconds_until_open')
 speak_30_seconds_until_open = ('08:59:30', 'speak_seconds_until_open')
 # Trigger the 'speak_seconds_since_open' action at 09:01:00.
 speak_60_seconds_since_open = ('09:01:00', 'speak_seconds_since_open')
-# Trigger the 'speak_seconds_until_end' action at 09:59:00.
-speak_60_seconds_until_end = ('09:59:00', 'speak_seconds_until_end')
 # Trigger the 'speak_seconds_until_midday_break' action at 11:29:00.
 speak_60_seconds_until_midday_break = ('11:29:00',
                                        'speak_seconds_until_midday_break')

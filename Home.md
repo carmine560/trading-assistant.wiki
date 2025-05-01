@@ -357,7 +357,9 @@ input_map = {
     # Execute the 'open_close_long_position' action in the 'Open and Close Long
     # Position' section.
     'f2': 'open_close_long_position',
-    'f3': '',
+    # Execute the 'speak_cpu_utilization' action in the 'Speak CPU Utilization'
+    # section.
+    'f3': 'speak_cpu_utilization',
     # The F4 key is used to close a window.
     'f4': '',
     # Execute the 'show_hide_watchlists' action below.

@@ -372,23 +372,32 @@ input_map = {
     # The F9 key is used for manual recording in the 'Start and Stop Manual
     # Recording' section.
     'f9': '',
-    # Execute the 'speak_cpu_utilization' action in the 'Speak CPU Utilization'
-    # section.
-    'f10': 'speak_cpu_utilization',
     # Execute the 'toggle_indicator' action below.
-    'f11': 'toggle_indicator',
-    # Execute the 'update_chart' action below.
-    'f12': 'update_chart'}
+    'f10': 'toggle_indicator',
+    # Execute the 'decrease_chart_time_frame' action below.
+    'f11': 'decrease_chart_time_frame',
+    # Execute the 'increase_chart_time_frame' action below.
+    'f12': 'increase_chart_time_frame'}
 
 [HYPERSBI2 Actions]
 show_hide_watchlists = [
     ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
 toggle_indicator = [
     ('toggle_indicator',)]           # Toggle the indicator.
-update_chart = [
+decrease_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window', '個別チャート\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
-    ('click', '1862, 48'),           # Click the 'Update' button.
+    ('right_click', '1121, 76'),     # Focus on the time frame drop-down menu.
+    ('press_key', 'up'),             # Decrease the chart time frame.
+    # Show the 'Summary' window.
+    ('show_window', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    # Return the mouse pointer to its previous position.
+    ('back_to',)]
+increase_chart_time_frame = [
+    # Show the 'Chart' window.
+    ('show_window', '個別チャート\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    ('right_click', '1121, 76'),     # Focus on the time frame drop-down menu.
+    ('press_key', 'down'),           # Increase the chart time frame.
     # Show the 'Summary' window.
     ('show_window', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
     # Return the mouse pointer to its previous position.

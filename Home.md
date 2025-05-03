@@ -418,9 +418,15 @@ start_manual_recording = [
         ('sleep', '2'),
         ('is_recording', 'False', [
             ('speak_text', 'Not recording.')])])]
-create_pre_trading_chapter = [
-    # Write a chapter section for FFmpeg metadata.
-    ('write_chapter', 'Pre-trading', 'Pre-market')]
+create_opening_chapter = [
+    # Write the 'Opening' chapter section for FFmpeg metadata.
+    ('write_chapter', 'Opening', 'Pre-market')]
+create_midday_break_chapter = [
+    # Write the 'Midday Break' chapter section for FFmpeg metadata.
+    ('write_chapter', 'Midday Break')]
+create_reopening_chapter = [
+    # Write the 'Reopening' chapter section for FFmpeg metadata.
+    ('write_chapter', 'Reopening')]
 stop_manual_recording = [
     # Stop a recording if one is currently in progress.
     ('is_recording', 'True', [
@@ -429,9 +435,15 @@ stop_manual_recording = [
 [HYPERSBI2 Schedules]
 # Trigger the 'start_manual_recording' action at 08:50:00.
 start_trading_recording = ('08:50:00', 'start_manual_recording')
-# Trigger the 'create_pre_trading_chapter' action at the open.
-start_pre_trading_chapter = ('${Market Data:opening_time}',
-                             'create_pre_trading_chapter')
+# Trigger the 'create_opening_chapter' action at the open.
+start_opening_chapter = ('${Market Data:opening_time}',
+                         'create_opening_chapter')
+# Trigger the 'create_midday_break_chapter' action at the open.
+start_midday_break_chapter = ('${Market Data:midday_break_time}',
+                              'create_midday_break_chapter')
+# Trigger the 'create_reopening_chapter' action at the open.
+start_reopening_chapter = ('${Market Data:reopening_time}',
+                           'create_reopening_chapter')
 # Trigger the 'stop_manual_recording' action at ${HYPERSBI2:end_time}.
 stop_trading_recording = ('${HYPERSBI2:end_time}', 'stop_manual_recording')
 ```

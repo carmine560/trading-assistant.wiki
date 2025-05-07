@@ -72,17 +72,17 @@ login = [
             ('press_key', 'home'),
             ('press_key', 'down'),
             ('press_key', 'enter'),
-            ('click', '1857, 102'),
+            ('click', '1807, 102'),
             ('click', '1022, 577'),
             ('press_key', 'home'),
             ('press_key', 'down, 2'),
             ('press_key', 'enter'),
-            ('click', '1392, 576'),
+            ('click', '1342, 576'),
             ('click', '1487, 577'),
             ('press_key', 'home'),
             ('press_key', 'down, 3'),
             ('press_key', 'enter'),
-            ('click', '1857, 576'),
+            ('click', '1807, 576'),
             ('click', '1862, 48'),
             ('back_to',)])]),
     # Show the 'Summary' window.
@@ -175,17 +175,17 @@ initialize_chart_intervals = [
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'down'),           # Select the '1-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('click', '1857, 102'),          # Select the '100-bars' chart interval.
+    ('click', '1807, 102'),          # Select the '60-bars' chart interval.
     ('click', '1022, 577'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'down, 2'),        # Select the '3-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('click', '1392, 576'),          # Select the '100-bars' chart interval.
+    ('click', '1342, 576'),          # Select the '60-bars' chart interval.
     ('click', '1487, 577'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'down, 3'),        # Select the '5-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('click', '1857, 576'),          # Select the '100-bars' chart interval.
+    ('click', '1807, 576'),          # Select the '60-bars' chart interval.
     ('click', '1862, 48'),           # Click the 'Update' button.
     # Return the mouse pointer to its previous position.
     ('back_to',)]

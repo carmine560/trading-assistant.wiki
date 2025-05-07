@@ -67,6 +67,7 @@ login = [
             ('press_key', 'home'),
             ('press_key', 'enter'),
             ('click', '1392, 102'),
+            ('click', '1427, 414'),
             ('click', '1487, 103'),
             ('press_key', 'home'),
             ('press_key', 'down'),
@@ -169,6 +170,7 @@ initialize_chart_intervals = [
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'enter'),          # Close the menu.
     ('click', '1392, 102'),          # Select the '600-bars' chart interval.
+    ('click', '1427, 414'),          # Close the volume panel.
     ('click', '1487, 103'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'down'),           # Select the '1-minute' time frame.

@@ -66,26 +66,23 @@ login = [
             ('click', '1022, 103'),
             ('press_key', 'home'),
             ('press_key', 'enter'),
-            ('sleep', '0.2'),
             ('click', '1392, 102'),
             ('click', '1487, 103'),
             ('press_key', 'home'),
             ('press_key', 'down'),
             ('press_key', 'enter'),
-            ('sleep', '0.2'),
             ('click', '1857, 102'),
             ('click', '1022, 577'),
             ('press_key', 'home'),
             ('press_key', 'down, 2'),
             ('press_key', 'enter'),
-            ('sleep', '0.2'),
             ('click', '1392, 576'),
             ('click', '1487, 577'),
             ('press_key', 'home'),
             ('press_key', 'down, 3'),
             ('press_key', 'enter'),
-            ('sleep', '0.2'),
             ('click', '1857, 576'),
+            ('click', '1862, 48'),
             ('back_to',)])]),
     # Show the 'Summary' window.
     ('show_window', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
@@ -171,26 +168,23 @@ initialize_chart_intervals = [
     ('click', '1022, 103'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '1392, 102'),          # Select the '600-bars' chart interval.
     ('click', '1487, 103'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'down'),           # Select the '1-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '1857, 102'),          # Select the '100-bars' chart interval.
     ('click', '1022, 577'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'down, 2'),        # Select the '3-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '1392, 576'),          # Select the '100-bars' chart interval.
     ('click', '1487, 577'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'down, 3'),        # Select the '5-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '1857, 576'),          # Select the '100-bars' chart interval.
+    ('click', '1862, 48'),           # Click the 'Update' button.
     # Return the mouse pointer to its previous position.
     ('back_to',)]
 ```

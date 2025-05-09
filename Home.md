@@ -152,6 +152,7 @@ intervals for the “Chart” window.
 initialize_chart_intervals = [
     # Show the 'Chart' window.
     ('show_window', '個別チャート\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    ('click', '1524, 48'),           # Click the 'Quad View' button.
     ('click', '1022, 103'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'enter'),          # Close the menu.

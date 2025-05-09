@@ -51,40 +51,17 @@ login = [
     ('click_widget', 'ok.png', '783, 442, 334, 118'),
     # Return the mouse pointer to its previous position.
     ('back_to',),
-    # Execute the 'initialize_chart_intervals' action in the 'Initialize Chart
-    # Intervals' section if the current system time is outside
+    # Execute the 'initialize_watchlists_intervals' action in the 'Initialize
+    # Watchlists Intervals' section if the current system time is outside
     # ${HYPERSBI2:start_time}-${HYPERSBI2:end_time}.
-    ('is_now_before', '${HYPERSBI2:start_time}', 'initialize_chart_intervals'),
-    ('is_now_after', '${HYPERSBI2:end_time}', 'initialize_chart_intervals'),
+    ('is_now_before', '${HYPERSBI2:start_time}',
+     'initialize_watchlists_intervals'),
+    ('is_now_after', '${HYPERSBI2:end_time}',
+     'initialize_watchlists_intervals'),
     ('hide_window', '登録銘柄'),     # Hide the 'Watchlists' window.
-    # Show the 'Chart' window.
-    ('show_window', '個別チャート\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
-    # Minimally initialize the chart interval if the current system time is
-    # within ${HYPERSBI2:start_time}-${HYPERSBI2:end_time}.
-    ('is_now_after', '${HYPERSBI2:start_time}', [
-        ('is_now_before', '${HYPERSBI2:end_time}', [
-            ('click', '1022, 103'),
-            ('press_key', 'home'),
-            ('press_key', 'enter'),
-            ('click', '1392, 102'),
-            ('click', '1427, 414'),
-            ('click', '1487, 103'),
-            ('press_key', 'home'),
-            ('press_key', 'down'),
-            ('press_key', 'enter'),
-            ('click', '1807, 102'),
-            ('click', '1022, 577'),
-            ('press_key', 'home'),
-            ('press_key', 'down, 2'),
-            ('press_key', 'enter'),
-            ('click', '1342, 576'),
-            ('click', '1487, 577'),
-            ('press_key', 'home'),
-            ('press_key', 'down, 3'),
-            ('press_key', 'enter'),
-            ('click', '1807, 576'),
-            ('click', '1862, 48'),
-            ('back_to',)])]),
+    # Execute the 'initialize_chart_intervals' action in the 'Initialize
+    # Chart Intervals' section.
+    ('execute_action', 'initialize_chart_intervals'),
     # Show the 'Summary' window.
     ('show_window', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
     # Check the 'Skip Confirmation Screen' checkbox if the current system time
@@ -104,15 +81,14 @@ login = [
         ('is_now_before', '${HYPERSBI2:end_time}', 'start_manual_recording')])]
 ```
 
-#### Initialize Chart Intervals ####
+#### Initialize Watchlists Intervals ####
 
-The following `initialize_chart_intervals` action initializes the chart
-intervals for the “Watchlists” window and the “Chart” window.
+The following `initialize_watchlists_intervals` action initializes the chart
+intervals for the “Watchlists” window.
 
 ``` ini
 [HYPERSBI2 Actions]
-initialize_chart_intervals = [
-    # 'Watchlists' Window
+initialize_watchlists_intervals = [
     ('show_window', '登録銘柄'),     # Show the 'Watchlists' window.
     ('click', '1676, 41'),           # Select the 'Tile' view.
     ('press_key', 'tab, 11'),        # Focus on the 'Chart' button.
@@ -162,8 +138,18 @@ initialize_chart_intervals = [
     ('press_key', 'enter'),          # Close the menu.
     ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '863, 89'),            # Select the '100-bars' chart interval.
+    # Return the mouse pointer to its previous position.
+    ('back_to',)]
+```
 
-    # 'Chart' Window
+#### Initialize Chart Intervals ####
+
+The following `initialize_chart_intervals` action initializes the chart
+intervals for the “Chart” window.
+
+``` ini
+[HYPERSBI2 Actions]
+initialize_chart_intervals = [
     # Show the 'Chart' window.
     ('show_window', '個別チャート\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
     ('click', '1022, 103'),          # Open the time frame drop-down menu.

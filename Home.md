@@ -375,11 +375,12 @@ screencast using Nvidia ShadowPlay.
 [HYPERSBI2 Actions]
 start_manual_recording = [
     # Start a new recording if one is not already in progress.
-    ('is_recording', 'False', [
-        ('press_hotkeys', 'alt, f9'),
-        ('sleep', '2'),
+    ('is_trading_day', 'True', [
         ('is_recording', 'False', [
-            ('speak_text', 'Not recording.')])])]
+            ('press_hotkeys', 'alt, f9'),
+            ('sleep', '2'),
+            ('is_recording', 'False', [
+                ('speak_text', 'Not recording.')])])])]
 create_opening_chapter = [
     # Write the 'Opening' chapter section for FFmpeg metadata.
     ('write_chapter', 'Opening', 'Pre-market')]

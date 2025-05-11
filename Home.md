@@ -54,10 +54,12 @@ login = [
     # Execute the 'initialize_watchlists_intervals' action in the 'Initialize
     # Watchlists Intervals' section if the current system time is outside
     # ${HYPERSBI2:start_time}-${HYPERSBI2:end_time}.
-    ('is_now_before', '${HYPERSBI2:start_time}',
-     'initialize_watchlists_intervals'),
-    ('is_now_after', '${HYPERSBI2:end_time}',
-     'initialize_watchlists_intervals'),
+    ('is_trading_day', 'True', [
+        ('is_now_before', '${HYPERSBI2:start_time}',
+         'initialize_watchlists_intervals'),
+        ('is_now_after', '${HYPERSBI2:end_time}',
+         'initialize_watchlists_intervals')]),
+    ('is_trading_day', 'False', 'initialize_watchlists_intervals'),
     ('hide_window', '登録銘柄'),     # Hide the 'Watchlists' window.
     # Execute the 'initialize_chart_intervals' action in the 'Initialize Chart
     # Intervals' section.
@@ -66,13 +68,15 @@ login = [
     ('show_window', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
     # Check the 'Skip Confirmation Screen' checkbox if the current system time
     # is before ${HYPERSBI2:end_time}.
-    ('is_now_before', '${HYPERSBI2:end_time}', [
-        ('click', '231, 727'),
-        ('click', '278, 838'),
-        ('back_to',)]),
+    ('is_trading_day', 'True', [
+        ('is_now_before', '${HYPERSBI2:end_time}', [
+            ('click', '231, 727'),
+            ('click', '278, 838'),
+            ('back_to',)])]),
     # Open the 'News' window if the current system time is before the open.
-    ('is_now_before', '${Market Data:opening_time}', [
-        ('press_hotkeys', 'ctrl, n')]),
+    ('is_trading_day', 'True', [
+        ('is_now_before', '${Market Data:opening_time}', [
+            ('press_hotkeys', 'ctrl, n')])]),
     # Execute the 'start_manual_recording' action in the 'Start and Stop Manual
     # Recording' section if a recording is not already in progress within
     # 08:50:00-${HYPERSBI2:end_time}. This serves as a fallback if the

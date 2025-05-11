@@ -65,7 +65,8 @@ login = [
     # Intervals' section.
     ('execute_action', 'initialize_chart_intervals'),
     # Show the 'Summary' window.
-    ('show_window', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     # Check the 'Skip Confirmation Screen' checkbox if the current system time
     # is before ${HYPERSBI2:end_time}.
     ('is_trading_day', 'True', [
@@ -155,7 +156,8 @@ intervals for the “Chart” window.
 [HYPERSBI2 Actions]
 initialize_chart_intervals = [
     # Show the 'Chart' window.
-    ('show_window', '個別チャート\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    ('show_window',
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('click', '1524, 48'),           # Click the 'Quad View' button.
     ('click', '1022, 103'),          # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
@@ -267,12 +269,14 @@ order, it prepares a sell order for repayment.
 open_close_long_position = [
     # Open Long Position
     # Show the 'Summary' window.
-    ('show_window', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('click', '231, 727'),           # Select the 'New Order' tab.
     ('click', '565, 796'),           # Focus on the 'Share Size' text box.
     ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
     # Get the symbol from the 'Summary' window.
-    ('get_symbol', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    ('get_symbol',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     # Recognize the cash balance on the 'Summary' window.
     ('get_cash_balance',),
     # Check if the loss has reached the daily loss limit. If it has, speak the
@@ -360,10 +364,12 @@ toggle_indicator = [
     ('toggle_indicator',)]           # Toggle the indicator.
 update_chart = [
     # Show the 'Chart' window.
-    ('show_window', '個別チャート\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    ('show_window',
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('click', '1862, 48'),           # Click the 'Update' button.
     # Show the 'Summary' window.
-    ('show_window', '個別銘柄\\s.*\\(([1-9][\\dACDFGHJKLMNPRSTUWXY]\\d[\\dACDFGHJKLMNPRSTUWXY]5?)\\)'),
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     # Return the mouse pointer to its previous position.
     ('back_to',)]
 ```

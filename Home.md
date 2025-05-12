@@ -101,48 +101,43 @@ initialize_watchlists_intervals = [
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '913, 89'),            # Select the '600-bars' chart interval.
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the '1-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '913, 89'),            # Select the '100-bars' chart interval.
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the '5-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '913, 89'),            # Select the '100-bars' chart interval.
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the '10-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '913, 89'),            # Select the '100-bars' chart interval.
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the '15-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '913, 89'),            # Select the '100-bars' chart interval.
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the '30-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '913, 89'),            # Select the '100-bars' chart interval.
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the '1-hour' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '913, 89'),            # Select the '100-bars' chart interval.
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the 'Session' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '763, 89'),            # Select the '100-bars' chart interval.
     ('click', '593, 89'),            # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the 'Daily' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
     ('click', '863, 89'),            # Select the '100-bars' chart interval.
+    ('click', '593, 89'),            # Open the time frame drop-down menu.
+    ('press_key', 'home'),           # Select the 'Tick' time frame.
+    ('press_key', 'down, 2'),        # Select the '5-minute' time frame.
+    ('press_key', 'enter'),          # Close the menu.
     # Return the mouse pointer to its previous position.
     ('back_to',)]
 ```
@@ -158,28 +153,52 @@ initialize_chart_intervals = [
     # Show the 'Chart' window.
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '1524, 48'),           # Click the 'Quad View' button.
-    ('click', '1022, 103'),          # Open the time frame drop-down menu.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('click', '1392, 102'),          # Select the '600-bars' chart interval.
-    ('click', '1427, 414'),          # Close the volume panel.
-    ('click', '1487, 103'),          # Open the time frame drop-down menu.
-    ('press_key', 'home'),           # Select the 'Tick' time frame.
+    ('click', '1566, 76'),           # Select the '600-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
     ('press_key', 'down'),           # Select the '1-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('click', '1807, 102'),          # Select the '60-bars' chart interval.
-    ('click', '1022, 577'),          # Open the time frame drop-down menu.
+    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
+    ('press_key', 'down'),           # Select the '3-minute' time frame.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
+    ('press_key', 'down'),           # Select the '5-minute' time frame.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
+    ('press_key', 'down'),           # Select the '10-minute' time frame.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
+    ('press_key', 'down'),           # Select the '15-minute' time frame.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
+    ('press_key', 'down'),           # Select the '30-minute' time frame.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
+    ('press_key', 'down'),           # Select the '1-hour' time frame.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1516, 76'),           # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
+    ('press_key', 'down'),           # Select the 'Session' time frame.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1416, 76'),           # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
+    ('press_key', 'down'),           # Select the 'Daily' time frame.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1665, 76'),           # Open the chart interval drop-down menu.
+    ('press_key', 'down, 4'),        # Select the '100-bars' chart interval.
+    ('press_key', 'enter'),          # Close the menu.
+    ('click', '1121, 76'),           # Open the time frame drop-down menu.
     ('press_key', 'home'),           # Select the 'Tick' time frame.
     ('press_key', 'down, 2'),        # Select the '3-minute' time frame.
     ('press_key', 'enter'),          # Close the menu.
-    ('click', '1342, 576'),          # Select the '60-bars' chart interval.
-    ('click', '1487, 577'),          # Open the time frame drop-down menu.
-    ('press_key', 'home'),           # Select the 'Tick' time frame.
-    ('press_key', 'down, 3'),        # Select the '5-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1807, 576'),          # Select the '60-bars' chart interval.
-    ('click', '1862, 48'),           # Click the 'Update' button.
     # Return the mouse pointer to its previous position.
     ('back_to',)]
 ```
@@ -351,27 +370,14 @@ input_map = {
     'f9': '',
     # Execute the 'toggle_indicator' action below.
     'f10': 'toggle_indicator',
-    # Execute the 'initialize_chart_intervals' action in the 'Initialize Chart
-    # Intervals' section.
-    'f11': 'initialize_chart_intervals',
-    # Execute the 'update_chart' action below.
-    'f12': 'update_chart'}
+    'f11': '',
+    'f12': ''}
 
 [HYPERSBI2 Actions]
 show_hide_watchlists = [
     ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
 toggle_indicator = [
     ('toggle_indicator',)]           # Toggle the indicator.
-update_chart = [
-    # Show the 'Chart' window.
-    ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '1862, 48'),           # Click the 'Update' button.
-    # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
 ```
 
 ### Schedules ###

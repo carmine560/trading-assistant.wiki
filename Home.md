@@ -370,14 +370,38 @@ input_map = {
     'f9': '',
     # Execute the 'toggle_indicator' action below.
     'f10': 'toggle_indicator',
-    'f11': '',
-    'f12': ''}
+    # Execute the 'decrease_chart_time_frame' action below.
+    'f11': 'decrease_chart_time_frame',
+    # Execute the 'increase_chart_time_frame' action below.
+    'f12': 'increase_chart_time_frame'}
 
 [HYPERSBI2 Actions]
 show_hide_watchlists = [
     ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
 toggle_indicator = [
     ('toggle_indicator',)]           # Toggle the indicator.
+decrease_chart_time_frame = [
+    # Show the 'Chart' window.
+    ('show_window',
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('right_click', '1121, 76'),     # Focus on the time frame drop-down menu.
+    ('press_key', 'up'),             # Decrease the chart time frame.
+    # Show the 'Summary' window.
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    # Return the mouse pointer to its previous position.
+    ('back_to',)]
+increase_chart_time_frame = [
+    # Show the 'Chart' window.
+    ('show_window',
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('right_click', '1121, 76'),     # Focus on the time frame drop-down menu.
+    ('press_key', 'down'),           # Increase the chart time frame.
+    # Show the 'Summary' window.
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    # Return the mouse pointer to its previous position.
+    ('back_to',)]
 ```
 
 ### Schedules ###

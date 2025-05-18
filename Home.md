@@ -1,4 +1,4 @@
-## Examples ##
+## Examples
 
 The following are some examples of the configurations in my environment.
 Because `trading_assistant.py` will execute anything that is an executable
@@ -10,7 +10,7 @@ them.
 > right-snapped “Chart” window. Additionally, my Hyper SBI 2 settings differ
 > from the default settings.
 
-### Startup Script ###
+### Startup Script
 
 The following action and options configure the processing of Hyper SBI 2 pre-
 and post-startup and during running.
@@ -26,9 +26,9 @@ post_start_options = -rdlsa login
 running_options = -lsa login
 ```
 
-### Actions ###
+### Actions
 
-#### Login ####
+#### Login
 
 The following `login` action waits for the “Login” dialog box to appear and
 then clicks its button. Next, it enters your trading password and authenticates
@@ -86,7 +86,7 @@ login = [
         ('is_now_before', '${HYPERSBI2:end_time}', 'start_manual_recording')])]
 ```
 
-#### Initialize Watchlists Intervals ####
+#### Initialize Watchlists Intervals
 
 The following `initialize_watchlists_intervals` action initializes the chart
 intervals for the “Watchlists” window.
@@ -142,7 +142,7 @@ initialize_watchlists_intervals = [
     ('back_to',)]
 ```
 
-#### Initialize Chart Intervals ####
+#### Initialize Chart Intervals
 
 The following `initialize_chart_intervals` action initializes the chart
 intervals for the “Chart” window.
@@ -203,7 +203,7 @@ initialize_chart_intervals = [
     ('back_to',)]
 ```
 
-#### Replace Watchlist with Hyper SBI 2 Ranking ####
+#### Replace Watchlist with Hyper SBI 2 Ranking
 
 The following `watch_tick_count` action replaces the stocks in the “Watchlists”
 window with new ones recognized in the “Rankings” window.
@@ -245,7 +245,7 @@ watch_tick_count = [
     ('back_to',)]
 ```
 
-#### Replace Watchlist with Market Data on Website ####
+#### Replace Watchlist with Market Data on Website
 
 The following `watch_active_stocks` action replaces the stocks in the
 “Watchlists” window with new ones scraped from the current market data in the
@@ -277,7 +277,7 @@ watch_active_stocks = [
     ('back_to',)]
 ```
 
-#### Open and Close Long Position ####
+#### Open and Close Long Position
 
 The following `open_close_long_position` action shows the required windows and
 waits for a buy order with the maximum number of shares. If you place the
@@ -330,7 +330,7 @@ open_close_long_position = [
     ('back_to',)]
 ```
 
-### Input Map ###
+### Input Map
 
 The following input map maps mouse buttons and keyboard keys to actions.
 
@@ -404,9 +404,9 @@ increase_chart_time_frame = [
     ('back_to',)]
 ```
 
-### Schedules ###
+### Schedules
 
-#### Start and Stop Manual Recording ####
+#### Start and Stop Manual Recording
 
 The following actions and schedules start and stop manual recording of a
 screencast using Nvidia ShadowPlay.
@@ -451,7 +451,7 @@ start_reopening_chapter = ('${Market Data:reopening_time}',
 stop_trading_recording = ('${HYPERSBI2:end_time}', 'stop_manual_recording')
 ```
 
-#### Speak CPU Utilization ####
+#### Speak CPU Utilization
 
 The following action and schedule calculate CPU utilization and speak it.
 
@@ -466,7 +466,7 @@ speak_cpu_utilization = [
 speak_cpu_utilization = ('08:50:10', 'speak_cpu_utilization')
 ```
 
-#### Speak Number of Seconds until Key Market Times ####
+#### Speak Number of Seconds until Key Market Times
 
 The following actions and schedules speak the number of seconds until key
 market times, including the open, midday break, reopen, and close.
@@ -501,3 +501,8 @@ speak_30_seconds_until_reopen = ('12:29:30', 'speak_seconds_until_reopen')
 # Trigger the 'speak_seconds_until_close' action at 15:24:00.
 speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
 ```
+
+## To Do
+
+  * [ ] Modify speak_seconds_until_open
+  * [ ] Replace utilization_ratio_entry with Spinbox

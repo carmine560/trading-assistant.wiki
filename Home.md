@@ -516,3 +516,5 @@ speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
 
   * [ ] Modify speak_seconds_until_open
   * [ ] Replace utilization_ratio_entry with Spinbox
+  * [ ] Add max_count to show_window()
+  * [ ] Move screencast_directory to [trade.process]

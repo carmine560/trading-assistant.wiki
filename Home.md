@@ -351,9 +351,8 @@ input_map = {
     # Execute the 'open_close_long_position' action in the 'Open and Close Long
     # Position' section.
     'f2': 'open_close_long_position',
-    # Execute the 'speak_cpu_utilization' action in the 'Speak CPU Utilization'
-    # section.
-    'f3': 'speak_cpu_utilization',
+    # Execute the 'update_chart' action below.
+    'f3': 'update_chart',
     # The F4 key is used to close a window.
     'f4': '',
     # Execute the 'show_hide_watchlists' action below.
@@ -380,6 +379,17 @@ show_hide_watchlists = [
     ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
 toggle_indicator = [
     ('toggle_indicator',)]           # Toggle the indicator.
+update_chart = [
+    # Show the 'Chart' window.
+    ('show_window',
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('click', '1862, 48'),           # Click the 'Update' button.
+    ('click', '1862, 573'),          # Click the 'Update' button.
+    # Show the 'Summary' window.
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    # Return the mouse pointer to its previous position.
+    ('back_to',)]
 decrease_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window',

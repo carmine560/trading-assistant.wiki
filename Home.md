@@ -330,6 +330,28 @@ open_close_long_position = [
     ('back_to',)]
 ```
 
+#### Copy Target Price
+
+``` ini
+copy_target_price = [
+    # Show the 'Chart' window.
+    ('show_window',
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('press_hotkeys', 'ctrl, g'),    # Open the 'Notifications' window.
+    ('click', '60, 75'),             # Select the 'Alert List' tab.
+    ('click', '885, 170'),           # Click the 'Change' button.
+    # Wait for the 'Edit Alert Settings' dialog box.
+    ('wait_for_window', 'アラート設定編集'),
+    ('show_window', 'アラート設定編集'), # Show the dialog box.
+    ('press_key', 'tab, 3'),         # Focus on the 'Target Price' text box.
+    ('press_hotkeys', 'ctrl, c'),    # Copy the target price.
+    ('press_hotkeys', 'alt, f4'),    # Close the dialog box.
+    ('click', '922, 170'),           # Click the 'Delete' button.
+    ('press_hotkeys', 'alt, f4'),    # Close the window.
+    # Return the mouse pointer to its previous position.
+    ('back_to',)]
+```
+
 ### Input Map
 
 The following input map maps mouse buttons and keyboard keys to actions.

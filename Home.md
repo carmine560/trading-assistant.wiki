@@ -277,15 +277,54 @@ watch_active_stocks = [
     ('back_to',)]
 ```
 
+#### Prepare Order Entry (In Progress)
+
+``` ini
+[HYPERSBI2 Actions]
+prepare_order_entry = [
+    # Get the symbol from the 'Summary' window.
+    ('get_symbol',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    # Recognize the cash balance on the 'Summary' window.
+    ('get_cash_balance',),
+    # Check if the loss has reached the daily loss limit. If it has, speak the
+    # alert text and exit.
+    ('check_daily_loss_limit', 'Daily loss limit hit.'),
+    # Check if the current number of trades for the day exceeds the maximum
+    # daily number of trades. If it does, speak the alert text and exit.
+    ('check_maximum_daily_number_of_trades',
+     'Maximum daily number of trades exceeded.'),
+    ('calculate_share_size', 'long'), # Calculate the share size.
+    ('write_share_size',)]           # Enter the calculated share size.
+```
+
+#### Prepare to Close Long Position (In Progress)
+
+``` ini
+[HYPERSBI2 Actions]
+prepare_to_close_long_position = [
+    ('click', '315, 727'),           # Select the 'Repayment' tab.
+    ('click', '628, 837'),           # Focus on the 'Share Size' text box.
+    ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
+    ('write_share_size',),           # Enter the calculated share size.
+    ('click', '470, 932'),           # Click the 'Market Order' button.
+    ('press_key', 'tab, 5'),         # Focus on the 'Sell Order' button.
+    ('count_trades', '-10.0'),       # Count the number of trades for the day.
+    # Speak the number above and notify you of the readiness of the sell order.
+    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
+    # Return the mouse pointer to its previous position.
+    ('back_to',)]
+```
+
 #### Open and Close Long Position
 
-The following `open_close_long_position` action shows the required windows and
-waits for a buy order with the maximum number of shares. If you place the
+The following `open_and_close_long_position` action shows the required windows
+and waits for a buy order with the maximum number of shares. If you place the
 order, it prepares a sell order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]
-open_close_long_position = [
+open_and_close_long_position = [
     # Open Long Position
     # Show the 'Summary' window.
     ('show_window',
@@ -293,6 +332,8 @@ open_close_long_position = [
     ('click', '231, 727'),           # Select the 'New Order' tab.
     ('click', '565, 796'),           # Focus on the 'Share Size' text box.
     ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
+
+    # Prepare Order Entry
     # Get the symbol from the 'Summary' window.
     ('get_symbol',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
@@ -307,16 +348,18 @@ open_close_long_position = [
      'Maximum daily number of trades exceeded.'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     ('write_share_size',),           # Enter the calculated share size.
+
     ('click', '499, 818'),           # Click the 'Market Order' button.
     ('press_key', 'tab, 3'),         # Focus on the 'Buy Order' button.
-    ('speak_text', 'Long.'),         # Speak the readiness of the buy order.
+    # Speak to confirm that the buy order is ready.
+    ('speak_text', 'Long.'),
     # Return the mouse pointer to its previous position.
     ('back_to',),
     ('wait_for_key', 'space'),       # Wait for space input.
     # Wait for the order execution.
     ('wait_for_price', '224, 956, 470, 20, 0'),
 
-    # Close Long Position
+    # Prepare to Close Long Position
     ('click', '315, 727'),           # Select the 'Repayment' tab.
     ('click', '628, 837'),           # Focus on the 'Share Size' text box.
     ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
@@ -330,14 +373,17 @@ open_close_long_position = [
     ('back_to',)]
 ```
 
-#### Copy Target Price
+#### Copy Target Price (In Progress)
 
 ``` ini
+[HYPERSBI2 Actions]
 copy_target_price = [
     # Show the 'Chart' window.
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('press_hotkeys', 'ctrl, g'),    # Open the 'Notifications' window.
+    ('wait_for_window', '通知設定'), # Wait for the window.
+    ('show_window', '通知設定'),     # Show the dialog box.
     ('click', '60, 75'),             # Select the 'Alert List' tab.
     ('click', '885, 170'),           # Click the 'Change' button.
     # Wait for the 'Edit Alert Settings' dialog box.
@@ -348,6 +394,66 @@ copy_target_price = [
     ('press_hotkeys', 'alt, f4'),    # Close the dialog box.
     ('click', '922, 170'),           # Click the 'Delete' button.
     ('press_hotkeys', 'alt, f4'),    # Close the window.
+    # Return the mouse pointer to its previous position.
+    ('back_to',)]
+```
+
+#### Place Long Stop Order (In Progress)
+
+``` ini
+[HYPERSBI2 Actions]
+place_long_stop_order = [
+    # Execute the 'copy_target_price' action in the 'Copy Target Price'
+    # section.
+    ('execute_action', 'copy_target_price'),
+    # Show the 'Summary' window.
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('click', '231, 727'),           # Select the 'New Order' tab.
+    ('click', '481, 797'),           # Click the 'To Stop Order' button.
+    ('press_key', 'tab'),            # Focus on the 'Stop Price' text box.
+    ('press_hotkeys', 'ctrl, v'),    # Paste the target price copied above.
+    # Round up the price to a valid tick size using ceiling rounding.
+    ('press_key', 'up'),
+    ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
+
+    # Prepare Order Entry
+    # Get the symbol from the 'Summary' window.
+    ('get_symbol',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    # Recognize the cash balance on the 'Summary' window.
+    ('get_cash_balance',),
+    # Check if the loss has reached the daily loss limit. If it has, speak the
+    # alert text and exit.
+    ('check_daily_loss_limit', 'Daily loss limit hit.'),
+    # Check if the current number of trades for the day exceeds the maximum
+    # daily number of trades. If it does, speak the alert text and exit.
+    ('check_maximum_daily_number_of_trades',
+     'Maximum daily number of trades exceeded.'),
+    ('calculate_share_size', 'long'), # Calculate the share size.
+    ('write_share_size',),           # Enter the calculated share size.
+
+    ('click', '457, 818'),           # Click the 'Market Order' button.
+    ('press_key', 'tab, 3'),         # Focus on the 'Buy Order' button.
+    ('press_key', 'space'),          # Place the buy order.
+    ('click', '235, 796'),           # Click the 'To Regular Order' button.
+    # Speak to confirm the placement of the order.
+    ('speak_text', 'Long.'),
+    # Return the mouse pointer to its previous position.
+    ('back_to',),
+    # Wait for the order execution.
+    ('wait_for_price', '224, 956, 470, 20, 0'),
+
+    # Prepare to Close Long Position
+    ('click', '315, 727'),           # Select the 'Repayment' tab.
+    ('click', '628, 837'),           # Focus on the 'Share Size' text box.
+    ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
+    ('write_share_size',),           # Enter the calculated share size.
+    ('click', '470, 932'),           # Click the 'Market Order' button.
+    ('press_key', 'tab, 5'),         # Focus on the 'Sell Order' button.
+    ('count_trades', '-10.0'),       # Count the number of trades for the day.
+    # Speak the number above and notify you of the readiness of the sell order.
+    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
     # Return the mouse pointer to its previous position.
     ('back_to',)]
 ```
@@ -369,10 +475,10 @@ input_map = {
     'x1': '',
     'x2': '',
     # Execute the inverse of the action below.
-    'f1': 'open_close_short_position',
-    # Execute the 'open_close_long_position' action in the 'Open and Close Long
-    # Position' section.
-    'f2': 'open_close_long_position',
+    'f1': 'open_and_close_short_position',
+    # Execute the 'open_and_close_long_position' action in the 'Open and Close
+    # Long Position' section.
+    'f2': 'open_and_close_long_position',
     # Execute the 'update_chart' action below.
     'f3': 'update_chart',
     # The F4 key is used to close a window.

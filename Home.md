@@ -293,9 +293,7 @@ prepare_order_entry = [
     # Check if the current number of trades for the day exceeds the maximum
     # daily number of trades. If it does, speak the alert text and exit.
     ('check_maximum_daily_number_of_trades',
-     'Maximum daily number of trades exceeded.'),
-    ('calculate_share_size', 'long'), # Calculate the share size.
-    ('write_share_size',)]           # Enter the calculated share size.
+     'Maximum daily number of trades exceeded.')]
 ```
 
 #### Prepare to Close Long Position (In Progress)
@@ -325,30 +323,19 @@ order, it prepares a sell order for repayment.
 ``` ini
 [HYPERSBI2 Actions]
 open_and_close_long_position = [
-    # Open Long Position
     # Show the 'Summary' window.
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('click', '231, 727'),           # Select the 'New Order' tab.
     ('click', '565, 796'),           # Focus on the 'Share Size' text box.
     ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
-
-    # Prepare Order Entry
-    # Get the symbol from the 'Summary' window.
-    ('get_symbol',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    # Recognize the cash balance on the 'Summary' window.
-    ('get_cash_balance',),
-    # Check if the loss has reached the daily loss limit. If it has, speak the
-    # alert text and exit.
-    ('check_daily_loss_limit', 'Daily loss limit hit.'),
-    # Check if the current number of trades for the day exceeds the maximum
-    # daily number of trades. If it does, speak the alert text and exit.
-    ('check_maximum_daily_number_of_trades',
-     'Maximum daily number of trades exceeded.'),
+    # Return the mouse pointer to its previous position.
+    ('back_to',),
+    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # section.
+    ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     ('write_share_size',),           # Enter the calculated share size.
-
     ('click', '499, 818'),           # Click the 'Market Order' button.
     ('press_key', 'tab, 3'),         # Focus on the 'Buy Order' button.
     # Speak to confirm that the buy order is ready.
@@ -359,18 +346,9 @@ open_and_close_long_position = [
     # Wait for the order execution.
     ('wait_for_price', '224, 956, 470, 20, 0'),
 
-    # Prepare to Close Long Position
-    ('click', '315, 727'),           # Select the 'Repayment' tab.
-    ('click', '628, 837'),           # Focus on the 'Share Size' text box.
-    ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
-    ('write_share_size',),           # Enter the calculated share size.
-    ('click', '470, 932'),           # Click the 'Market Order' button.
-    ('press_key', 'tab, 5'),         # Focus on the 'Sell Order' button.
-    ('count_trades', '-10.0'),       # Count the number of trades for the day.
-    # Speak the number above and notify you of the readiness of the sell order.
-    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    # Execute the 'prepare_to_close_long_position' action in the 'Prepare to
+    # Close Long Position' section.
+    ('execute_action', 'prepare_to_close_long_position')]
 ```
 
 #### Copy Target Price (In Progress)
@@ -416,23 +394,13 @@ place_long_stop_order = [
     # Round up the price to a valid tick size using ceiling rounding.
     ('press_key', 'up'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
-
-    # Prepare Order Entry
-    # Get the symbol from the 'Summary' window.
-    ('get_symbol',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    # Recognize the cash balance on the 'Summary' window.
-    ('get_cash_balance',),
-    # Check if the loss has reached the daily loss limit. If it has, speak the
-    # alert text and exit.
-    ('check_daily_loss_limit', 'Daily loss limit hit.'),
-    # Check if the current number of trades for the day exceeds the maximum
-    # daily number of trades. If it does, speak the alert text and exit.
-    ('check_maximum_daily_number_of_trades',
-     'Maximum daily number of trades exceeded.'),
+    # Return the mouse pointer to its previous position.
+    ('back_to',),
+    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # section.
+    ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     ('write_share_size',),           # Enter the calculated share size.
-
     ('click', '457, 818'),           # Click the 'Market Order' button.
     ('press_key', 'tab, 3'),         # Focus on the 'Buy Order' button.
     ('press_key', 'space'),          # Place the buy order.
@@ -444,18 +412,9 @@ place_long_stop_order = [
     # Wait for the order execution.
     ('wait_for_price', '224, 956, 470, 20, 0'),
 
-    # Prepare to Close Long Position
-    ('click', '315, 727'),           # Select the 'Repayment' tab.
-    ('click', '628, 837'),           # Focus on the 'Share Size' text box.
-    ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
-    ('write_share_size',),           # Enter the calculated share size.
-    ('click', '470, 932'),           # Click the 'Market Order' button.
-    ('press_key', 'tab, 5'),         # Focus on the 'Sell Order' button.
-    ('count_trades', '-10.0'),       # Count the number of trades for the day.
-    # Speak the number above and notify you of the readiness of the sell order.
-    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    # Execute the 'prepare_to_close_long_position' action in the 'Prepare to
+    # Close Long Position' section.
+    ('execute_action', 'prepare_to_close_long_position')]
 ```
 
 ### Input Map
@@ -499,8 +458,9 @@ input_map = {
     'f10': 'toggle_indicator',
     # Execute the 'decrease_chart_time_frame' action below.
     'f11': 'decrease_chart_time_frame',
-    # Execute the 'increase_chart_time_frame' action below.
-    'f12': 'increase_chart_time_frame'}
+    # Execute the 'place_long_stop_order' action in the 'Place Long Stop Order'
+    # section.
+    'f12': 'place_long_stop_order'}
 
 [HYPERSBI2 Actions]
 show_hide_watchlists = [

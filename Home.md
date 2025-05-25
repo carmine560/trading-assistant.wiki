@@ -300,9 +300,10 @@ prepare_to_close_position = [
     ('press_hotkeys', 'ctrl, a'), # Select the existing value.
     ('write_share_size',),        # Enter the calculated share size.
     ('click', '470, 932'),        # Click the 'Market Order' button.
-    ('press_key', 'tab, 5'),      # Focus on the 'Sell Order' button.
-    ('count_trades', '-10.0'),    # Count the number of trades for the day.
-    # Speak the number above and notify you of the readiness of the sell order.
+    ('press_key', 'tab, 5'), # Focus on the 'Sell Order' or 'Buy Order' button.
+    ('count_trades', '-10.0'),  # Count the number of trades for the day.
+    # Speak the number above and notify you of the readiness of the closing
+    # order.
     ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```

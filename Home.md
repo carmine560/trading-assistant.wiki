@@ -42,15 +42,14 @@ login = [
     # Wait for the 'Pre-authentication of Trading Password' dialog box.
     ('wait_for_window', '取引パスワードのプレ認証'),
     ('show_window', '取引パスワードのプレ認証'), # Show the dialog box.
-    ('write_string', 'TRADING_PASSWORD'), # Enter your trading password.
-    ('press_key', 'tab'),            # Focus on the 'Acknowledgment' checkbox.
-    ('press_key', 'space'),          # Check the checkbox.
-    ('press_key', 'tab'),            # Focus on the 'Authenticate' button.
-    ('press_key', 'enter'),          # Press the button.
+    ('write_string', 'TRADING_PASSWORD'),        # Enter your trading password.
+    ('press_key', 'tab'),       # Focus on the 'Acknowledgment' checkbox.
+    ('press_key', 'space'),     # Check the checkbox.
+    ('press_key', 'tab'),       # Focus on the 'Authenticate' button.
+    ('press_key', 'enter'),     # Press the button.
     # Wait for and locate the 'OK' button in the region, then click it.
     ('click_widget', 'ok.png', '783, 442, 334, 118'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',),
+    ('back_to',),          # Return the mouse pointer to its previous position.
     # Execute the 'initialize_watchlists_intervals' action in the 'Initialize
     # Watchlists Intervals' section if the current system time is outside
     # ${HYPERSBI2:start_time}-${HYPERSBI2:end_time}.
@@ -60,7 +59,7 @@ login = [
         ('is_now_after', '${HYPERSBI2:end_time}',
          'initialize_watchlists_intervals')]),
     ('is_trading_day', 'False', 'initialize_watchlists_intervals'),
-    ('hide_window', '登録銘柄'),     # Hide the 'Watchlists' window.
+    ('hide_window', '登録銘柄'), # Hide the 'Watchlists' window.
     # Execute the 'initialize_chart_intervals' action in the 'Initialize Chart
     # Intervals' section.
     ('execute_action', 'initialize_chart_intervals'),
@@ -94,52 +93,51 @@ intervals for the “Watchlists” window.
 ``` ini
 [HYPERSBI2 Actions]
 initialize_watchlists_intervals = [
-    ('show_window', '登録銘柄'),     # Show the 'Watchlists' window.
-    ('click', '1676, 41'),           # Select the 'Tile' view.
-    ('press_key', 'tab, 11'),        # Focus on the 'Chart' button.
-    ('press_key', 'space'),          # Press the button.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'home'),           # Select the 'Tick' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '913, 89'),            # Select the '600-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '1-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '913, 89'),            # Select the '100-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '5-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '913, 89'),            # Select the '100-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '10-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '913, 89'),            # Select the '100-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '15-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '913, 89'),            # Select the '100-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '30-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '913, 89'),            # Select the '100-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '1-hour' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '913, 89'),            # Select the '100-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the 'Session' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '763, 89'),            # Select the '100-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the 'Daily' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '863, 89'),            # Select the '100-bars' chart interval.
-    ('click', '593, 89'),            # Open the time frame drop-down menu.
-    ('press_key', 'home'),           # Select the 'Tick' time frame.
-    ('press_key', 'down, 2'),        # Select the '5-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    ('show_window', '登録銘柄'), # Show the 'Watchlists' window.
+    ('click', '1676, 41'),       # Select the 'Tile' view.
+    ('press_key', 'tab, 11'),    # Focus on the 'Chart' button.
+    ('press_key', 'space'),      # Press the button.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'home'),       # Select the 'Tick' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '913, 89'),        # Select the '600-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'down'),       # Select the '1-minute' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '913, 89'),        # Select the '100-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'down'),       # Select the '5-minute' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '913, 89'),        # Select the '100-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'down'),       # Select the '10-minute' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '913, 89'),        # Select the '100-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'down'),       # Select the '15-minute' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '913, 89'),        # Select the '100-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'down'),       # Select the '30-minute' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '913, 89'),        # Select the '100-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'down'),       # Select the '1-hour' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '913, 89'),        # Select the '100-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'down'),       # Select the 'Session' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '763, 89'),        # Select the '100-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'down'),       # Select the 'Daily' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('click', '863, 89'),        # Select the '100-bars' chart interval.
+    ('click', '593, 89'),        # Open the time frame drop-down menu.
+    ('press_key', 'home'),       # Select the 'Tick' time frame.
+    ('press_key', 'down, 2'),    # Select the '5-minute' time frame.
+    ('press_key', 'enter'),      # Close the menu.
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
 #### Initialize Chart Intervals
@@ -153,54 +151,53 @@ initialize_chart_intervals = [
     # Show the 'Chart' window.
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'home'),           # Select the 'Tick' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1566, 76'),           # Select the '600-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '1-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '3-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '5-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '10-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '15-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '30-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1566, 76'),           # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the '1-hour' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1516, 76'),           # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the 'Session' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1416, 76'),           # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'down'),           # Select the 'Daily' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1665, 76'),           # Open the chart interval drop-down menu.
-    ('press_key', 'down, 4'),        # Select the '100-bars' chart interval.
-    ('press_key', 'enter'),          # Close the menu.
-    ('click', '1121, 76'),           # Open the time frame drop-down menu.
-    ('press_key', 'home'),           # Select the 'Tick' time frame.
-    ('press_key', 'down, 2'),        # Select the '3-minute' time frame.
-    ('press_key', 'enter'),          # Close the menu.
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'home'),      # Select the 'Tick' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1566, 76'),      # Select the '600-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the '1-minute' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1566, 76'),      # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the '3-minute' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1566, 76'),      # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the '5-minute' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1566, 76'),      # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the '10-minute' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1566, 76'),      # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the '15-minute' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1566, 76'),      # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the '30-minute' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1566, 76'),      # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the '1-hour' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1516, 76'),      # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the 'Session' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1416, 76'),      # Select the '100-bars' chart interval.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'down'),      # Select the 'Daily' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1665, 76'),      # Open the chart interval drop-down menu.
+    ('press_key', 'down, 4'),   # Select the '100-bars' chart interval.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '1121, 76'),      # Open the time frame drop-down menu.
+    ('press_key', 'home'),      # Select the 'Tick' time frame.
+    ('press_key', 'down, 2'),   # Select the '3-minute' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
 #### Replace Watchlist with Hyper SBI 2 Ranking
@@ -217,32 +214,31 @@ window with new ones recognized in the “Rankings” window.
 ``` ini
 [HYPERSBI2 Actions]
 watch_tick_count = [
-    ('show_window', '登録銘柄'),     # Show the 'Watchlists' window.
-    ('press_hotkeys', 'ctrl, 7'),    # Open the 'Rankings' window.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
-    ('click', '38, 39'),             # Select the 'Rankings' tab.
-    ('click', '88, 311'),            # Select the 'Tick Count' ranking.
-    ('click', '310, 63'),            # Click the 'Prime Market' button.
-    ('sleep', '0.4'),                # Sleep for 0.4 seconds.
+    ('show_window', '登録銘柄'),  # Show the 'Watchlists' window.
+    ('press_hotkeys', 'ctrl, 7'), # Open the 'Rankings' window.
+    ('sleep', '0.2'),             # Sleep for 0.2 seconds.
+    ('click', '38, 39'),          # Select the 'Rankings' tab.
+    ('click', '88, 311'),         # Select the 'Tick Count' ranking.
+    ('click', '310, 63'),         # Click the 'Prime Market' button.
+    ('sleep', '0.4'),             # Sleep for 0.4 seconds.
     # Recognize an alphanumeric column in the region, then copy symbols to the
     # clipboard.
     ('copy_symbols_from_column', '331, 152, 63, 661'),
-    ('press_hotkeys', 'alt, f4'),    # Close the window.
-    ('sleep', '0.2'),                # Sleep for 0.2 seconds.
-    ('click', '41, 115'),            # Select the second watchlist.
-    ('click', '1612, 41'),           # Select the 'List' view.
-    ('press_key', 'tab, 3'),         # Focus on the stock list pane.
-    ('press_hotkeys', 'ctrl, a'),    # Select all stocks.
-    ('press_key', 'del'),            # Delete them.
-    ('sleep', '0.6'),                # Sleep for 0.6 seconds.
-    ('press_hotkeys', 'ctrl, v'),    # Paste the symbols copied above.
-    ('press_key', 'enter'),          # Confirm the registration.
-    ('sleep', '0.6'),                # Sleep for 0.6 seconds.
-    ('click', '1676, 41'),           # Select the 'Tile' view.
-    ('press_key', 'tab, 11'),        # Focus on the 'Chart' button.
-    ('press_key', 'space'),          # Press the button.
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    ('press_hotkeys', 'alt, f4'), # Close the window.
+    ('sleep', '0.2'),             # Sleep for 0.2 seconds.
+    ('click', '41, 115'),         # Select the second watchlist.
+    ('click', '1612, 41'),        # Select the 'List' view.
+    ('press_key', 'tab, 3'),      # Focus on the stock list pane.
+    ('press_hotkeys', 'ctrl, a'), # Select all stocks.
+    ('press_key', 'del'),         # Delete them.
+    ('sleep', '0.6'),             # Sleep for 0.6 seconds.
+    ('press_hotkeys', 'ctrl, v'), # Paste the symbols copied above.
+    ('press_key', 'enter'),       # Confirm the registration.
+    ('sleep', '0.6'),             # Sleep for 0.6 seconds.
+    ('click', '1676, 41'),        # Select the 'Tile' view.
+    ('press_key', 'tab, 11'),     # Focus on the 'Chart' button.
+    ('press_key', 'space'),       # Press the button.
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
 #### Replace Watchlist with Market Data on Website
@@ -260,21 +256,20 @@ section in the `README.md` file.
 watch_active_stocks = [
     # Copy symbols from the current market data to the clipboard.
     ('copy_symbols_from_market_data',),
-    ('show_window', '登録銘柄'),     # Show the 'Watchlists' window.
-    ('click', '41, 138'),            # Select the third watchlist.
-    ('click', '1612, 41'),           # Select the 'List' view.
-    ('press_key', 'tab, 3'),         # Focus on the stock list pane.
-    ('press_hotkeys', 'ctrl, a'),    # Select all stocks.
-    ('press_key', 'del'),            # Delete them.
-    ('sleep', '0.6'),                # Sleep for 0.6 seconds.
-    ('press_hotkeys', 'ctrl, v'),    # Paste the symbols copied above.
-    ('press_key', 'enter'),          # Confirm the registration.
-    ('sleep', '0.6'),                # Sleep for 0.6 seconds.
-    ('click', '1676, 41'),           # Select the 'Tile' view.
-    ('press_key', 'tab, 11'),        # Focus on the 'Chart' button.
-    ('press_key', 'space'),          # Press the button.
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    ('show_window', '登録銘柄'),  # Show the 'Watchlists' window.
+    ('click', '41, 138'),         # Select the third watchlist.
+    ('click', '1612, 41'),        # Select the 'List' view.
+    ('press_key', 'tab, 3'),      # Focus on the stock list pane.
+    ('press_hotkeys', 'ctrl, a'), # Select all stocks.
+    ('press_key', 'del'),         # Delete them.
+    ('sleep', '0.6'),             # Sleep for 0.6 seconds.
+    ('press_hotkeys', 'ctrl, v'), # Paste the symbols copied above.
+    ('press_key', 'enter'),       # Confirm the registration.
+    ('sleep', '0.6'),             # Sleep for 0.6 seconds.
+    ('click', '1676, 41'),        # Select the 'Tile' view.
+    ('press_key', 'tab, 11'),     # Focus on the 'Chart' button.
+    ('press_key', 'space'),       # Press the button.
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
 #### Prepare Order Entry (In Progress)
@@ -296,59 +291,20 @@ prepare_order_entry = [
      'Maximum daily number of trades exceeded.')]
 ```
 
-#### Prepare to Close Long Position (In Progress)
+#### Prepare to Close Position (In Progress)
 
 ``` ini
 [HYPERSBI2 Actions]
-prepare_to_close_long_position = [
-    ('click', '315, 727'),           # Select the 'Repayment' tab.
-    ('click', '628, 837'),           # Focus on the 'Share Size' text box.
-    ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
-    ('write_share_size',),           # Enter the calculated share size.
-    ('click', '470, 932'),           # Click the 'Market Order' button.
-    ('press_key', 'tab, 5'),         # Focus on the 'Sell Order' button.
-    ('count_trades', '-10.0'),       # Count the number of trades for the day.
+prepare_to_close_position = [
+    ('click', '628, 837'),        # Focus on the 'Share Size' text box.
+    ('press_hotkeys', 'ctrl, a'), # Select the existing value.
+    ('write_share_size',),        # Enter the calculated share size.
+    ('click', '470, 932'),        # Click the 'Market Order' button.
+    ('press_key', 'tab, 5'),      # Focus on the 'Sell Order' button.
+    ('count_trades', '-10.0'),    # Count the number of trades for the day.
     # Speak the number above and notify you of the readiness of the sell order.
     ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
-```
-
-#### Open and Close Long Position
-
-The following `open_and_close_long_position` action shows the required windows
-and waits for a buy order with the maximum number of shares. If you place the
-order, it prepares a sell order for repayment.
-
-``` ini
-[HYPERSBI2 Actions]
-open_and_close_long_position = [
-    # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '231, 727'),           # Select the 'New Order' tab.
-    ('click', '565, 796'),           # Focus on the 'Share Size' text box.
-    ('press_hotkeys', 'ctrl, a'),    # Select the existing value.
-    # Return the mouse pointer to its previous position.
-    ('back_to',),
-    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
-    # section.
-    ('execute_action', 'prepare_order_entry'),
-    ('calculate_share_size', 'long'), # Calculate the share size.
-    ('write_share_size',),           # Enter the calculated share size.
-    ('click', '499, 818'),           # Click the 'Market Order' button.
-    ('press_key', 'tab, 3'),         # Focus on the 'Buy Order' button.
-    # Speak to confirm that the buy order is ready.
-    ('speak_text', 'Long.'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',),
-    ('wait_for_key', 'space'),       # Wait for space input.
-    # Wait for the order execution.
-    ('wait_for_price', '224, 956, 470, 20, 0'),
-
-    # Execute the 'prepare_to_close_long_position' action in the 'Prepare to
-    # Close Long Position' section.
-    ('execute_action', 'prepare_to_close_long_position')]
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
 #### Copy Target Price (In Progress)
@@ -367,13 +323,51 @@ copy_target_price = [
     # Wait for the 'Edit Alert Settings' dialog box.
     ('wait_for_window', 'アラート設定編集'),
     ('show_window', 'アラート設定編集'), # Show the dialog box.
-    ('press_key', 'tab, 3'),         # Focus on the 'Target Price' text box.
-    ('press_hotkeys', 'ctrl, c'),    # Copy the target price.
-    ('press_hotkeys', 'alt, f4'),    # Close the dialog box.
-    ('click', '922, 170'),           # Click the 'Delete' button.
-    ('press_hotkeys', 'alt, f4'),    # Close the window.
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    ('press_key', 'tab, 3'),      # Focus on the 'Target Price' text box.
+    ('press_hotkeys', 'ctrl, c'), # Copy the target price.
+    ('press_hotkeys', 'alt, f4'), # Close the dialog box.
+    ('click', '922, 170'),        # Click the 'Delete' button.
+    ('press_hotkeys', 'alt, f4'), # Close the window.
+    ('back_to',)]          # Return the mouse pointer to its previous position.
+```
+
+#### Place Long Market Order
+
+The following `place_long_market_order` action shows the required windows and
+waits for a buy order with the maximum number of shares. If you place the
+order, it prepares a sell order for repayment.
+
+``` ini
+[HYPERSBI2 Actions]
+place_long_market_order = [
+    # Show the 'Summary' window.
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('click', '231, 727'),      # Select the 'New Order' tab.
+    # Open the margin trading type drop-down menu. The 'Tab' key does not
+    # reliably focus on the menu.
+    ('click', '254, 750'),
+    ('press_key', 'end'),         # Select the 'Day Trading on Margin' option.
+    ('press_key', 'enter'),       # Close the menu.
+    ('click', '565, 796'),        # Focus on the 'Share Size' text box.
+    ('press_hotkeys', 'ctrl, a'), # Select the existing value.
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # section.
+    ('execute_action', 'prepare_order_entry'),
+    ('calculate_share_size', 'long'), # Calculate the share size.
+    ('write_share_size',),            # Enter the calculated share size.
+    ('click', '499, 818'),            # Click the 'Market Order' button.
+    ('press_key', 'tab, 3'),          # Focus on the 'Buy Order' button.
+    ('speak_text', 'Long.'),    # Speak to confirm that the buy order is ready.
+    ('wait_for_key', 'space'),  # Wait for space input.
+    ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
+
+    ('click', '315, 727'), # Select the 'Repayment' tab.
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
+    # Position' section.
+    ('execute_action', 'prepare_to_close_position')]
 ```
 
 #### Place Long Stop Order (In Progress)
@@ -387,34 +381,37 @@ place_long_stop_order = [
     # Show the 'Summary' window.
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '231, 727'),           # Select the 'New Order' tab.
-    ('click', '481, 797'),           # Click the 'To Stop Order' button.
-    ('press_key', 'tab'),            # Focus on the 'Stop Price' text box.
-    ('press_hotkeys', 'ctrl, v'),    # Paste the target price copied above.
+    ('click', '231, 727'),      # Select the 'New Order' tab.
+    # Open the margin trading type drop-down menu. The 'Tab' key does not
+    # reliably focus on the menu.
+    ('click', '254, 750'),
+    ('press_key', 'end'),         # Select the 'Day Trading on Margin' option.
+    ('press_key', 'enter'),       # Close the menu.
+    ('click', '481, 797'),        # Click the 'To Stop Order' button.
+    ('press_key', 'tab'),         # Focus on the 'Stop Price' text box.
+    ('press_hotkeys', 'ctrl, v'), # Paste the target price copied above.
     # Round up the price to a valid tick size using ceiling rounding.
     ('press_key', 'up'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
-    # Return the mouse pointer to its previous position.
-    ('back_to',),
+    ('back_to',),          # Return the mouse pointer to its previous position.
     # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    ('write_share_size',),           # Enter the calculated share size.
-    ('click', '457, 818'),           # Click the 'Market Order' button.
-    ('press_key', 'tab, 3'),         # Focus on the 'Buy Order' button.
-    ('press_key', 'space'),          # Place the buy order.
-    ('click', '235, 796'),           # Click the 'To Regular Order' button.
-    # Speak to confirm the placement of the order.
-    ('speak_text', 'Long.'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',),
+    ('write_share_size',),            # Enter the calculated share size.
+    ('click', '457, 818'),            # Click the 'Market Order' button.
+    ('press_key', 'tab, 3'),          # Focus on the 'Buy Order' button.
+    ('press_key', 'space'),           # Place the buy order.
+    ('click', '235, 796'),            # Click the 'To Regular Order' button.
+    ('speak_text', 'Long.'),    # Speak to confirm the placement of the order.
     # Wait for the order execution.
-    ('wait_for_price', '224, 956, 470, 20, 0'),
+    ('wait_for_price', '224, 952, 235, 20, 0'),
 
-    # Execute the 'prepare_to_close_long_position' action in the 'Prepare to
-    # Close Long Position' section.
-    ('execute_action', 'prepare_to_close_long_position')]
+    ('click', '315, 727'), # Select the 'Repayment' tab.
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
+    # Position' section.
+    ('execute_action', 'prepare_to_close_position')]
 ```
 
 ### Input Map
@@ -424,40 +421,36 @@ The following input map maps mouse buttons and keyboard keys to actions.
 ``` ini
 [HYPERSBI2]
 input_map = {
-    # The left button is used to click widgets.
-    'left': '',
+    'left': '',                 # The left button is used to click widgets.
     # Execute the 'show_hide_watchlists' action below. The middle button also
     # toggles between prices and price changes in the order books.
     'middle': 'show_hide_watchlists',
-    # The right button is used for context menus.
-    'right': '',
+    'right': '',                # The right button is used for context menus.
     'x1': '',
     'x2': '',
     # Execute the inverse of the action below.
-    'f1': 'open_and_close_short_position',
-    # Execute the 'open_and_close_long_position' action in the 'Open and Close
-    # Long Position' section.
-    'f2': 'open_and_close_long_position',
-    # Execute the 'update_chart' action below.
-    'f3': 'update_chart',
-    # The F4 key is used to close a window.
-    'f4': '',
+    'f1': 'place_short_market_order',
+    # Execute the 'place_long_market_order' action in the 'Place Long Market
+    # Order' section.
+    'f2': 'place_long_market_order',
+    'f3': 'update_chart',       # Execute the 'update_chart' action below.
+    'f4': 'toggle_indicator',   # Execute the 'toggle_indicator' action below.
     # Execute the 'show_hide_watchlists' action below.
     'f5': 'show_hide_watchlists',
-    'f6': '',
+    # Execute the 'copy_target_price' action in the 'Copy Target Price'
+    # section.
+    'f6': 'copy_target_price',
     # Execute the 'watch_tick_count' action in the 'Replace Watchlist with
     # Hyper SBI 2 Ranking' section.
     'f7': 'watch_tick_count',
     # Execute the 'watch_active_stocks' action in the 'Replace Watchlist with
     # Market Data on Website' section.
     'f8': 'watch_active_stocks',
-    # The F9 key is used for manual recording in the 'Start and Stop Manual
-    # Recording' section.
-    'f9': '',
-    # Execute the 'toggle_indicator' action below.
-    'f10': 'toggle_indicator',
     # Execute the 'decrease_chart_time_frame' action below.
-    'f11': 'decrease_chart_time_frame',
+    'f9': 'decrease_chart_time_frame',
+    # Execute the 'increase_chart_time_frame' action below.
+    'f10': 'increase_chart_time_frame',
+    'f11': 'place_short_stop_order', # Execute the inverse of the action below.
     # Execute the 'place_long_stop_order' action in the 'Place Long Stop Order'
     # section.
     'f12': 'place_long_stop_order'}
@@ -466,40 +459,37 @@ input_map = {
 show_hide_watchlists = [
     ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
 toggle_indicator = [
-    ('toggle_indicator',)]           # Toggle the indicator.
+    ('toggle_indicator',)]      # Toggle the indicator.
 update_chart = [
     # Show the 'Chart' window.
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '1862, 48'),           # Click the 'Update' button.
-    ('click', '1862, 573'),          # Click the 'Update' button.
+    ('click', '1862, 48'),      # Click the 'Update' button.
+    ('click', '1862, 573'),     # Click the 'Update' button.
     # Show the 'Summary' window.
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 decrease_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('right_click', '1121, 76'),     # Focus on the time frame drop-down menu.
-    ('press_key', 'up'),             # Decrease the chart time frame.
+    ('right_click', '1121, 76'), # Focus on the time frame drop-down menu.
+    ('press_key', 'up'),         # Decrease the chart time frame.
     # Show the 'Summary' window.
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 increase_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('right_click', '1121, 76'),     # Focus on the time frame drop-down menu.
-    ('press_key', 'down'),           # Increase the chart time frame.
+    ('right_click', '1121, 76'), # Focus on the time frame drop-down menu.
+    ('press_key', 'down'),       # Increase the chart time frame.
     # Show the 'Summary' window.
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    # Return the mouse pointer to its previous position.
-    ('back_to',)]
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
 ### Schedules
@@ -606,3 +596,4 @@ speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
   * [ ] Replace utilization_ratio_entry with Spinbox
   * [ ] Add max_count to show_window()
   * [ ] Move screencast_directory to [trade.process]
+  * [ ] Fix back_to

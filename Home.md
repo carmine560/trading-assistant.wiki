@@ -214,13 +214,14 @@ window with new ones recognized in the “Rankings” window.
 ``` ini
 [HYPERSBI2 Actions]
 watch_tick_count = [
-    ('show_window', '登録銘柄'),  # Show the 'Watchlists' window.
-    ('press_hotkeys', 'ctrl, 7'), # Open the 'Rankings' window.
-    ('sleep', '0.2'),             # Sleep for 0.2 seconds.
-    ('click', '38, 39'),          # Select the 'Rankings' tab.
-    ('click', '88, 311'),         # Select the 'Tick Count' ranking.
-    ('click', '310, 63'),         # Click the 'Prime Market' button.
-    ('sleep', '0.4'),             # Sleep for 0.4 seconds.
+    ('show_window', '登録銘柄'),       # Show the 'Watchlists' window.
+    ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.
+    ('wait_for_window', 'ランキング'), # Wait for the window.
+    ('show_window', 'ランキング'),     # Show the dialog box.
+    ('click', '38, 39'),               # Select the 'Rankings' tab.
+    ('click', '88, 311'),              # Select the 'Tick Count' ranking.
+    ('click', '310, 63'),              # Click the 'Prime Market' button.
+    ('sleep', '0.4'),                  # Sleep for 0.4 seconds.
     # Recognize an alphanumeric column in the region, then copy symbols to the
     # clipboard.
     ('copy_symbols_from_column', '331, 152, 63, 661'),

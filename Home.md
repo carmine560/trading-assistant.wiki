@@ -352,7 +352,6 @@ place_long_market_order = [
     ('press_key', 'enter'),       # Close the menu.
     ('click', '565, 796'),        # Focus on the 'Share Size' text box.
     ('press_hotkeys', 'ctrl, a'), # Select the existing value.
-    ('back_to',),          # Return the mouse pointer to its previous position.
     # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
@@ -361,11 +360,11 @@ place_long_market_order = [
     ('click', '499, 818'),            # Click the 'Market Order' button.
     ('press_key', 'tab, 3'),          # Focus on the 'Buy Order' button.
     ('speak_text', 'Long.'),    # Speak to confirm that the buy order is ready.
-    ('wait_for_key', 'space'),  # Wait for space input.
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    ('wait_for_key', 'space'),                  # Wait for space input.
     ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
 
-    ('click', '315, 727'), # Select the 'Repayment' tab.
-    ('back_to',),          # Return the mouse pointer to its previous position.
+    ('click', '315, 727'),      # Select the 'Repayment' tab.
     # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
     # Position' section.
     ('execute_action', 'prepare_to_close_position')]
@@ -394,7 +393,6 @@ place_long_stop_order = [
     # Round up the price to a valid tick size using ceiling rounding.
     ('press_key', 'up'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
-    ('back_to',),          # Return the mouse pointer to its previous position.
     # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
@@ -405,11 +403,10 @@ place_long_stop_order = [
     ('press_key', 'space'),           # Place the buy order.
     ('click', '235, 796'),            # Click the 'To Regular Order' button.
     ('speak_text', 'Long.'),    # Speak to confirm the placement of the order.
-    # Wait for the order execution.
-    ('wait_for_price', '224, 952, 235, 20, 0'),
-
-    ('click', '315, 727'), # Select the 'Repayment' tab.
     ('back_to',),          # Return the mouse pointer to its previous position.
+    ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
+
+    ('click', '315, 727'),      # Select the 'Repayment' tab.
     # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
     # Position' section.
     ('execute_action', 'prepare_to_close_position')]
@@ -597,4 +594,4 @@ speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
   * [ ] Replace utilization_ratio_entry with Spinbox
   * [ ] Add max_count to show_window()
   * [ ] Move screencast_directory to [trade.process]
-  * [ ] Fix back_to
+  * [x] Fix recursively_execute_action()

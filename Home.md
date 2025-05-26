@@ -217,7 +217,7 @@ watch_tick_count = [
     ('show_window', '登録銘柄'),       # Show the 'Watchlists' window.
     ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.
     ('wait_for_window', 'ランキング'), # Wait for the window.
-    ('show_window', 'ランキング'),     # Show the dialog box.
+    ('show_window', 'ランキング'),     # Show the window.
     ('click', '38, 39'),               # Select the 'Rankings' tab.
     ('click', '88, 311'),              # Select the 'Tick Count' ranking.
     ('click', '310, 63'),              # Click the 'Prime Market' button.
@@ -319,7 +319,7 @@ copy_target_price = [
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('press_hotkeys', 'ctrl, g'),    # Open the 'Notifications' window.
     ('wait_for_window', '通知設定'), # Wait for the window.
-    ('show_window', '通知設定'),     # Show the dialog box.
+    ('show_window', '通知設定'),     # Show the window.
     ('click', '60, 75'),             # Select the 'Alert List' tab.
     ('click', '885, 170'),           # Click the 'Change' button.
     # Wait for the 'Edit Alert Settings' dialog box.

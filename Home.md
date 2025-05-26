@@ -273,6 +273,20 @@ watch_active_stocks = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
+#### Select Margin Trading Type (In Progress)
+
+``` ini
+[HYPERSBI2 Actions]
+select_margin_trading_type = [
+    # Open the margin trading type drop-down menu. The 'Tab' key does not
+    # reliably focus on the menu.
+    ('click', '254, 750'),
+    ('press_key', 'home'),      # Select the 'Cash' option.
+    # Select the 'Day Trading on Margin' option or another option if enabled.
+    ('press_key', 'down'),
+    ('press_key', 'enter')]     # Close the menu.
+```
+
 #### Prepare Order Entry (In Progress)
 
 ``` ini
@@ -345,12 +359,10 @@ place_long_market_order = [
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('click', '231, 727'),      # Select the 'New Order' tab.
-    # Open the margin trading type drop-down menu. The 'Tab' key does not
-    # reliably focus on the menu.
-    ('click', '254, 750'),
-    ('press_key', 'end'),       # Select the 'Day Trading on Margin' option.
-    ('press_key', 'enter'),     # Close the menu.
-    ('click', '499, 818'),      # Click the 'Market Order' button.
+    # Execute the 'select_margin_trading_type' action in the 'Select Margin
+    # Trading Type' section.
+    ('execute_action', 'select_margin_trading_type'),
+    ('click', '499, 818'),           # Click the 'Market Order' button.
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
     # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
     # section.
@@ -381,11 +393,9 @@ place_long_stop_order = [
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('click', '231, 727'),      # Select the 'New Order' tab.
-    # Open the margin trading type drop-down menu. The 'Tab' key does not
-    # reliably focus on the menu.
-    ('click', '254, 750'),
-    ('press_key', 'end'),         # Select the 'Day Trading on Margin' option.
-    ('press_key', 'enter'),       # Close the menu.
+    # Execute the 'select_margin_trading_type' action in the 'Select Margin
+    # Trading Type' section.
+    ('execute_action', 'select_margin_trading_type'),
     ('click', '481, 797'),        # Click the 'To Stop Order' button.
     ('press_key', 'tab'),         # Focus on the 'Stop Price' text box.
     ('press_hotkeys', 'ctrl, v'), # Paste the target price copied above.

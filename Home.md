@@ -297,10 +297,9 @@ prepare_order_entry = [
 ``` ini
 [HYPERSBI2 Actions]
 prepare_to_close_position = [
-    ('click', '628, 837'),        # Focus on the 'Share Size' text box.
-    ('press_hotkeys', 'ctrl, a'), # Select the existing value.
-    ('write_share_size',),        # Enter the calculated share size.
-    ('click', '470, 932'),        # Click the 'Market Order' button.
+    ('click', '628, 837'),   # Focus on the 'Share Size' text box.
+    ('write_share_size',),   # Enter the calculated share size.
+    ('click', '470, 932'),   # Click the 'Market Order' button.
     ('press_key', 'tab, 5'), # Focus on the 'Sell Order' or 'Buy Order' button.
     ('count_trades', '-10.0'),  # Count the number of trades for the day.
     # Speak the number above and notify you of the readiness of the closing

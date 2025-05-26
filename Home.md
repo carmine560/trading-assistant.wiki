@@ -348,17 +348,16 @@ place_long_market_order = [
     # Open the margin trading type drop-down menu. The 'Tab' key does not
     # reliably focus on the menu.
     ('click', '254, 750'),
-    ('press_key', 'end'),         # Select the 'Day Trading on Margin' option.
-    ('press_key', 'enter'),       # Close the menu.
-    ('click', '565, 796'),        # Focus on the 'Share Size' text box.
-    ('press_hotkeys', 'ctrl, a'), # Select the existing value.
+    ('press_key', 'end'),       # Select the 'Day Trading on Margin' option.
+    ('press_key', 'enter'),     # Close the menu.
+    ('click', '499, 818'),      # Click the 'Market Order' button.
+    ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
     # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     ('write_share_size',),            # Enter the calculated share size.
-    ('click', '499, 818'),            # Click the 'Market Order' button.
-    ('press_key', 'tab, 3'),          # Focus on the 'Buy Order' button.
+    ('press_key', 'tab, 4'),          # Focus on the 'Buy Order' button.
     ('speak_text', 'Long.'),    # Speak to confirm that the buy order is ready.
     ('back_to',),          # Return the mouse pointer to its previous position.
     ('wait_for_key', 'space'),                  # Wait for space input.

@@ -275,7 +275,7 @@ watch_active_stocks = [
 
 #### Select Margin Trading Type
 
-The following `select_margin_trading_type` subaction selects the appropriate
+The following `select_margin_trading_type` sub-action selects the appropriate
 margin trading type based on availability.
 
 ``` ini
@@ -292,7 +292,7 @@ select_margin_trading_type = [
 
 #### Prepare Order Entry
 
-The following `prepare_order_entry` subaction gathers trading information and
+The following `prepare_order_entry` sub-action gathers trading information and
 enforces risk controls.
 
 ``` ini
@@ -314,7 +314,7 @@ prepare_order_entry = [
 
 #### Prepare to Close Position
 
-The following `prepare_to_close_position` subaction prepares and confirms
+The following `prepare_to_close_position` sub-action prepares and confirms
 readiness for a closing order.
 
 ``` ini
@@ -333,8 +333,8 @@ prepare_to_close_position = [
 
 #### Copy Target Price
 
-The following `copy_target_price` subaction retrieves the target price from the
-alert settings and copies it to the clipboard.
+The following `copy_target_price` sub-action retrieves the target price from
+the alert settings and copies it to the clipboard.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -360,7 +360,7 @@ copy_target_price = [
 
 #### Place Stop Order
 
-The following `place_stop_order` subaction places a stop order and switches to
+The following `place_stop_order` sub-action places a stop order and switches to
 the regular order screen.
 
 ``` ini
@@ -409,9 +409,10 @@ place_long_market_order = [
 
 #### Place Long Stop Order
 
-The following `place_long_stop_order` action places a buy stop order, using the
-target price copied from an existing alert, with the maximum number of shares.
-If the position is executed, it prepares a sell order for repayment.
+The following `place_long_stop_order` action prepares and places a buy stop
+order, using the target price copied from an existing alert, with the maximum
+number of shares. If the position is executed, it prepares a sell order for
+repayment.
 
 ``` ini
 [HYPERSBI2 Actions]

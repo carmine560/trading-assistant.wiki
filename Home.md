@@ -315,7 +315,7 @@ prepare_order_entry = [
 #### Prepare to Close Position
 
 The following `prepare_to_close_position` sub-action prepares and confirms
-readiness for a closing order.
+readiness for a closing market order.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -325,8 +325,8 @@ prepare_to_close_position = [
     ('click', '470, 932'),   # Click the 'Market Order' button.
     ('press_key', 'tab, 5'), # Focus on the 'Sell Order' or 'Buy Order' button.
     ('count_trades', '-10.0'),  # Count the number of trades for the day.
-    # Speak the number above and notify you of the readiness of the closing
-    # order.
+    # Speak the number above and notify you of the readiness for the closing
+    # market order.
     ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
@@ -360,15 +360,15 @@ copy_target_price = [
 
 #### Place Stop Order
 
-The following `place_stop_order` sub-action places a stop order and switches to
-the regular order screen.
+The following `place_stop_order` sub-action places a stop market order and
+switches to the regular order screen.
 
 ``` ini
 [HYPERSBI2 Actions]
 place_stop_order = [
     ('click', '456, 818'),   # Click the 'Market Order' button.
     ('press_key', 'tab, 3'), # Focus on the 'Buy Order' or 'Sell Order' button.
-    ('press_key', 'space'),  # Place the stop order.
+    ('press_key', 'space'),  # Place the stop market order.
     ('click', '235, 796')]   # Click the 'To Regular Order' button.
 ```
 
@@ -376,7 +376,7 @@ place_stop_order = [
 
 The following `place_long_market_order` action prepares and waits for a buy
 market order with the maximum number of shares. If you place the order, it
-prepares a sell order for repayment.
+prepares a sell market order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -396,7 +396,8 @@ place_long_market_order = [
     ('calculate_share_size', 'long'), # Calculate the share size.
     ('write_share_size',),            # Enter the calculated share size.
     ('press_key', 'tab, 4'),          # Focus on the 'Buy Order' button.
-    ('speak_text', 'Long.'),    # Speak to confirm that the buy order is ready.
+    # Speak to confirm that the buy market order is ready.
+    ('speak_text', 'Long.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
     ('wait_for_key', 'space'),                  # Wait for space input.
     ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
@@ -410,9 +411,9 @@ place_long_market_order = [
 #### Place Long Stop Order
 
 The following `place_long_stop_order` action prepares and places a buy stop
-order, using the target price copied from an existing alert, with the maximum
-number of shares. If the position is executed, it prepares a sell order for
-repayment.
+market order, using the target price copied from an existing alert, with the
+maximum number of shares. If the position is executed, it prepares a sell
+market order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -440,7 +441,8 @@ place_long_stop_order = [
     ('write_share_size',),            # Enter the calculated share size.
     # Execute the 'place_stop_order' action in the 'Place Stop Order' section.
     ('execute_action', 'place_stop_order'),
-    ('speak_text', 'Long.'),    # Speak to confirm the placement of the order.
+    # Speak to confirm the placement of the buy stop market order.
+    ('speak_text', 'Long.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
     ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
 

@@ -492,7 +492,8 @@ input_map = {
     # Execute the inverse of the action below.
     'f11': 'place_short_stop_market_order',
     # Execute the 'place_long_stop_market_order' action in the 'Place Long Stop
-    # Market Order' section.
+    # Market Order' section. I assigned these actions to the right side because
+    # I use my left hand to set an alert with the mouse.
     'f12': 'place_long_stop_market_order'}
 
 [HYPERSBI2 Actions]

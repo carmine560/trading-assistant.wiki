@@ -375,8 +375,8 @@ place_stop_order = [
 #### Place Long Market Order
 
 The following `place_long_market_order` action prepares and waits for a buy
-order with the maximum number of shares. If you place the order, it prepares a
-sell order for repayment.
+market order with the maximum number of shares. If you place the order, it
+prepares a sell order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]

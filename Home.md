@@ -346,6 +346,17 @@ copy_target_price = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
+#### Place Stop Order (In Progress)
+
+``` ini
+[HYPERSBI2 Actions]
+place_stop_order = [
+    ('click', '456, 818'),   # Click the 'Market Order' button.
+    ('press_key', 'tab, 3'), # Focus on the 'Buy Order' or 'Sell Order' button.
+    ('press_key', 'space'),  # Place the stop order.
+    ('click', '235, 796')]   # Click the 'To Regular Order' button.
+```
+
 #### Place Long Market Order
 
 The following `place_long_market_order` action shows the required windows and
@@ -407,10 +418,8 @@ place_long_stop_order = [
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     ('write_share_size',),            # Enter the calculated share size.
-    ('click', '457, 818'),            # Click the 'Market Order' button.
-    ('press_key', 'tab, 3'),          # Focus on the 'Buy Order' button.
-    ('press_key', 'space'),           # Place the buy order.
-    ('click', '235, 796'),            # Click the 'To Regular Order' button.
+    # Execute the 'place_stop_order' action in the 'Place Stop Order' section.
+    ('execute_action', 'place_stop_order'),
     ('speak_text', 'Long.'),    # Speak to confirm the placement of the order.
     ('back_to',),          # Return the mouse pointer to its previous position.
     ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.

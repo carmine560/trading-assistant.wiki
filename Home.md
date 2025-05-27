@@ -273,7 +273,10 @@ watch_active_stocks = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
-#### Select Margin Trading Type (In Progress)
+#### Select Margin Trading Type
+
+The following `select_margin_trading_type` subaction selects the appropriate
+margin trading type based on availability.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -287,7 +290,10 @@ select_margin_trading_type = [
     ('press_key', 'enter')]     # Close the menu.
 ```
 
-#### Prepare Order Entry (In Progress)
+#### Prepare Order Entry
+
+The following `prepare_order_entry` subaction gathers trading information and
+enforces risk controls.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -306,7 +312,10 @@ prepare_order_entry = [
      'Maximum daily number of trades exceeded.')]
 ```
 
-#### Prepare to Close Position (In Progress)
+#### Prepare to Close Position
+
+The following `prepare_to_close_position` subaction prepares and confirms
+readiness for a closing order.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -322,7 +331,10 @@ prepare_to_close_position = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
-#### Copy Target Price (In Progress)
+#### Copy Target Price
+
+The following `copy_target_price` subaction retrieves the target price from the
+alert settings and copies it to the clipboard.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -346,7 +358,10 @@ copy_target_price = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
-#### Place Stop Order (In Progress)
+#### Place Stop Order
+
+The following `place_stop_order` subaction places a stop order and switches to
+the regular order screen.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -392,7 +407,12 @@ place_long_market_order = [
     ('execute_action', 'prepare_to_close_position')]
 ```
 
-#### Place Long Stop Order (In Progress)
+#### Place Long Stop Order
+
+The following `place_long_stop_order` action shows the required windows and
+places a buy stop order, using the target price copied from an existing alert,
+with the maximum number of shares. If the position is executed, it prepares a
+sell order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]

@@ -374,9 +374,9 @@ place_stop_order = [
 
 #### Place Long Market Order
 
-The following `place_long_market_order` action shows the required windows and
-waits for a buy order with the maximum number of shares. If you place the
-order, it prepares a sell order for repayment.
+The following `place_long_market_order` action prepares and waits for a buy
+order with the maximum number of shares. If you place the order, it prepares a
+sell order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -409,10 +409,9 @@ place_long_market_order = [
 
 #### Place Long Stop Order
 
-The following `place_long_stop_order` action shows the required windows and
-places a buy stop order, using the target price copied from an existing alert,
-with the maximum number of shares. If the position is executed, it prepares a
-sell order for repayment.
+The following `place_long_stop_order` action places a buy stop order, using the
+target price copied from an existing alert, with the maximum number of shares.
+If the position is executed, it prepares a sell order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]

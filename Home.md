@@ -358,14 +358,14 @@ copy_target_price = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
-#### Place Stop Order
+#### Place Stop Market Order
 
-The following `place_stop_order` sub-action places a stop market order and
-switches to the regular order screen.
+The following `place_stop_market_order` sub-action places a stop market order
+and switches to the regular order screen.
 
 ``` ini
 [HYPERSBI2 Actions]
-place_stop_order = [
+place_stop_market_order = [
     ('click', '456, 818'),   # Click the 'Market Order' button.
     ('press_key', 'tab, 3'), # Focus on the 'Buy Order' or 'Sell Order' button.
     ('press_key', 'space'),  # Place the stop market order.
@@ -408,16 +408,16 @@ place_long_market_order = [
     ('execute_action', 'prepare_to_close_position')]
 ```
 
-#### Place Long Stop Order
+#### Place Long Stop Market Order
 
-The following `place_long_stop_order` action prepares and places a buy stop
-market order, using the target price copied from an existing alert, with the
-maximum number of shares. If the position is executed, it prepares a sell
+The following `place_long_stop_market_order` action prepares and places a buy
+stop market order, using the target price copied from an existing alert, with
+the maximum number of shares. If the position is executed, it prepares a sell
 market order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]
-place_long_stop_order = [
+place_long_stop_market_order = [
     # Execute the 'copy_target_price' action in the 'Copy Target Price'
     # section.
     ('execute_action', 'copy_target_price'),
@@ -439,8 +439,9 @@ place_long_stop_order = [
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     ('write_share_size',),            # Enter the calculated share size.
-    # Execute the 'place_stop_order' action in the 'Place Stop Order' section.
-    ('execute_action', 'place_stop_order'),
+    # Execute the 'place_stop_market_order' action in the 'Place Stop Market
+    # Order' section.
+    ('execute_action', 'place_stop_market_order'),
     # Speak to confirm the placement of the buy stop market order.
     ('speak_text', 'Long.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
@@ -488,10 +489,11 @@ input_map = {
     'f9': 'decrease_chart_time_frame',
     # Execute the 'increase_chart_time_frame' action below.
     'f10': 'increase_chart_time_frame',
-    'f11': 'place_short_stop_order', # Execute the inverse of the action below.
-    # Execute the 'place_long_stop_order' action in the 'Place Long Stop Order'
-    # section.
-    'f12': 'place_long_stop_order'}
+    # Execute the inverse of the action below.
+    'f11': 'place_short_stop_market_order',
+    # Execute the 'place_long_stop_market_order' action in the 'Place Long Stop
+    # Market Order' section.
+    'f12': 'place_long_stop_market_order'}
 
 [HYPERSBI2 Actions]
 show_hide_watchlists = [

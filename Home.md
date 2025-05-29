@@ -588,7 +588,8 @@ The following action and schedule calculate CPU utilization and speak it.
 [HYPERSBI2 Actions]
 speak_cpu_utilization = [
     # Calculate CPU utilization for 1 second and speak it.
-    ('speak_cpu_utilization', '1')]
+    ('is_trading_day', 'True', [
+        ('speak_cpu_utilization', '1')])]
 
 [HYPERSBI2 Schedules]
 # Trigger the 'speak_cpu_utilization' action at 08:50:10.
@@ -604,16 +605,20 @@ market times, including the open, midday break, reopen, and close.
 [HYPERSBI2 Actions]
 speak_seconds_until_open = [
     # Speak seconds until the open.
-    ('speak_seconds_until_time', '${Market Data:opening_time}')]
+    ('is_trading_day', 'True', [
+        ('speak_seconds_until_time', '${Market Data:opening_time}')])]
 speak_seconds_until_midday_break = [
     # Speak seconds until the midday break.
-    ('speak_seconds_until_time', '${Market Data:midday_break_time}')]
+    ('is_trading_day', 'True', [
+        ('speak_seconds_until_time', '${Market Data:midday_break_time}')])]
 speak_seconds_until_reopen = [
     # Speak seconds until the reopen.
-    ('speak_seconds_until_time', '${Market Data:reopening_time}')]
+    ('is_trading_day', 'True', [
+        ('speak_seconds_until_time', '${Market Data:reopening_time}')])]
 speak_seconds_until_close = [
     # Speak seconds until the close.
-    ('speak_seconds_until_time', '${Market Data:closing_time}')]
+    ('is_trading_day', 'True', [
+        ('speak_seconds_until_time', '${Market Data:closing_time}')])]
 
 [HYPERSBI2 Schedules]
 # Trigger the 'speak_seconds_until_open' action at 08:59:00.
@@ -633,7 +638,7 @@ speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
 
 ## To Do
 
-  * [ ] Modify speak_seconds_until_open
+  * [x] Modify speak_seconds_until_open
   * [ ] Replace utilization_ratio_entry with Spinbox
   * [ ] Add max_count to show_window()
   * [ ] Move screencast_directory to [trade.process]

@@ -652,6 +652,19 @@ speak_30_seconds_until_reopen = ('12:29:30', 'speak_seconds_until_reopen')
 speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
 ```
 
+## Demonstration Video
+
+The following YouTube video demonstrates:
+
+  * the `login` action in the “[Login](#login)” section,
+  * the `watch_tick_count` action in the “[Replace Watchlist with Hyper SBI 2
+    Ranking](#replace-watchlist-with-hyper-sbi-2-ranking)” section,
+  * and the `place_long_market_order` action in the “[Place Long Market
+    Order](#place-long-market-order)” section.
+
+[![Python-assisted Discretionary Day Trading on Margin using Hyper SBI 2
+3.3.0](https://img.youtube.com/vi/e7vmm5BtsKc/0.jpg)](https://www.youtube.com/watch?v=e7vmm5BtsKc)
+
 ## To Do
 
   * [x] Modify speak_seconds_until_open

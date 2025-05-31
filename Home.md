@@ -372,6 +372,18 @@ place_stop_market_order = [
     ('click', '235, 796')]   # Click the 'To Regular Order' button.
 ```
 
+#### Cancel All Orders
+
+The following `cancel_all_orders` sub-action cancels all pending orders.
+
+``` ini
+[HYPERSBI2 Actions]
+cancel_all_orders = [
+    ('click', '567, 727'), # Select the 'Cancel' tab.
+    ('click', '221, 998'), # Click the 'Cancel All' button.
+    ('back_to',)]          # Return the mouse pointer to its previous position.
+```
+
 #### Place Long Market Order
 
 The following `place_long_market_order` action prepares and waits for a buy
@@ -399,7 +411,9 @@ place_long_market_order = [
     # Speak to confirm that the buy market order is ready.
     ('speak_text', 'Long.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
-    ('wait_for_key', 'space'),                  # Wait for space input.
+    # Wait for a 'Space' key press. If the 'Esc' key is pressed, remove the
+    # focus from the button.
+    ('wait_for_key', 'space', [('press_hotkeys', 'shift, tab')]),
     ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
 
     ('click', '315, 727'),      # Select the 'Repayment' tab.
@@ -445,7 +459,9 @@ place_long_stop_market_order = [
     # Speak to confirm the placement of the buy stop market order.
     ('speak_text', 'Long.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
-    ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
+    # Wait for the order execution. If the 'Esc' key is pressed, cancel all
+    # pending orders.
+    ('wait_for_price', '224, 952, 235, 20, 0', 'cancel_all_orders'),
 
     ('click', '315, 727'),      # Select the 'Repayment' tab.
     # Execute the 'prepare_to_close_position' action in the 'Prepare to Close

@@ -479,6 +479,11 @@ place_long_stop_market_order = [
 
 The following input map maps mouse buttons and keyboard keys to actions.
 
+> **Note**: I assigned the `place_long_stop_market_order` action in the “[Place
+> Long Stop Market Order](#place-long-stop-market-order)” section—and its
+> inverse—to the right side because I use my left hand to set an alert with the
+> mouse.
+
 ``` ini
 [HYPERSBI2]
 input_map = {
@@ -514,8 +519,7 @@ input_map = {
     # Execute the inverse of the action below.
     'f11': 'place_short_stop_market_order',
     # Execute the 'place_long_stop_market_order' action in the 'Place Long Stop
-    # Market Order' section. I assigned these actions to the right side because
-    # I use my left hand to set an alert with the mouse.
+    # Market Order' section.
     'f12': 'place_long_stop_market_order'}
 
 [HYPERSBI2 Actions]

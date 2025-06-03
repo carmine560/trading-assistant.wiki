@@ -355,7 +355,7 @@ copy_target_price = [
     # Wait for the 'Edit Alert Settings' dialog box.
     ('wait_for_window', 'アラート設定編集'),
     ('show_window', 'アラート設定編集'), # Show the dialog box.
-    ('sleep', '0.2'),                    # Sleep for 0.2 seconds.
+    ('sleep', '0.3'),                    # Sleep for 0.3 seconds.
     ('press_key', 'tab, 3'),      # Focus on the 'Target Price' text box.
     ('press_hotkeys', 'ctrl, c'), # Copy the target price.
     ('press_hotkeys', 'alt, f4'), # Close the dialog box.

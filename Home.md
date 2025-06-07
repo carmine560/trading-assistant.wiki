@@ -367,7 +367,7 @@ copy_target_price = [
 #### Place Stop Market Order
 
 The following `place_stop_market_order` sub-action places a stop market order
-and switches to the regular order screen.
+and switches to the standard order screen.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -375,7 +375,7 @@ place_stop_market_order = [
     ('click', '456, 818'),   # Click the 'Market Order' button.
     ('press_key', 'tab, 3'), # Focus on the 'Buy Order' or 'Sell Order' button.
     ('press_key', 'space'),  # Place the stop market order.
-    ('click', '235, 796')]   # Click the 'To Regular Order' button.
+    ('click', '235, 796')]   # Click the 'To Standard Order' button.
 ```
 
 #### Cancel All Orders

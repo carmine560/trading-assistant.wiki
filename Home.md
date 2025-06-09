@@ -360,7 +360,6 @@ copy_target_price = [
     ('press_hotkeys', 'ctrl, c'), # Copy the target price.
     ('press_hotkeys', 'alt, f4'), # Close the dialog box.
     ('click', '922, 170'),        # Click the 'Delete' button.
-    ('press_hotkeys', 'alt, f4'), # Close the window.
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 

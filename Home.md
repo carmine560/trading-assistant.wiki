@@ -336,10 +336,9 @@ prepare_to_close_position = [
 The following `copy_target_price` sub-action retrieves the target price from
 the alert settings and copies it to the clipboard.
 
-> **Note**: If the `sleep` delay is too short, the `press_key` command may fail
-> to focus on the “Target Price” text box, causing the clipboard to retain an
-> outdated value. An incorrect target price could result in unintended order
-> execution.
+> **Note**: Pressing the `Tab` key multiple times may fail to focus on the
+> “Target Price” text box, causing the clipboard to retain an outdated value.
+> An incorrect target price could result in unintended order execution.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -355,11 +354,11 @@ copy_target_price = [
     # Wait for the 'Edit Alert Settings' dialog box.
     ('wait_for_window', 'アラート設定編集'),
     ('show_window', 'アラート設定編集'), # Show the dialog box.
-    ('sleep', '0.7'),                    # Sleep for 0.7 seconds.
-    ('press_key', 'tab, 3'),      # Focus on the 'Target Price' text box.
-    ('press_hotkeys', 'ctrl, c'), # Copy the target price.
-    ('press_hotkeys', 'alt, f4'), # Close the dialog box.
-    ('click', '922, 170'),        # Click the 'Delete' button.
+    ('click', '142, 172'),               # Click the 'Target Price' text box.
+    ('press_hotkeys', 'ctrl, a'),        # Select the existing value.
+    ('press_hotkeys', 'ctrl, c'),        # Copy the target price.
+    ('press_hotkeys', 'alt, f4'),        # Close the dialog box.
+    ('click', '922, 170'),               # Click the 'Delete' button.
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 

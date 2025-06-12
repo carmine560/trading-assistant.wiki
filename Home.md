@@ -680,3 +680,4 @@ The following YouTube video demonstrates:
   * [ ] Add max_count to show_window()
   * [ ] Move screencast_directory to [trade.process]
   * [x] Fix recursively_execute_action()
+  * [ ] Fix execute_action()

@@ -681,3 +681,4 @@ The following YouTube video demonstrates:
   * [ ] Move screencast_directory to [trade.process]
   * [x] Fix recursively_execute_action()
   * [x] Fix execute_action
+  * [ ] Add authentication_code to [trade.process]

@@ -42,7 +42,8 @@ login = [
     # Wait for the 'Pre-authentication of Trading Password' dialog box.
     ('wait_for_window', '取引パスワードのプレ認証'),
     ('show_window', '取引パスワードのプレ認証'), # Show the dialog box.
-    ('write_string', 'TRADING_PASSWORD'),        # Enter your trading password.
+    # Enter your trading password.
+    ('write_string', '${HYPERSBI2:trading_password}'),
     ('press_key', 'tab'),       # Focus on the 'Acknowledgment' checkbox.
     ('press_key', 'space'),     # Check the checkbox.
     ('press_key', 'tab'),       # Focus on the 'Authenticate' button.
@@ -681,4 +682,4 @@ The following YouTube video demonstrates:
   * [ ] Move screencast_directory to [trade.process]
   * [x] Fix recursively_execute_action()
   * [x] Fix execute_action
-  * [ ] Add authentication_code to [trade.process]
+  * [x] Add trading_password and authentication_code

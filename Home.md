@@ -679,7 +679,7 @@ The following YouTube video demonstrates:
   * [x] Modify speak_seconds_until_open
   * [ ] Replace utilization_ratio_entry with Spinbox
   * [ ] Add max_count to show_window()
-  * [ ] Move screencast_directory to [trade.process]
+  * [x] Move screencast_directory and screencast_regex to [trade.process]
   * [x] Fix recursively_execute_action()
   * [x] Fix execute_action
   * [x] Add trading_password and authentication_code

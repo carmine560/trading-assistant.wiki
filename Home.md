@@ -345,9 +345,6 @@ the alert settings and copies it to the clipboard.
 ``` ini
 [HYPERSBI2 Actions]
 copy_target_price = [
-    # Show the 'Chart' window.
-    ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('press_hotkeys', 'ctrl, g'),    # Open the 'Notifications' window.
     ('wait_for_window', '通知設定'), # Wait for the window.
     ('show_window', '通知設定'),     # Show the window.

@@ -351,7 +351,7 @@ copy_target_price = [
     ('click', '60, 75'),             # Select the 'Alert List' tab.
     ('click', '885, 170'),           # Click the 'Change' button.
     # Wait for the 'Edit Alert Settings' dialog box.
-    ('wait_for_window', 'アラート設定編集'),
+    ('wait_for_window', 'アラート設定編集', [('hide_window', '通知設定')]),
     ('show_window', 'アラート設定編集'), # Show the dialog box.
     ('click', '142, 172'),               # Click the 'Target Price' text box.
     ('press_hotkeys', 'ctrl, a'),        # Select the existing value.

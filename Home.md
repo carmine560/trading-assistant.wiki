@@ -322,8 +322,7 @@ readiness for a closing market order.
 ``` ini
 [HYPERSBI2 Actions]
 prepare_to_close_position = [
-    ('click', '628, 837'),   # Focus on the 'Share Size' text box.
-    ('write_share_size',),   # Enter the calculated share size.
+    ('click', '636, 859'),   # Click the 'All Shares' button.
     ('click', '470, 932'),   # Click the 'Market Order' button.
     ('press_key', 'tab, 5'), # Focus on the 'Sell Order' or 'Buy Order' button.
     ('count_trades', '-10.0'),  # Count the number of trades for the day.
@@ -419,8 +418,54 @@ place_long_market_order = [
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for a 'Space' key press. If the 'Esc' key is pressed, remove the
     # focus from the button.
-    ('wait_for_key', 'space', [('press_hotkeys', 'shift, tab')]),
+    ('wait_for_key', 'space', [
+        ('press_hotkeys', 'shift, tab')]),
     ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
+
+    ('click', '315, 727'),      # Select the 'Repayment' tab.
+    # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
+    # Position' section.
+    ('execute_action', 'prepare_to_close_position')]
+```
+
+#### Place Long Limit Order (In Progress)
+
+The following `place_long_limit_order` action prepares and waits for a buy
+limit order with the maximum number of shares. If you place the order, it
+prepares a sell market order for repayment.
+
+``` ini
+[HYPERSBI2 Actions]
+place_long_limit_order = [
+    # Execute the 'copy_target_price' action in the 'Copy Target Price'
+    # section.
+    ('execute_action', 'copy_target_price'),
+    # Show the 'Summary' window.
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('click', '231, 727'),      # Select the 'New Order' tab.
+    # Execute the 'select_margin_trading_type' action in the 'Select Margin
+    # Trading Type' section.
+    ('execute_action', 'select_margin_trading_type'),
+    ('click', '465, 818'),           # Click the 'Limit Order' button.
+    ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
+    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # section.
+    ('execute_action', 'prepare_order_entry'),
+    ('calculate_share_size', 'long'), # Calculate the share size.
+    ('write_share_size',),            # Enter the calculated share size.
+    ('press_key', 'tab, 2'),          # Focus on the 'Limit Price' text box.
+    ('press_hotkeys', 'ctrl, v'),     # Paste the target price copied above.
+    # Round down the price to a valid tick size using floor rounding.
+    ('press_key', 'down'),
+    ('press_key', 'tab, 4'),          # Focus on the 'Buy Order' button.
+    ('press_key', 'space'),           # Place the stop market order.
+    # Speak to confirm that the buy market order is ready.
+    ('speak_text', 'Long.'),
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    # Wait for the order execution. If the 'Esc' key is pressed, cancel all
+    # pending orders.
+    ('wait_for_price', '224, 952, 235, 20, 0', 'cancel_all_orders'),
 
     ('click', '315, 727'),      # Select the 'Repayment' tab.
     # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
@@ -503,19 +548,18 @@ input_map = {
     'f4': 'toggle_indicator',   # Execute the 'toggle_indicator' action below.
     # Execute the 'show_hide_watchlists' action below.
     'f5': 'show_hide_watchlists',
-    # Execute the 'copy_target_price' action in the 'Copy Target Price'
-    # section.
-    'f6': 'copy_target_price',
     # Execute the 'watch_tick_count' action in the 'Replace Watchlist with
     # Hyper SBI 2 Ranking' section.
-    'f7': 'watch_tick_count',
-    # Execute the 'watch_active_stocks' action in the 'Replace Watchlist with
-    # Market Data on Website' section.
-    'f8': 'watch_active_stocks',
+    'f6': 'watch_tick_count',
     # Execute the 'decrease_chart_time_frame' action below.
-    'f9': 'decrease_chart_time_frame',
+    'f7': 'decrease_chart_time_frame',
     # Execute the 'increase_chart_time_frame' action below.
-    'f10': 'increase_chart_time_frame',
+    'f8': 'increase_chart_time_frame',
+    # Execute the inverse of the action below.
+    'f9': 'place_short_limit_order',
+    # Execute the 'place_long_limit_order' action in the 'Place Long Limit
+    # Order' section.
+    'f10': 'place_long_limit_order',
     # Execute the inverse of the action below.
     'f11': 'place_short_stop_market_order',
     # Execute the 'place_long_stop_market_order' action in the 'Place Long Stop
@@ -523,10 +567,6 @@ input_map = {
     'f12': 'place_long_stop_market_order'}
 
 [HYPERSBI2 Actions]
-show_hide_watchlists = [
-    ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
-toggle_indicator = [
-    ('toggle_indicator',)]      # Toggle the indicator.
 update_chart = [
     # Show the 'Chart' window.
     ('show_window',
@@ -537,6 +577,10 @@ update_chart = [
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
+toggle_indicator = [
+    ('toggle_indicator',)]      # Toggle the indicator.
+show_hide_watchlists = [
+    ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
 decrease_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window',

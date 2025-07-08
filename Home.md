@@ -391,7 +391,7 @@ cancel_all_orders = [
 
 #### Place Long Market Order
 
-The following `place_long_market_order` action prepares and waits for a buy
+The following `place_long_market_order` action prepares and waits for a long
 market order with the maximum number of shares. If you place the order, it
 prepares a sell market order for repayment.
 
@@ -413,8 +413,8 @@ place_long_market_order = [
     ('calculate_share_size', 'long'), # Calculate the share size.
     ('write_share_size',),            # Enter the calculated share size.
     ('press_key', 'tab, 4'),          # Focus on the 'Buy Order' button.
-    # Speak to confirm that the buy market order is ready.
-    ('speak_text', 'Long.'),
+    # Speak to confirm that the long market order is ready.
+    ('speak_text', 'Long market order.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for a 'Space' key press. If the 'Esc' key is pressed, remove the
     # focus from the button.
@@ -428,9 +428,9 @@ place_long_market_order = [
     ('execute_action', 'prepare_to_close_position')]
 ```
 
-#### Place Long Limit Order (In Progress)
+#### Place Long Limit Order
 
-The following `place_long_limit_order` action prepares and waits for a buy
+The following `place_long_limit_order` action prepares and waits for a long
 limit order with the maximum number of shares. If you place the order, it
 prepares a sell market order for repayment.
 
@@ -460,8 +460,8 @@ place_long_limit_order = [
     ('press_key', 'down'),
     ('press_key', 'tab, 4'),          # Focus on the 'Buy Order' button.
     ('press_key', 'space'),           # Place the stop market order.
-    # Speak to confirm that the buy market order is ready.
-    ('speak_text', 'Long.'),
+    # Speak to confirm that the long market order is ready.
+    ('speak_text', 'Long limit order.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for the order execution. If the 'Esc' key is pressed, cancel all
     # pending orders.
@@ -475,7 +475,7 @@ place_long_limit_order = [
 
 #### Place Long Stop Market Order
 
-The following `place_long_stop_market_order` action prepares and places a buy
+The following `place_long_stop_market_order` action prepares and places a long
 stop market order, using the target price copied from an existing alert, with
 the maximum number of shares. If the position is executed, it prepares a sell
 market order for repayment.
@@ -507,8 +507,8 @@ place_long_stop_market_order = [
     # Execute the 'place_stop_market_order' action in the 'Place Stop Market
     # Order' section.
     ('execute_action', 'place_stop_market_order'),
-    # Speak to confirm the placement of the buy stop market order.
-    ('speak_text', 'Long.'),
+    # Speak to confirm the placement of the long stop market order.
+    ('speak_text', 'Long stop market order.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for the order execution. If the 'Esc' key is pressed, cancel all
     # pending orders.
@@ -524,10 +524,11 @@ place_long_stop_market_order = [
 
 The following input map maps mouse buttons and keyboard keys to actions.
 
-> **Note**: I assigned the `place_long_stop_market_order` action in the “[Place
-> Long Stop Market Order](#place-long-stop-market-order)” section—and its
-> inverse—to the right side because I use my left hand to set an alert with the
-> mouse.
+> **Note**: I assigned the `place_long_limit_order` action in the “[Place Long
+> Limit Order](#place-long-limit-order)” and the `place_long_stop_market_order`
+> action in the “[Place Long Stop Market Order](#place-long-stop-market-order)”
+> section—and their inverses—to the right-side function keys because I use my
+> left hand to set an alert with the mouse.
 
 ``` ini
 [HYPERSBI2]

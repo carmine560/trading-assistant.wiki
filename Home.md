@@ -716,13 +716,3 @@ The following YouTube video demonstrates:
 
 [![Python-assisted Discretionary Day Trading on Margin using Hyper SBI 2
 3.3.0](https://img.youtube.com/vi/e7vmm5BtsKc/0.jpg)](https://www.youtube.com/watch?v=e7vmm5BtsKc)
-
-## To Do
-
-  * [x] Modify speak_seconds_until_open
-  * [ ] Replace utilization_ratio_entry with Spinbox
-  * [ ] Add max_count to show_window()
-  * [x] Move screencast_directory and screencast_regex to [trade.process]
-  * [x] Fix recursively_execute_action()
-  * [x] Fix execute_action
-  * [x] Add trading_password and authentication_code

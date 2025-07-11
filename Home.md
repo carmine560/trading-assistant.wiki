@@ -300,6 +300,10 @@ enforces risk controls.
 ``` ini
 [HYPERSBI2 Actions]
 prepare_order_entry = [
+    # Show the 'Summary' window.
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('click', '231, 727'),      # Select the 'New Order' tab.
     # Get the symbol from the 'Summary' window.
     ('get_symbol',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
@@ -398,21 +402,17 @@ prepares a sell market order for repayment.
 ``` ini
 [HYPERSBI2 Actions]
 place_long_market_order = [
-    # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '231, 727'),      # Select the 'New Order' tab.
+    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # section.
+    ('execute_action', 'prepare_order_entry'),
+    ('calculate_share_size', 'long'), # Calculate the share size.
     # Execute the 'select_margin_trading_type' action in the 'Select Margin
     # Trading Type' section.
     ('execute_action', 'select_margin_trading_type'),
     ('click', '499, 818'),           # Click the 'Market Order' button.
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
-    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
-    # section.
-    ('execute_action', 'prepare_order_entry'),
-    ('calculate_share_size', 'long'), # Calculate the share size.
-    ('write_share_size',),            # Enter the calculated share size.
-    ('press_key', 'tab, 4'),          # Focus on the 'Buy Order' button.
+    ('write_share_size',),           # Enter the calculated share size.
+    ('press_key', 'tab, 4'),         # Focus on the 'Buy Order' button.
     # Speak to confirm that the long market order is ready.
     ('speak_text', 'Long market order.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
@@ -440,26 +440,22 @@ place_long_limit_order = [
     # Execute the 'copy_target_price' action in the 'Copy Target Price'
     # section.
     ('execute_action', 'copy_target_price'),
-    # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '231, 727'),      # Select the 'New Order' tab.
+    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # section.
+    ('execute_action', 'prepare_order_entry'),
+    ('calculate_share_size', 'long'), # Calculate the share size.
     # Execute the 'select_margin_trading_type' action in the 'Select Margin
     # Trading Type' section.
     ('execute_action', 'select_margin_trading_type'),
     ('click', '465, 818'),           # Click the 'Limit Order' button.
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
-    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
-    # section.
-    ('execute_action', 'prepare_order_entry'),
-    ('calculate_share_size', 'long'), # Calculate the share size.
-    ('write_share_size',),            # Enter the calculated share size.
-    ('press_key', 'tab, 2'),          # Focus on the 'Limit Price' text box.
-    ('press_hotkeys', 'ctrl, v'),     # Paste the target price copied above.
+    ('write_share_size',),           # Enter the calculated share size.
+    ('press_key', 'tab, 2'),         # Focus on the 'Limit Price' text box.
+    ('press_hotkeys', 'ctrl, v'),    # Paste the target price copied above.
     # Round down the price to a valid tick size using floor rounding.
     ('press_key', 'down'),
-    ('press_key', 'tab, 4'),          # Focus on the 'Buy Order' button.
-    ('press_key', 'space'),           # Place the stop market order.
+    ('press_key', 'tab, 4'),    # Focus on the 'Buy Order' button.
+    ('press_key', 'space'),     # Place the stop market order.
     # Speak to confirm that the long market order is ready.
     ('speak_text', 'Long limit order.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
@@ -486,10 +482,10 @@ place_long_stop_market_order = [
     # Execute the 'copy_target_price' action in the 'Copy Target Price'
     # section.
     ('execute_action', 'copy_target_price'),
-    # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    ('click', '231, 727'),      # Select the 'New Order' tab.
+    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # section.
+    ('execute_action', 'prepare_order_entry'),
+    ('calculate_share_size', 'long'), # Calculate the share size.
     # Execute the 'select_margin_trading_type' action in the 'Select Margin
     # Trading Type' section.
     ('execute_action', 'select_margin_trading_type'),
@@ -499,11 +495,7 @@ place_long_stop_market_order = [
     # Round up the price to a valid tick size using ceiling rounding.
     ('press_key', 'up'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
-    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
-    # section.
-    ('execute_action', 'prepare_order_entry'),
-    ('calculate_share_size', 'long'), # Calculate the share size.
-    ('write_share_size',),            # Enter the calculated share size.
+    ('write_share_size',),           # Enter the calculated share size.
     # Execute the 'place_stop_market_order' action in the 'Place Stop Market
     # Order' section.
     ('execute_action', 'place_stop_market_order'),

@@ -152,7 +152,7 @@ intervals for the “Chart” window.
 initialize_chart_intervals = [
     # Show the 'Chart' window.
     ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
     ('click', '1121, 76'),      # Open the time frame drop-down menu.
     ('press_key', 'home'),      # Select the 'Tick' time frame.
     ('press_key', 'enter'),     # Close the menu.
@@ -563,7 +563,7 @@ input_map = {
 update_chart = [
     # Show the 'Chart' window.
     ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
     ('click', '1862, 48'),      # Click the 'Update' button.
     ('click', '1862, 573'),     # Click the 'Update' button.
     # Show the 'Summary' window.
@@ -577,7 +577,7 @@ show_hide_watchlists = [
 decrease_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
     ('right_click', '1121, 76'), # Focus on the time frame drop-down menu.
     ('press_key', 'up'),         # Decrease the chart time frame.
     # Show the 'Summary' window.
@@ -587,7 +587,7 @@ decrease_chart_time_frame = [
 increase_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)'),
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
     ('right_click', '1121, 76'), # Focus on the time frame drop-down menu.
     ('press_key', 'down'),       # Increase the chart time frame.
     # Show the 'Summary' window.

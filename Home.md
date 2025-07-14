@@ -402,11 +402,11 @@ prepares a sell market order for repayment.
 ``` ini
 [HYPERSBI2 Actions]
 place_long_market_order = [
-    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # Execute the 'prepare_order_entry' sub-action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    # Execute the 'select_margin_trading_type' action in the 'Select Margin
+    # Execute the 'select_margin_trading_type' sub-action in the 'Select Margin
     # Trading Type' section.
     ('execute_action', 'select_margin_trading_type'),
     ('click', '499, 818'),           # Click the 'Market Order' button.
@@ -423,8 +423,8 @@ place_long_market_order = [
     ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
 
     ('click', '315, 727'),      # Select the 'Repayment' tab.
-    # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
-    # Position' section.
+    # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
+    # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
 ```
 
@@ -437,14 +437,14 @@ prepares a sell market order for repayment.
 ``` ini
 [HYPERSBI2 Actions]
 place_long_limit_order = [
-    # Execute the 'copy_target_price' action in the 'Copy Target Price'
+    # Execute the 'copy_target_price' sub-action in the 'Copy Target Price'
     # section.
     ('execute_action', 'copy_target_price'),
-    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # Execute the 'prepare_order_entry' sub-action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    # Execute the 'select_margin_trading_type' action in the 'Select Margin
+    # Execute the 'select_margin_trading_type' sub-action in the 'Select Margin
     # Trading Type' section.
     ('execute_action', 'select_margin_trading_type'),
     ('click', '465, 818'),           # Click the 'Limit Order' button.
@@ -459,13 +459,13 @@ place_long_limit_order = [
     # Speak to confirm that the long market order is ready.
     ('speak_text', 'Long limit order.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
-    # Wait for the order execution. If the 'Esc' key is pressed, cancel all
-    # pending orders.
+    # Wait for the order execution. If the 'Esc' key is pressed, execute the
+    # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
     ('wait_for_price', '224, 952, 235, 20, 0', 'cancel_all_orders'),
 
     ('click', '315, 727'),      # Select the 'Repayment' tab.
-    # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
-    # Position' section.
+    # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
+    # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
 ```
 
@@ -479,14 +479,14 @@ market order for repayment.
 ``` ini
 [HYPERSBI2 Actions]
 place_long_stop_market_order = [
-    # Execute the 'copy_target_price' action in the 'Copy Target Price'
+    # Execute the 'copy_target_price' sub-action in the 'Copy Target Price'
     # section.
     ('execute_action', 'copy_target_price'),
-    # Execute the 'prepare_order_entry' action in the 'Prepare Order Entry'
+    # Execute the 'prepare_order_entry' sub-action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    # Execute the 'select_margin_trading_type' action in the 'Select Margin
+    # Execute the 'select_margin_trading_type' sub-action in the 'Select Margin
     # Trading Type' section.
     ('execute_action', 'select_margin_trading_type'),
     ('click', '481, 797'),        # Click the 'To Stop Order' button.
@@ -496,19 +496,19 @@ place_long_stop_market_order = [
     ('press_key', 'up'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
     ('write_share_size',),           # Enter the calculated share size.
-    # Execute the 'place_stop_market_order' action in the 'Place Stop Market
-    # Order' section.
+    # Execute the 'place_stop_market_order' sub-action in the 'Place Stop
+    # Market Order' section.
     ('execute_action', 'place_stop_market_order'),
     # Speak to confirm the placement of the long stop market order.
     ('speak_text', 'Long stop market order.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
-    # Wait for the order execution. If the 'Esc' key is pressed, cancel all
-    # pending orders.
+    # Wait for the order execution. If the 'Esc' key is pressed, execute the
+    # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
     ('wait_for_price', '224, 952, 235, 20, 0', 'cancel_all_orders'),
 
     ('click', '315, 727'),      # Select the 'Repayment' tab.
-    # Execute the 'prepare_to_close_position' action in the 'Prepare to Close
-    # Position' section.
+    # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
+    # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
 ```
 

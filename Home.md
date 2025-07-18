@@ -197,7 +197,7 @@ initialize_chart_intervals = [
     ('press_key', 'enter'),     # Close the menu.
     ('click', '1121, 76'),      # Open the time frame drop-down menu.
     ('press_key', 'home'),      # Select the 'Tick' time frame.
-    ('press_key', 'down, 2'),   # Select the '3-minute' time frame.
+    ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```

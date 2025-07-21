@@ -541,8 +541,9 @@ input_map = {
     # Execute the 'place_long_market_order' action in the 'Place Long Market
     # Order' section.
     'f2': 'place_long_market_order',
-    'f3': 'update_chart',       # Execute the 'update_chart' action below.
-    'f4': 'toggle_indicator',   # Execute the 'toggle_indicator' action below.
+    'f3': 'update_chart',     # Execute the 'update_chart' action below.
+    # Execute the 'show_hide_indicator' action below.
+    'f4': 'show_hide_indicator',
     # Execute the 'show_hide_watchlists' action below.
     'f5': 'show_hide_watchlists',
     # Execute the 'watch_tick_count' action in the 'Replace Watchlist with
@@ -574,8 +575,8 @@ update_chart = [
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
-toggle_indicator = [
-    ('toggle_indicator',)]      # Toggle the indicator.
+show_hide_indicator = [
+    ('show_hide_indicator',)]   # Show or hide the indicator.
 show_hide_watchlists = [
     ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
 decrease_chart_time_frame = [

@@ -84,7 +84,8 @@ login = [
     # 08:50:00-${HYPERSBI2:end_time}. This serves as a fallback if the
     # 'start_trading_recording' schedule fails to start the recording.
     ('is_now_after', '08:50:00', [
-        ('is_now_before', '${HYPERSBI2:end_time}', 'start_manual_recording')])]
+        ('is_now_before', '${HYPERSBI2:end_time}', 'start_manual_recording')]),
+    ('show_hide_indicator',)]
 ```
 
 #### Initialize Watchlists Intervals

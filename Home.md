@@ -157,18 +157,7 @@ initialize_chart_intervals = [
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
     ('click', '1121, 76'),      # Open the time frame drop-down menu.
     ('press_key', 'home'),      # Select the 'Tick' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    ('click', '1566, 76'),      # Select the '600-bars' chart interval.
-    ('click', '1121, 76'),      # Open the time frame drop-down menu.
-    ('press_key', 'down'),      # Select the '1-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    ('click', '1566, 76'),      # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),      # Open the time frame drop-down menu.
-    ('press_key', 'down'),      # Select the '3-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    ('click', '1566, 76'),      # Select the '100-bars' chart interval.
-    ('click', '1121, 76'),      # Open the time frame drop-down menu.
-    ('press_key', 'down'),      # Select the '5-minute' time frame.
+    ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     ('click', '1266, 76'),      # Select the '1-day' chart interval.
     ('click', '1121, 76'),      # Open the time frame drop-down menu.

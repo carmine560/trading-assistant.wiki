@@ -198,9 +198,9 @@ initialize_chart_intervals = [
 The following `watch_tick_count` action replaces the stocks in the “Watchlists”
 window with new ones recognized in the “Rankings” window.
 
-> **Note**: Hyper SBI updates the “Rankings” window in real time, but the text
-> recognition by Tesseract is not as accurate as the scraped market data in the
-> “[Create Startup
+> **Note**: Hyper SBI 2 updates the “Rankings” window in real time, but the
+> text recognition by Tesseract is not as accurate as the scraped market data
+> in the “[Create Startup
 > Script](https://github.com/carmine560/trading-assistant#create-startup-script)”
 > section in the `README.md` file.
 
@@ -413,7 +413,7 @@ place_long_market_order = [
         ('press_hotkeys', 'shift, tab')]),
     ('wait_for_price', '224, 952, 235, 20, 0'), # Wait for the order execution.
 
-    ('click', '315, 727'),      # Select the 'Repayment' tab.
+    ('click', '315, 727'),      # Select the 'Sell to Close' tab.
     # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
     # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
@@ -454,7 +454,7 @@ place_long_limit_order = [
     # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
     ('wait_for_price', '224, 952, 235, 20, 0', 'cancel_all_orders'),
 
-    ('click', '315, 727'),      # Select the 'Repayment' tab.
+    ('click', '315, 727'),      # Select the 'Sell to Close' tab.
     # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
     # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
@@ -497,7 +497,7 @@ place_long_stop_market_order = [
     # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
     ('wait_for_price', '224, 952, 235, 20, 0', 'cancel_all_orders'),
 
-    ('click', '315, 727'),      # Select the 'Repayment' tab.
+    ('click', '315, 727'),      # Select the 'Sell to Close' tab.
     # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
     # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]

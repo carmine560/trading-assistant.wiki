@@ -5,6 +5,9 @@ Because `trading_assistant.py` will execute anything that is an executable
 configuration, you should not use these configurations without understanding
 them.
 
+> **Note**: The Hyper SBI 2 settings used here differ from the default
+> configuration.
+
 ### Startup Script
 
 The following action and options configure the processing of Hyper SBI 2 pre-
@@ -772,8 +775,7 @@ WIDTH, HEIGHT[, INDEX]`).
 
 > **Note**: These examples were tested in a 1080p resolution environment, a
 > maximized “Watchlists” window, a left-snapped “Summary” window, and a
-> right-snapped “Chart” window. Additionally, the Hyper SBI 2 settings used
-> here differ from the default configuration.
+> right-snapped “Chart” window.
 
 ``` ini
 [HYPERSBI2 Variables]

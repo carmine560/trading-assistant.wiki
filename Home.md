@@ -5,11 +5,6 @@ Because `trading_assistant.py` will execute anything that is an executable
 configuration, you should not use these configurations without understanding
 them.
 
-> **Note**: I tested these examples in the environment with 1080p resolution,
-> the maximized “Watchlists” window, the left-snapped “Summary” window, and the
-> right-snapped “Chart” window. Additionally, my Hyper SBI 2 settings differ
-> from the default settings.
-
 ### Startup Script
 
 The following action and options configure the processing of Hyper SBI 2 pre-
@@ -574,10 +569,11 @@ place_long_stop_market_order = [
 The following input map maps mouse buttons and keyboard keys to actions.
 
 > **Note**: I assigned the `place_long_limit_order` action in the “[Place Long
-> Limit Order](#place-long-limit-order)” and the `place_long_stop_market_order`
-> action in the “[Place Long Stop Market Order](#place-long-stop-market-order)”
-> section—and their inverses—to the right-side function keys because I use my
-> left hand to set an alert with the mouse.
+> Limit Order](#place-long-limit-order)” section and the
+> `place_long_stop_market_order` action in the “[Place Long Stop Market
+> Order](#place-long-stop-market-order)” section—and their inverses—to the
+> right-side function keys because I use my left hand to set an alert with the
+> mouse.
 
 ``` ini
 [HYPERSBI2]
@@ -764,6 +760,67 @@ speak_60_seconds_until_reopen = ('12:29:00', 'speak_seconds_until_reopen')
 speak_30_seconds_until_reopen = ('12:29:30', 'speak_seconds_until_reopen')
 # Trigger the 'speak_seconds_until_close' action at 15:24:00.
 speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
+```
+
+### UI Element Coordinates
+
+The actions in the “[Actions](#actions)” and “[Input Map](#input-map)” sections
+use the following variables, which define UI element coordinates and
+geometries. Each variable name follows the `WINDOW_ELEMENT[_TYPE]` naming
+convention and represents either a coordinate (`X, Y`) or a geometry (`X, Y,
+WIDTH, HEIGHT[, INDEX]`).
+
+> **Note**: These examples were tested in a 1080p resolution environment, a
+> maximized “Watchlists” window, a left-snapped “Summary” window, and a
+> right-snapped “Chart” window. Additionally, the Hyper SBI 2 settings used
+> here differ from the default configuration.
+
+``` ini
+[HYPERSBI2 Variables]
+hyper_sbi_2_login = 749, 309, 402, 384
+hyper_sbi_2_ok = 783, 442, 334, 118
+summary_new_order = 231, 727
+summary_skip_confirmation_screen = 278, 838
+watchlists_tile = 1676, 41
+watchlists_time_frame = 593, 89
+watchlists_chart_interval_6 = 913, 89
+watchlists_chart_interval_3 = 763, 89
+watchlists_chart_interval_5 = 863, 89
+chart_time_frame = 1121, 76
+chart_chart_interval_7 = 1566, 76
+chart_chart_interval_1 = 1266, 76
+chart_chart_interval_6 = 1516, 76
+chart_chart_interval_4 = 1416, 76
+chart_chart_interval = 1665, 76
+rankings_rankings = 38, 39
+rankings_tick_count = 88, 311
+rankings_prime_market = 310, 63
+rankings_alphanumeric_column = 331, 152, 63, 661
+watchlists_second_watchlist = 41, 115
+watchlists_list = 1612, 41
+watchlists_third_watchlist = 41, 138
+summary_order_execution = 224, 952, 235, 20, 0
+summary_margin_trading_type = 254, 750
+summary_market_order_long = 499, 818
+summary_sell_to_close = 315, 727
+summary_all_shares = 636, 859
+summary_market_order_close = 470, 932
+summary_market_order_short = 247, 818
+summary_buy_to_cover = 399, 727
+chart_update = 1862, 48
+chart_update_2 = 1862, 573
+notifications_alert_list = 60, 75
+notifications_change = 885, 170
+edit_alert_settings_target_price = 142, 172
+edit_alert_settings_delete = 922, 170
+summary_to_stop_order_long = 481, 797
+summary_market_order_stop = 456, 818
+summary_to_regular_order = 235, 796
+summary_to_stop_order_short = 229, 797
+summary_cancel = 567, 727
+summary_cancel_all = 221, 998
+summary_limit_order_long = 465, 818
+summary_limit_order_short = 213, 818
 ```
 
 ## Demonstration Video

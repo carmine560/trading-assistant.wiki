@@ -43,7 +43,7 @@ login = [
     ('wait_for_window', '取引パスワードのプレ認証'),
     ('show_window', '取引パスワードのプレ認証'), # Show the dialog box.
     # Enter your trading password.
-    ('write_string', '${HYPERSBI2:trading_password}'),
+    ('write_string', '${HYPERSBI2 Variables:trading_password}'),
     ('press_key', 'tab'),       # Focus on the 'Acknowledgment' checkbox.
     ('press_key', 'space'),     # Check the checkbox.
     ('press_key', 'tab'),       # Focus on the 'Authenticate' button.

@@ -786,7 +786,6 @@ watchlists_chart_interval_3 = 763, 89
 watchlists_chart_interval_5 = 863, 89
 chart_time_frame = 1121, 76
 chart_chart_interval_7 = 1566, 76
-chart_chart_interval_1 = 1266, 76
 chart_chart_interval_6 = 1516, 76
 chart_chart_interval_4 = 1416, 76
 chart_chart_interval = 1665, 76

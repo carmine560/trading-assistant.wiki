@@ -177,6 +177,11 @@ initialize_chart_intervals = [
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
+    ('press_key', 'enter'),     # Close the menu.
+    # Select the '1-day' chart interval.
+    ('click', '${HYPERSBI2 Variables:chart_chart_interval_1}'),
+    # Open the time frame drop-down menu.
+    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
     ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '1-day' chart interval.
@@ -601,10 +606,10 @@ input_map = {
     # Execute the 'watch_tick_count' action in the 'Replace Watchlist with
     # Hyper SBI 2 Ranking' section.
     'f6': 'watch_tick_count',
-    # Execute the 'decrease_chart_time_frame' action below.
-    'f7': 'decrease_chart_time_frame',
-    # Execute the 'increase_chart_time_frame' action below.
-    'f8': 'increase_chart_time_frame',
+    # Execute the 'select_tick_time_frame' action below.
+    'f7': 'select_tick_time_frame',
+    # Execute the 'select_5_minute_time_frame' action below.
+    'f8': 'select_5_minute_time_frame',
     # Execute the inverse of the action below.
     'f9': 'place_short_limit_order',
     # Execute the 'place_long_limit_order' action in the 'Place Long Limit
@@ -633,24 +638,26 @@ show_hide_indicator = [
     ('show_hide_indicator',)]   # Show or hide the indicator.
 show_hide_watchlists = [
     ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
-decrease_chart_time_frame = [
+select_tick_time_frame = [
     # Show the 'Chart' window.
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
     # Focus on the time frame drop-down menu.
     ('right_click', '${HYPERSBI2 Variables:chart_time_frame}'),
-    ('press_key', 'up'),        # Decrease the chart time frame.
+    ('press_key', 'home'),      # Select the 'Tick' time frame.
     # Show the 'Summary' window.
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
-increase_chart_time_frame = [
+select_5_minute_time_frame = [
     # Show the 'Chart' window.
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
-    # Focus on the time frame drop-down menu.
-    ('right_click', '${HYPERSBI2 Variables:chart_time_frame}'),
-    ('press_key', 'down'),      # Increase the chart time frame.
+    # Open the time frame drop-down menu.
+    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('press_key', 'home'),      # Select the 'Tick' time frame.
+    ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
+    ('press_key', 'enter'),     # Close the menu.
     # Show the 'Summary' window.
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),

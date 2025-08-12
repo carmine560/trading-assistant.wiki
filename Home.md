@@ -765,7 +765,7 @@ speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
 
 The actions in the “[Actions](#actions)” and “[Input Map](#input-map)” sections
 use the following variables, which define UI element coordinates and
-geometries. Each variable name follows the `WINDOW_ELEMENT[_TYPE]` naming
+geometries. Each variable name follows the `WINDOW_ELEMENT[_SPECIFIER]` naming
 convention and represents either a coordinate (`X, Y`) or a geometry (`X, Y,
 WIDTH, HEIGHT[, INDEX]`).
 

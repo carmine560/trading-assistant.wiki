@@ -177,18 +177,7 @@ initialize_chart_intervals = [
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '1-day' chart interval.
-    ('click', '${HYPERSBI2 Variables:chart_chart_interval_1}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
-    ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '1-day' chart interval.
-    ('click', '${HYPERSBI2 Variables:chart_chart_interval_1}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
-    ('press_key', 'down'),      # Select the '10-minute' time frame.
+    ('press_key', 'down, 4'),   # Select the '10-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
     ('click', '${HYPERSBI2 Variables:chart_chart_interval_7}'),

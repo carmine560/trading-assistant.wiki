@@ -365,7 +365,10 @@ prepare_to_close_position = [
     # Speak the number above and notify you of the readiness for the closing
     # market order.
     ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
-    ('back_to',)]          # Return the mouse pointer to its previous position.
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    # Wait for a 'Space' key press and speak a countdown until the next
+    # 1-minute candle close.
+    ('wait_for_key_count_down', 'space')]
 ```
 
 #### Copy Target Price
@@ -457,9 +460,10 @@ place_long_market_order = [
     # Speak to confirm that the long market order is ready.
     ('speak_text', 'Long market order.'),
     ('back_to',),          # Return the mouse pointer to its previous position.
-    # Wait for a 'Space' key press. If the 'Esc' key is pressed, remove the
-    # focus from the button.
-    ('wait_for_key', 'space', [
+    # Wait for a 'Space' key press and speak a countdown until the next
+    # 1-minute candle close. If the 'Esc' key is pressed, remove the focus from
+    # the button.
+    ('wait_for_key_count_down', 'space', [
         ('press_hotkeys', 'shift, tab')]),
     # Wait for the order execution.
     ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution}'),
@@ -752,8 +756,10 @@ speak_seconds_until_end = [
 speak_60_seconds_until_open = ('08:59:00', 'speak_seconds_until_open')
 # Trigger the 'speak_seconds_until_open' action at 08:59:30.
 speak_30_seconds_until_open = ('08:59:30', 'speak_seconds_until_open')
-# Trigger the 'speak_seconds_since_open' action at 09:01:00.
-speak_60_seconds_since_open = ('09:01:00', 'speak_seconds_since_open')
+# Trigger the 'speak_seconds_since_open' action at 09:00:50.
+speak_50_seconds_since_open = ('09:00:50', 'speak_seconds_since_open')
+# Trigger the 'speak_seconds_since_open' action at 09:04:50.
+speak_290_seconds_since_open = ('09:04:50', 'speak_seconds_since_open')
 # Trigger the 'speak_seconds_until_end' action at 09:59:00.
 speak_60_seconds_until_end = ('09:59:00', 'speak_seconds_until_end')
 # Trigger the 'speak_seconds_until_midday_break' action at 11:29:00.
@@ -808,8 +814,6 @@ summary_market_order_long = 499, 818
 summary_sell_to_close = 315, 727
 summary_all_shares = 636, 859
 summary_market_order_close = 470, 932
-summary_market_order_short = 247, 818
-summary_buy_to_cover = 399, 727
 chart_update = 1862, 48
 chart_update_2 = 1862, 573
 notifications_alert_list = 60, 75
@@ -819,11 +823,9 @@ edit_alert_settings_delete = 922, 170
 summary_to_stop_order_long = 481, 797
 summary_market_order_stop = 456, 818
 summary_to_regular_order = 235, 796
-summary_to_stop_order_short = 229, 797
 summary_cancel = 567, 727
 summary_cancel_all = 221, 998
 summary_limit_order_long = 465, 818
-summary_limit_order_short = 213, 818
 ```
 
 ## Demonstration Video

@@ -720,9 +720,9 @@ speak_cpu_utilization = [
 speak_cpu_utilization = ('08:50:10', 'speak_cpu_utilization')
 ```
 
-#### Speak Number of Seconds until Key Market Times
+#### Speak Number of Seconds Relative to Key Market Times
 
-The following actions and schedules speak the number of seconds until key
+The following actions and schedules speak the number of seconds relative to key
 market times, including the open, midday break, reopen, and close.
 
 ``` ini
@@ -758,6 +758,8 @@ speak_60_seconds_until_open = ('08:59:00', 'speak_seconds_until_open')
 speak_30_seconds_until_open = ('08:59:30', 'speak_seconds_until_open')
 # Trigger the 'speak_seconds_since_open' action at 09:00:50.
 speak_50_seconds_since_open = ('09:00:50', 'speak_seconds_since_open')
+# Trigger the 'speak_seconds_since_open' action at 09:02:50.
+speak_170_seconds_since_open = ('09:02:50', 'speak_seconds_since_open')
 # Trigger the 'speak_seconds_since_open' action at 09:04:50.
 speak_290_seconds_since_open = ('09:04:50', 'speak_seconds_since_open')
 # Trigger the 'speak_seconds_until_end' action at 09:59:00.

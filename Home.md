@@ -760,8 +760,6 @@ speak_50_seconds_since_open = ('09:00:50', 'speak_seconds_since_open')
 speak_170_seconds_since_open = ('09:02:50', 'speak_seconds_since_open')
 # Trigger the 'speak_seconds_since_open' action at 09:04:50.
 speak_290_seconds_since_open = ('09:04:50', 'speak_seconds_since_open')
-# Trigger the 'speak_seconds_until_end' action at 09:59:00.
-speak_60_seconds_until_end = ('09:59:00', 'speak_seconds_until_end')
 # Trigger the 'speak_seconds_until_midday_break' action at 11:29:00.
 speak_60_seconds_until_midday_break = ('11:29:00',
                                        'speak_seconds_until_midday_break')

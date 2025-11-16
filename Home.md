@@ -173,7 +173,7 @@ intervals for the “Chart” window.
 initialize_chart_intervals = [
     # Show the 'Chart' window.
     ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)：.*', '2'),
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
@@ -618,7 +618,7 @@ input_map = {
 update_chart = [
     # Show the 'Chart' window.
     ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)：.*', '2'),
     # Click the 'Update' button.
     ('click', '${HYPERSBI2 Variables:chart_update}'),
     # Click the 'Update' button.
@@ -634,7 +634,7 @@ show_hide_watchlists = [
 decrease_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)：.*', '2'),
     # Focus on the time frame drop-down menu.
     ('right_click', '${HYPERSBI2 Variables:chart_time_frame}'),
     ('press_key', 'up'),        # Decrease the chart time frame.
@@ -645,7 +645,7 @@ decrease_chart_time_frame = [
 increase_chart_time_frame = [
     # Show the 'Chart' window.
     ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)', '2'),
+     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)：.*', '2'),
     # Focus on the time frame drop-down menu.
     ('right_click', '${HYPERSBI2 Variables:chart_time_frame}'),
     ('press_key', 'down'),      # Increase the chart time frame.

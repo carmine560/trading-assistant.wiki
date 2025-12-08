@@ -718,10 +718,11 @@ speak_cpu_utilization = [
 speak_cpu_utilization = ('08:50:10', 'speak_cpu_utilization')
 ```
 
-#### Speak Number of Seconds Relative to Key Market Times
+#### Speak Seconds and Minutes Relative to Key Market Times
 
-The following actions and schedules speak the number of seconds relative to key
-market times, including the open, midday break, reopen, and close.
+The following actions and schedules speak:
+  * seconds until the open, midday break, reopen, and close
+  * minutes since the open or since each quarter hour
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -729,10 +730,6 @@ speak_seconds_until_open = [
     # Speak seconds until the open.
     ('is_trading_day', 'True', [
         ('speak_seconds_until_time', '${Market Data:opening_time}')])]
-speak_seconds_since_open = [
-    # Speak seconds since the open.
-    ('is_trading_day', 'True', [
-        ('speak_seconds_since_time', '${Market Data:opening_time}')])]
 speak_seconds_until_midday_break = [
     # Speak seconds until the midday break.
     ('is_trading_day', 'True', [
@@ -745,21 +742,21 @@ speak_seconds_until_close = [
     # Speak seconds until the close.
     ('is_trading_day', 'True', [
         ('speak_seconds_until_time', '${Market Data:closing_time}')])]
-speak_seconds_until_end = [
-    # Speak seconds until ${HYPERSBI2:end_time}.
-    ('speak_seconds_until_time', '${HYPERSBI2:end_time}')]
+
+speak_minutes_since_open = [
+    # Speak minutes since the open.
+    ('is_trading_day', 'True', [
+        ('speak_minutes_since_hour', '${Market Data:opening_time}')])]
+speak_minutes_since_hour = [
+    # Speak minutes since the hour.
+    ('is_trading_day', 'True', [
+        ('speak_minutes_since_hour',)])]
 
 [HYPERSBI2 Schedules]
 # Trigger the 'speak_seconds_until_open' action at 08:59:00.
 speak_60_seconds_until_open = ('08:59:00', 'speak_seconds_until_open')
 # Trigger the 'speak_seconds_until_open' action at 08:59:30.
 speak_30_seconds_until_open = ('08:59:30', 'speak_seconds_until_open')
-# Trigger the 'speak_seconds_since_open' action at 09:00:50.
-speak_50_seconds_since_open = ('09:00:50', 'speak_seconds_since_open')
-# Trigger the 'speak_seconds_since_open' action at 09:02:50.
-speak_170_seconds_since_open = ('09:02:50', 'speak_seconds_since_open')
-# Trigger the 'speak_seconds_since_open' action at 09:04:50.
-speak_290_seconds_since_open = ('09:04:50', 'speak_seconds_since_open')
 # Trigger the 'speak_seconds_until_midday_break' action at 11:29:00.
 speak_60_seconds_until_midday_break = ('11:29:00',
                                        'speak_seconds_until_midday_break')
@@ -769,6 +766,60 @@ speak_60_seconds_until_reopen = ('12:29:00', 'speak_seconds_until_reopen')
 speak_30_seconds_until_reopen = ('12:29:30', 'speak_seconds_until_reopen')
 # Trigger the 'speak_seconds_until_close' action at 15:24:00.
 speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
+
+# Trigger the 'speak_minutes_since_open' action at 09:00:50.
+speak_1_minute_since_open = ('09:00:50', 'speak_minutes_since_open')
+# Trigger the 'speak_minutes_since_open' action at 09:02:50.
+speak_3_minutes_since_open = ('09:02:50', 'speak_minutes_since_open')
+# Trigger the 'speak_minutes_since_open' action at 09:04:50.
+speak_5_minutes_since_open = ('09:04:50', 'speak_minutes_since_open')
+
+# Trigger the 'speak_minutes_since_hour' action at 09:14:50.
+speak_15_minutes_since_9 = ('09:14:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 09:29:50.
+speak_30_minutes_since_9 = ('09:29:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 09:44:50.
+speak_45_minutes_since_9 = ('09:44:50', 'speak_minutes_since_hour')
+
+# Trigger the 'speak_minutes_since_hour' action at 09:59:50.
+speak_0_minutes_since_10 = ('09:59:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:14:50.
+speak_15_minutes_since_10 = ('10:14:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:29:50.
+speak_30_minutes_since_10 = ('10:29:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:44:50.
+speak_45_minutes_since_10 = ('10:44:50', 'speak_minutes_since_hour')
+
+# Trigger the 'speak_minutes_since_hour' action at 10:59:50.
+speak_0_minutes_since_11 = ('10:59:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 11:14:50.
+speak_15_minutes_since_11 = ('11:14:50', 'speak_minutes_since_hour')
+
+# Trigger the 'speak_minutes_since_hour' action at 12:44:50.
+speak_45_minutes_since_12 = ('12:44:50', 'speak_minutes_since_hour')
+
+# Trigger the 'speak_minutes_since_hour' action at 12:59:50.
+speak_0_minutes_since_13 = ('12:59:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 13:14:50.
+speak_15_minutes_since_13 = ('13:14:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 13:29:50.
+speak_30_minutes_since_13 = ('13:29:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 13:44:50.
+speak_45_minutes_since_13 = ('13:44:50', 'speak_minutes_since_hour')
+
+# Trigger the 'speak_minutes_since_hour' action at 13:59:50.
+speak_0_minutes_since_14 = ('13:59:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 14:14:50.
+speak_15_minutes_since_14 = ('14:14:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 14:29:50.
+speak_30_minutes_since_14 = ('14:29:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 14:44:50.
+speak_45_minutes_since_14 = ('14:44:50', 'speak_minutes_since_hour')
+
+# Trigger the 'speak_minutes_since_hour' action at 14:59:50.
+speak_0_minutes_since_15 = ('14:59:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 15:14:50.
+speak_15_minutes_since_15 = ('15:14:50', 'speak_minutes_since_hour')
 ```
 
 ### UI Element Coordinates

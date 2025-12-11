@@ -743,10 +743,6 @@ speak_seconds_until_close = [
     ('is_trading_day', 'True', [
         ('speak_seconds_until_time', '${Market Data:closing_time}')])]
 
-speak_minutes_since_open = [
-    # Speak minutes since the open.
-    ('is_trading_day', 'True', [
-        ('speak_minutes_since_hour', '${Market Data:opening_time}')])]
 speak_minutes_since_hour = [
     # Speak minutes since the hour.
     ('is_trading_day', 'True', [
@@ -766,13 +762,6 @@ speak_60_seconds_until_reopen = ('12:29:00', 'speak_seconds_until_reopen')
 speak_30_seconds_until_reopen = ('12:29:30', 'speak_seconds_until_reopen')
 # Trigger the 'speak_seconds_until_close' action at 15:24:00.
 speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
-
-# Trigger the 'speak_minutes_since_open' action at 09:00:50.
-speak_1_minute_since_open = ('09:00:50', 'speak_minutes_since_open')
-# Trigger the 'speak_minutes_since_open' action at 09:02:50.
-speak_3_minutes_since_open = ('09:02:50', 'speak_minutes_since_open')
-# Trigger the 'speak_minutes_since_open' action at 09:04:50.
-speak_5_minutes_since_open = ('09:04:50', 'speak_minutes_since_open')
 
 # Trigger the 'speak_minutes_since_hour' action at 09:14:50.
 speak_15_minutes_since_9 = ('09:14:50', 'speak_minutes_since_hour')

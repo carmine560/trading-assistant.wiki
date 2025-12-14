@@ -304,23 +304,6 @@ watch_active_stocks = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
-#### Select Margin Trading Type
-
-The following `select_margin_trading_type` sub-action selects the appropriate
-margin trading type based on availability.
-
-``` ini
-[HYPERSBI2 Actions]
-select_margin_trading_type = [
-    # Open the margin trading type drop-down menu. The 'Tab' key does not
-    # reliably focus on the menu.
-    ('click', '${HYPERSBI2 Variables:summary_margin_trading_type}'),
-    ('press_key', 'home'),      # Select the 'Cash' option.
-    # Select the 'Day Trading on Margin' option or another option if enabled.
-    ('press_key', 'down'),
-    ('press_key', 'enter')]     # Close the menu.
-```
-
 #### Prepare Order Entry
 
 The following `prepare_order_entry` sub-action gathers trading information and
@@ -449,9 +432,6 @@ place_long_market_order = [
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    # Execute the 'select_margin_trading_type' sub-action in the 'Select Margin
-    # Trading Type' section.
-    ('execute_action', 'select_margin_trading_type'),
     # Click the 'Market Order' button.
     ('click', '${HYPERSBI2 Variables:summary_market_order_long}'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
@@ -491,9 +471,6 @@ place_long_limit_order = [
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    # Execute the 'select_margin_trading_type' sub-action in the 'Select Margin
-    # Trading Type' section.
-    ('execute_action', 'select_margin_trading_type'),
     # Click the 'Limit Order' button.
     ('click', '${HYPERSBI2 Variables:summary_limit_order_long}'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
@@ -536,9 +513,6 @@ place_long_stop_market_order = [
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    # Execute the 'select_margin_trading_type' sub-action in the 'Select Margin
-    # Trading Type' section.
-    ('execute_action', 'select_margin_trading_type'),
     # Click the 'To Stop Order' button.
     ('click', '${HYPERSBI2 Variables:summary_to_stop_order_long}'),
     ('press_key', 'tab'),         # Focus on the 'Stop Price' text box.

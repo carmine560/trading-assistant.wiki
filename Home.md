@@ -1,3 +1,16 @@
+## Demonstration Video
+
+The following YouTube video demonstrates:
+
+  * the `login` action in the “[Login](#login)” section,
+  * the `watch_tick_count` action in the “[Replace Watchlist with Hyper SBI 2
+    Ranking](#replace-watchlist-with-hyper-sbi-2-ranking)” section,
+  * and the `place_long_market_order` action in the “[Place Long Market
+    Order](#place-long-market-order)” section.
+
+[![Python-assisted Discretionary Day Trading on Margin using Hyper SBI 2
+3.3.0](https://img.youtube.com/vi/e7vmm5BtsKc/0.jpg)](https://www.youtube.com/watch?v=e7vmm5BtsKc)
+
 ## Examples
 
 The following are some examples of the configurations in my environment.
@@ -839,16 +852,3 @@ summary_cancel = 567, 727
 summary_cancel_all = 221, 998
 summary_limit_order_long = 465, 818
 ```
-
-## Demonstration Video
-
-The following YouTube video demonstrates:
-
-  * the `login` action in the “[Login](#login)” section,
-  * the `watch_tick_count` action in the “[Replace Watchlist with Hyper SBI 2
-    Ranking](#replace-watchlist-with-hyper-sbi-2-ranking)” section,
-  * and the `place_long_market_order` action in the “[Place Long Market
-    Order](#place-long-market-order)” section.
-
-[![Python-assisted Discretionary Day Trading on Margin using Hyper SBI 2
-3.3.0](https://img.youtube.com/vi/e7vmm5BtsKc/0.jpg)](https://www.youtube.com/watch?v=e7vmm5BtsKc)

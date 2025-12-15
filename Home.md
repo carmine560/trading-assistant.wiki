@@ -798,7 +798,7 @@ speak_0_minutes_since_15 = ('14:59:50', 'speak_minutes_since_hour')
 speak_15_minutes_since_15 = ('15:14:50', 'speak_minutes_since_hour')
 ```
 
-### UI Element Coordinates
+### UI Element Geometries
 
 The actions in the “[Actions](#actions)” and “[Input Map](#input-map)” sections
 use the following variables, which define UI element coordinates and

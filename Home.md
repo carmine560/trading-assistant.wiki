@@ -459,7 +459,7 @@ place_long_market_order = [
     ('wait_for_key_count_down', 'space', [
         ('press_hotkeys', 'shift, tab')]),
     # Wait for the order execution.
-    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution}'),
+    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution_long}'),
 
     # Select the 'Sell to Close' tab.
     ('click', '${HYPERSBI2 Variables:summary_sell_to_close}'),
@@ -499,7 +499,7 @@ place_long_limit_order = [
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for the order execution. If the 'Esc' key is pressed, execute the
     # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
-    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution}',
+    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution_long}',
      'cancel_all_orders'),
 
     # Select the 'Sell to Close' tab.
@@ -542,7 +542,7 @@ place_long_stop_market_order = [
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for the order execution. If the 'Esc' key is pressed, execute the
     # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
-    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution}',
+    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution_long}',
      'cancel_all_orders'),
 
     # Select the 'Sell to Close' tab.
@@ -833,7 +833,7 @@ rankings_alphanumeric_column = 331, 152, 63, 661
 watchlists_second_watchlist = 41, 115
 watchlists_list = 1612, 41
 watchlists_third_watchlist = 41, 138
-summary_order_execution = 224, 952, 235, 20, 0
+summary_order_execution_long = 341, 952, 118, 20, 0
 summary_margin_trading_type = 254, 750
 summary_market_order_long = 499, 818
 summary_sell_to_close = 315, 727

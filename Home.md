@@ -709,7 +709,7 @@ speak_cpu_utilization = ('08:50:10', 'speak_cpu_utilization')
 
 The following actions and schedules speak:
   * seconds until the open, midday break, reopen, and close
-  * minutes since the open or since each quarter hour
+  * minutes since the open or since each five-minute mark
 
 ``` ini
 [HYPERSBI2 Actions]

@@ -750,52 +750,62 @@ speak_30_seconds_until_reopen = ('12:29:30', 'speak_seconds_until_reopen')
 # Trigger the 'speak_seconds_until_close' action at 15:24:00.
 speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
 
+# Trigger the 'speak_minutes_since_hour' action at 09:09:50.
+speak_10_minutes_since_9 = ('09:09:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 09:14:50.
 speak_15_minutes_since_9 = ('09:14:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 09:19:50.
+speak_20_minutes_since_9 = ('09:19:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 09:24:50.
+speak_25_minutes_since_9 = ('09:24:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 09:29:50.
 speak_30_minutes_since_9 = ('09:29:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 09:34:50.
+speak_35_minutes_since_9 = ('09:34:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 09:39:50.
+speak_40_minutes_since_9 = ('09:39:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 09:44:50.
 speak_45_minutes_since_9 = ('09:44:50', 'speak_minutes_since_hour')
-
+# Trigger the 'speak_minutes_since_hour' action at 09:49:50.
+speak_50_minutes_since_9 = ('09:49:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 09:54:50.
+speak_55_minutes_since_9 = ('09:54:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 09:59:50.
 speak_0_minutes_since_10 = ('09:59:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:04:50.
+speak_5_minutes_since_10 = ('10:04:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:09:50.
+speak_10_minutes_since_10 = ('10:09:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 10:14:50.
 speak_15_minutes_since_10 = ('10:14:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:19:50.
+speak_20_minutes_since_10 = ('10:19:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:24:50.
+speak_25_minutes_since_10 = ('10:24:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 10:29:50.
 speak_30_minutes_since_10 = ('10:29:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:34:50.
+speak_35_minutes_since_10 = ('10:34:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:39:50.
+speak_40_minutes_since_10 = ('10:39:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 10:44:50.
 speak_45_minutes_since_10 = ('10:44:50', 'speak_minutes_since_hour')
-
+# Trigger the 'speak_minutes_since_hour' action at 10:49:50.
+speak_50_minutes_since_10 = ('10:49:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 10:54:50.
+speak_55_minutes_since_10 = ('10:54:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 10:59:50.
 speak_0_minutes_since_11 = ('10:59:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 11:04:50.
+speak_5_minutes_since_11 = ('11:04:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 11:09:50.
+speak_10_minutes_since_11 = ('11:09:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 11:14:50.
 speak_15_minutes_since_11 = ('11:14:50', 'speak_minutes_since_hour')
-
-# Trigger the 'speak_minutes_since_hour' action at 12:44:50.
-speak_45_minutes_since_12 = ('12:44:50', 'speak_minutes_since_hour')
-
-# Trigger the 'speak_minutes_since_hour' action at 12:59:50.
-speak_0_minutes_since_13 = ('12:59:50', 'speak_minutes_since_hour')
-# Trigger the 'speak_minutes_since_hour' action at 13:14:50.
-speak_15_minutes_since_13 = ('13:14:50', 'speak_minutes_since_hour')
-# Trigger the 'speak_minutes_since_hour' action at 13:29:50.
-speak_30_minutes_since_13 = ('13:29:50', 'speak_minutes_since_hour')
-# Trigger the 'speak_minutes_since_hour' action at 13:44:50.
-speak_45_minutes_since_13 = ('13:44:50', 'speak_minutes_since_hour')
-
-# Trigger the 'speak_minutes_since_hour' action at 13:59:50.
-speak_0_minutes_since_14 = ('13:59:50', 'speak_minutes_since_hour')
-# Trigger the 'speak_minutes_since_hour' action at 14:14:50.
-speak_15_minutes_since_14 = ('14:14:50', 'speak_minutes_since_hour')
-# Trigger the 'speak_minutes_since_hour' action at 14:29:50.
-speak_30_minutes_since_14 = ('14:29:50', 'speak_minutes_since_hour')
-# Trigger the 'speak_minutes_since_hour' action at 14:44:50.
-speak_45_minutes_since_14 = ('14:44:50', 'speak_minutes_since_hour')
-
-# Trigger the 'speak_minutes_since_hour' action at 14:59:50.
-speak_0_minutes_since_15 = ('14:59:50', 'speak_minutes_since_hour')
-# Trigger the 'speak_minutes_since_hour' action at 15:14:50.
-speak_15_minutes_since_15 = ('15:14:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 11:19:50.
+speak_20_minutes_since_11 = ('11:19:50', 'speak_minutes_since_hour')
+# Trigger the 'speak_minutes_since_hour' action at 11:24:50.
+speak_25_minutes_since_11 = ('11:24:50', 'speak_minutes_since_hour')
 ```
 
 ### UI Element Geometries

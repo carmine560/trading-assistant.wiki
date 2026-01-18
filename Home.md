@@ -39,41 +39,6 @@ running_options = -lsa login
 
 ### Actions
 
-#### Open Tick Count Rankings
-
-``` ini
-open_tick_count_rankings = [
-    ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.
-    ('wait_for_window', 'ランキング'), # Wait for the window.
-    ('show_window', 'ランキング'),     # Show the window.
-    # Select the 'Rankings' tab.
-    ('click', '${HYPERSBI2 Variables:rankings_rankings}'),
-    # Select the 'Tick Count' ranking.
-    ('click', '${HYPERSBI2 Variables:rankings_tick_count}'),
-    # Click the 'Prime Market' button.
-    ('click', '${HYPERSBI2 Variables:rankings_prime_market}'),
-    ('sleep', '0.4')]           # Sleep for 0.4 seconds.
-```
-
-#### Save Market Data
-
-``` ini
-[HYPERSBI2 Actions]
-save_market_data = [
-    # Execute the 'open_tick_count_rankings' action in the 'Open Tick Count
-    # Rankings' section.
-    ('execute_action', 'open_tick_count_rankings'),
-    # Click the 'CSV Export' button.
-    ('click', '${HYPERSBI2 Variables:rankings_csv_export}'),
-    ('back_to',),          # Return the mouse pointer to its previous position.
-    # Enter the path to the rankings.
-    ('write_string', '${Market Data:rankings}'),
-    ('press_key', 'enter'),       # Press the 'Save' button.
-    ('sleep', '0.8'),             # Sleep for 0.8 seconds.
-    ('press_hotkeys', 'alt, f4'), # Close the window.
-    ('save_market_data',)]        # Save the market data.
-```
-
 #### Login
 
 The following `login` action waits for the “Login” dialog box to appear and
@@ -139,6 +104,29 @@ login = [
     ('is_now_after', '08:50:00', [
         ('is_now_before', '${HYPERSBI2:end_time}', 'start_manual_recording')]),
     ('show_hide_indicator',)]   # Show the indicator.
+```
+
+#### Save Market Data
+
+The following `save_market_data` action opens the “Tick Count” ranking for the
+Prime Market, exports the rankings to a CSV file, and splits it by the first
+digit of the securities code.
+
+``` ini
+[HYPERSBI2 Actions]
+save_market_data = [
+    # Execute the 'open_tick_count_rankings' action in the 'Open Tick Count
+    # Rankings' section.
+    ('execute_action', 'open_tick_count_rankings'),
+    # Click the 'CSV Export' button.
+    ('click', '${HYPERSBI2 Variables:rankings_csv_export}'),
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    # Enter the path to the rankings.
+    ('write_string', '${Market Data:rankings}'),
+    ('press_key', 'enter'),       # Press the 'Save' button.
+    ('sleep', '0.8'),             # Sleep for 0.8 seconds.
+    ('press_hotkeys', 'alt, f4'), # Close the window.
+    ('save_market_data',)]        # Save the market data.
 ```
 
 #### Initialize Watchlists Intervals
@@ -317,121 +305,6 @@ watch_tick_count = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
-#### Prepare Order Entry
-
-The following `prepare_order_entry` sub-action gathers trading information and
-enforces risk controls.
-
-``` ini
-[HYPERSBI2 Actions]
-prepare_order_entry = [
-    # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    # Select the 'New Order' tab.
-    ('click', '${HYPERSBI2 Variables:summary_new_order}'),
-    # Get the symbol from the 'Summary' window.
-    ('get_symbol',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
-    # Recognize the cash balance on the 'Summary' window.
-    ('get_cash_balance',),
-    # Check if the loss has reached the daily loss limit. If it has, speak the
-    # alert text and exit.
-    ('check_daily_loss_limit', 'Daily loss limit hit.'),
-    # Check if the current number of trades for the day exceeds the maximum
-    # daily number of trades. If it does, speak the alert text and exit.
-    ('check_maximum_daily_number_of_trades',
-     'Maximum daily number of trades exceeded.')]
-```
-
-#### Prepare to Close Position
-
-The following `prepare_to_close_position` sub-action prepares and confirms
-readiness for a closing market order.
-
-``` ini
-[HYPERSBI2 Actions]
-prepare_to_close_position = [
-    # Click the 'All Shares' button.
-    ('click', '${HYPERSBI2 Variables:summary_all_shares}'),
-    # Click the 'Market Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_market_order_close}'),
-    ('press_key', 'tab, 5'), # Focus on the 'Sell Order' or 'Buy Order' button.
-    ('count_trades', '-10.0'),  # Count the number of trades for the day.
-    # Speak the number above and notify you of the readiness for the closing
-    # market order.
-    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
-    ('back_to',),          # Return the mouse pointer to its previous position.
-    # Wait for a 'Space' key press and speak a countdown until the next
-    # 1-minute candle close.
-    ('wait_for_key_count_down', 'space')]
-```
-
-#### Copy Target Price
-
-The following `copy_target_price` sub-action retrieves the target price from
-the alert settings and copies it to the clipboard.
-
-> **Note**: Pressing the `Tab` key multiple times may fail to focus on the
-> “Target Price” text box, causing the clipboard to retain an outdated value.
-> An incorrect target price could result in unintended order execution.
-
-``` ini
-[HYPERSBI2 Actions]
-copy_target_price = [
-    ('press_hotkeys', 'ctrl, g'),    # Open the 'Notifications' window.
-    ('wait_for_window', '通知設定'), # Wait for the window.
-    ('show_window', '通知設定'),     # Show the window.
-    # Select the 'Alert List' tab.
-    ('click', '${HYPERSBI2 Variables:notifications_alert_list}'),
-    # Click the 'Change' button.
-    ('click', '${HYPERSBI2 Variables:notifications_change}'),
-    # Wait for the 'Edit Alert Settings' dialog box.
-    ('wait_for_window', 'アラート設定編集', [
-        ('hide_window', '通知設定'),
-        ('back_to',)]),
-    ('show_window', 'アラート設定編集'), # Show the dialog box.
-    # Click the 'Target Price' text box.
-    ('click', '${HYPERSBI2 Variables:edit_alert_settings_target_price}'),
-    ('press_hotkeys', 'ctrl, a'), # Select the existing value.
-    ('press_hotkeys', 'ctrl, c'), # Copy the target price.
-    ('press_hotkeys', 'alt, f4'), # Close the dialog box.
-    # Click the 'Delete' button.
-    ('click', '${HYPERSBI2 Variables:edit_alert_settings_delete}'),
-    ('hide_window', '通知設定'), # Hide the window.
-    ('back_to',)]          # Return the mouse pointer to its previous position.
-```
-
-#### Place Stop Market Order
-
-The following `place_stop_market_order` sub-action places a stop market order
-and switches to the standard order screen.
-
-``` ini
-[HYPERSBI2 Actions]
-place_stop_market_order = [
-    # Click the 'Market Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_market_order_stop}'),
-    ('press_key', 'tab, 3'), # Focus on the 'Buy Order' or 'Sell Order' button.
-    ('press_key', 'space'),  # Place the stop market order.
-    # Click the 'To Standard Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_to_regular_order}')]
-```
-
-#### Cancel All Orders
-
-The following `cancel_all_orders` sub-action cancels all pending orders.
-
-``` ini
-[HYPERSBI2 Actions]
-cancel_all_orders = [
-    # Select the 'Cancel' tab.
-    ('click', '${HYPERSBI2 Variables:summary_cancel}'),
-    # Click the 'Cancel All' button.
-    ('click', '${HYPERSBI2 Variables:summary_cancel_all}'),
-    ('back_to',)]          # Return the mouse pointer to its previous position.
-```
-
 #### Place Long Market Order
 
 The following `place_long_market_order` action prepares and waits for a long
@@ -550,6 +423,139 @@ place_long_stop_market_order = [
     # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
     # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
+```
+
+### Sub-actions
+
+#### Open Tick Count Rankings
+
+``` ini
+open_tick_count_rankings = [
+    ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.
+    ('wait_for_window', 'ランキング'), # Wait for the window.
+    ('show_window', 'ランキング'),     # Show the window.
+    # Select the 'Rankings' tab.
+    ('click', '${HYPERSBI2 Variables:rankings_rankings}'),
+    # Select the 'Tick Count' ranking.
+    ('click', '${HYPERSBI2 Variables:rankings_tick_count}'),
+    # Click the 'Prime Market' button.
+    ('click', '${HYPERSBI2 Variables:rankings_prime_market}'),
+    ('sleep', '0.4')]           # Sleep for 0.4 seconds.
+```
+
+#### Prepare Order Entry
+
+The following `prepare_order_entry` sub-action gathers trading information and
+enforces risk controls.
+
+``` ini
+[HYPERSBI2 Actions]
+prepare_order_entry = [
+    # Show the 'Summary' window.
+    ('show_window',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    # Select the 'New Order' tab.
+    ('click', '${HYPERSBI2 Variables:summary_new_order}'),
+    # Get the symbol from the 'Summary' window.
+    ('get_symbol',
+     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    # Recognize the cash balance on the 'Summary' window.
+    ('get_cash_balance',),
+    # Check if the loss has reached the daily loss limit. If it has, speak the
+    # alert text and exit.
+    ('check_daily_loss_limit', 'Daily loss limit hit.'),
+    # Check if the current number of trades for the day exceeds the maximum
+    # daily number of trades. If it does, speak the alert text and exit.
+    ('check_maximum_daily_number_of_trades',
+     'Maximum daily number of trades exceeded.')]
+```
+
+#### Prepare to Close Position
+
+The following `prepare_to_close_position` sub-action prepares and confirms
+readiness for a closing market order.
+
+``` ini
+[HYPERSBI2 Actions]
+prepare_to_close_position = [
+    # Click the 'All Shares' button.
+    ('click', '${HYPERSBI2 Variables:summary_all_shares}'),
+    # Click the 'Market Order' button.
+    ('click', '${HYPERSBI2 Variables:summary_market_order_close}'),
+    ('press_key', 'tab, 5'), # Focus on the 'Sell Order' or 'Buy Order' button.
+    ('count_trades', '-10.0'),  # Count the number of trades for the day.
+    # Speak the number above and notify you of the readiness for the closing
+    # market order.
+    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    # Wait for a 'Space' key press and speak a countdown until the next
+    # 1-minute candle close.
+    ('wait_for_key_count_down', 'space')]
+```
+
+#### Copy Target Price
+
+The following `copy_target_price` sub-action retrieves the target price from
+the alert settings and copies it to the clipboard.
+
+> **Note**: Pressing the `Tab` key multiple times may fail to focus on the
+> “Target Price” text box, causing the clipboard to retain an outdated value.
+> An incorrect target price could result in unintended order execution.
+
+``` ini
+[HYPERSBI2 Actions]
+copy_target_price = [
+    ('press_hotkeys', 'ctrl, g'),    # Open the 'Notifications' window.
+    ('wait_for_window', '通知設定'), # Wait for the window.
+    ('show_window', '通知設定'),     # Show the window.
+    # Select the 'Alert List' tab.
+    ('click', '${HYPERSBI2 Variables:notifications_alert_list}'),
+    # Click the 'Change' button.
+    ('click', '${HYPERSBI2 Variables:notifications_change}'),
+    # Wait for the 'Edit Alert Settings' dialog box.
+    ('wait_for_window', 'アラート設定編集', [
+        ('hide_window', '通知設定'),
+        ('back_to',)]),
+    ('show_window', 'アラート設定編集'), # Show the dialog box.
+    # Click the 'Target Price' text box.
+    ('click', '${HYPERSBI2 Variables:edit_alert_settings_target_price}'),
+    ('press_hotkeys', 'ctrl, a'), # Select the existing value.
+    ('press_hotkeys', 'ctrl, c'), # Copy the target price.
+    ('press_hotkeys', 'alt, f4'), # Close the dialog box.
+    # Click the 'Delete' button.
+    ('click', '${HYPERSBI2 Variables:edit_alert_settings_delete}'),
+    ('hide_window', '通知設定'), # Hide the window.
+    ('back_to',)]          # Return the mouse pointer to its previous position.
+```
+
+#### Place Stop Market Order
+
+The following `place_stop_market_order` sub-action places a stop market order
+and switches to the standard order screen.
+
+``` ini
+[HYPERSBI2 Actions]
+place_stop_market_order = [
+    # Click the 'Market Order' button.
+    ('click', '${HYPERSBI2 Variables:summary_market_order_stop}'),
+    ('press_key', 'tab, 3'), # Focus on the 'Buy Order' or 'Sell Order' button.
+    ('press_key', 'space'),  # Place the stop market order.
+    # Click the 'To Standard Order' button.
+    ('click', '${HYPERSBI2 Variables:summary_to_regular_order}')]
+```
+
+#### Cancel All Orders
+
+The following `cancel_all_orders` sub-action cancels all pending orders.
+
+``` ini
+[HYPERSBI2 Actions]
+cancel_all_orders = [
+    # Select the 'Cancel' tab.
+    ('click', '${HYPERSBI2 Variables:summary_cancel}'),
+    # Click the 'Cancel All' button.
+    ('click', '${HYPERSBI2 Variables:summary_cancel_all}'),
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
 ### Input Map

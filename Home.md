@@ -39,6 +39,39 @@ running_options = -lsa login
 
 ### Actions
 
+#### Open Tick Count Rankings
+
+open_tick_count_rankings = [
+    ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.
+    ('wait_for_window', 'ランキング'), # Wait for the window.
+    ('show_window', 'ランキング'),     # Show the window.
+    # Select the 'Rankings' tab.
+    ('click', '${HYPERSBI2 Variables:rankings_rankings}'),
+    # Select the 'Tick Count' ranking.
+    ('click', '${HYPERSBI2 Variables:rankings_tick_count}'),
+    # Click the 'Prime Market' button.
+    ('click', '${HYPERSBI2 Variables:rankings_prime_market}'),
+    ('sleep', '0.4')]           # Sleep for 0.4 seconds.
+
+#### Save Market Data
+
+``` ini
+[HYPERSBI2 Actions]
+save_market_data = [
+    # Execute the 'open_tick_count_rankings' action in the 'Open Tick Count
+    # Rankings' section.
+    ('execute_action', 'open_tick_count_rankings'),
+    # Click the 'CSV Export' button.
+    ('click', '${HYPERSBI2 Variables:rankings_csv_export}'),
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    # Enter the path to the rankings.
+    ('write_string', '${Market Data:rankings}'),
+    ('press_key', 'enter'),       # Press the 'Save' button.
+    ('sleep', '0.8'),             # Sleep for 0.8 seconds.
+    ('press_hotkeys', 'alt, f4'), # Close the window.
+    ('save_market_data',)]        # Save the market data.
+```
+
 #### Login
 
 The following `login` action waits for the “Login” dialog box to appear and
@@ -62,6 +95,11 @@ login = [
     # Wait for and locate the 'OK' button in the region, then click it.
     ('click_widget', 'ok.png', '${HYPERSBI2 Variables:hyper_sbi_2_ok}'),
     ('back_to',),          # Return the mouse pointer to its previous position.
+    # Execute the 'save_market_data' action in the 'Save Market Data' section
+    # if the current system time is after ${Market Data:closing_time}.
+    ('is_trading_day', 'True', [
+        ('is_now_after', '${Market Data:closing_time}', 'save_market_data')]),
+    ('is_trading_day', 'False', 'save_market_data'),
     # Execute the 'initialize_watchlists_intervals' action in the 'Initialize
     # Watchlists Intervals' section if the current system time is outside
     # ${HYPERSBI2:start_time}-${HYPERSBI2:end_time}.
@@ -73,6 +111,7 @@ login = [
     ('is_trading_day', 'False', 'initialize_watchlists_intervals'),
     ('hide_window', '登録銘柄'), # Hide the 'Watchlists' window.
     ('hide_window', '通知設定'), # Hide the 'Notifications' window.
+    ('sleep', '0.2'),            # Sleep for 0.2 seconds.
     # Execute the 'initialize_chart_intervals' action in the 'Initialize Chart
     # Intervals' section.
     ('execute_action', 'initialize_chart_intervals'),
@@ -248,17 +287,10 @@ window with new ones recognized in the “Rankings” window.
 ``` ini
 [HYPERSBI2 Actions]
 watch_tick_count = [
-    ('show_window', '登録銘柄'),       # Show the 'Watchlists' window.
-    ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.
-    ('wait_for_window', 'ランキング'), # Wait for the window.
-    ('show_window', 'ランキング'),     # Show the window.
-    # Select the 'Rankings' tab.
-    ('click', '${HYPERSBI2 Variables:rankings_rankings}'),
-    # Select the 'Tick Count' ranking.
-    ('click', '${HYPERSBI2 Variables:rankings_tick_count}'),
-    # Click the 'Prime Market' button.
-    ('click', '${HYPERSBI2 Variables:rankings_prime_market}'),
-    ('sleep', '0.4'),           # Sleep for 0.4 seconds.
+    ('show_window', '登録銘柄'), # Show the 'Watchlists' window.
+    # Execute the 'open_tick_count_rankings' action in the 'Open Tick Count
+    # Rankings' section.
+    ('execute_action', 'open_tick_count_rankings'),
     # Recognize an alphanumeric column in the region, then copy symbols to the
     # clipboard.
     ('copy_symbols_from_column',
@@ -267,40 +299,6 @@ watch_tick_count = [
     ('sleep', '0.2'),             # Sleep for 0.2 seconds.
     # Select the second watchlist.
     ('click', '${HYPERSBI2 Variables:watchlists_second_watchlist}'),
-    # Select the 'List' view.
-    ('click', '${HYPERSBI2 Variables:watchlists_list}'),
-    ('press_key', 'tab, 3'),      # Focus on the stock list pane.
-    ('press_hotkeys', 'ctrl, a'), # Select all stocks.
-    ('press_key', 'del'),         # Delete them.
-    ('sleep', '0.6'),             # Sleep for 0.6 seconds.
-    ('press_hotkeys', 'ctrl, v'), # Paste the symbols copied above.
-    ('press_key', 'enter'),       # Confirm the registration.
-    ('sleep', '0.6'),             # Sleep for 0.6 seconds.
-    # Select the 'Tile' view.
-    ('click', '${HYPERSBI2 Variables:watchlists_tile}'),
-    ('press_key', 'tab, 11'),   # Focus on the 'Chart' button.
-    ('press_key', 'space'),     # Press the button.
-    ('back_to',)]          # Return the mouse pointer to its previous position.
-```
-
-#### Replace Watchlist with Market Data on Website
-
-The following `watch_active_stocks` action replaces the stocks in the
-“Watchlists” window with new ones scraped from the current market data in the
-“[Create Startup
-Script](https://github.com/carmine560/trading-assistant#create-startup-script)”
-section in the `README.md` file.
-
-> **Note**: The free market data provided by Kabutan has a 20-minute delay.
-
-``` ini
-[HYPERSBI2 Actions]
-watch_active_stocks = [
-    # Copy symbols from the current market data to the clipboard.
-    ('copy_symbols_from_market_data',),
-    ('show_window', '登録銘柄'), # Show the 'Watchlists' window.
-    # Select the third watchlist.
-    ('click', '${HYPERSBI2 Variables:watchlists_third_watchlist}'),
     # Select the 'List' view.
     ('click', '${HYPERSBI2 Variables:watchlists_list}'),
     ('press_key', 'tab, 3'),      # Focus on the stock list pane.
@@ -725,10 +723,10 @@ speak_seconds_until_reopen = [
     # Speak seconds until the reopen.
     ('is_trading_day', 'True', [
         ('speak_seconds_until_time', '${Market Data:reopening_time}')])]
-speak_seconds_until_close = [
+speak_seconds_until_last_order = [
     # Speak seconds until the close.
     ('is_trading_day', 'True', [
-        ('speak_seconds_until_time', '${Market Data:closing_time}')])]
+        ('speak_seconds_until_time', '${Market Data:last_order_time}')])]
 
 speak_minutes_since_hour = [
     # Speak minutes since the hour.
@@ -747,8 +745,9 @@ speak_60_seconds_until_midday_break = ('11:29:00',
 speak_60_seconds_until_reopen = ('12:29:00', 'speak_seconds_until_reopen')
 # Trigger the 'speak_seconds_until_reopen' action at 12:29:30.
 speak_30_seconds_until_reopen = ('12:29:30', 'speak_seconds_until_reopen')
-# Trigger the 'speak_seconds_until_close' action at 15:24:00.
-speak_60_seconds_until_close = ('15:24:00', 'speak_seconds_until_close')
+# Trigger the 'speak_seconds_until_last_order' action at 15:24:00.
+speak_60_seconds_until_last_order = ('15:24:00',
+                                     'speak_seconds_until_last_order')
 
 # Trigger the 'speak_minutes_since_hour' action at 09:09:50.
 speak_10_minutes_since_9 = ('09:09:50', 'speak_minutes_since_hour')
@@ -822,6 +821,7 @@ WIDTH, HEIGHT[, INDEX]`).
 
 ``` ini
 [HYPERSBI2 Variables]
+rankings_csv_export = 1858, 112
 hyper_sbi_2_login = 749, 309, 402, 384
 hyper_sbi_2_ok = 783, 442, 334, 118
 summary_new_order = 231, 727
@@ -842,7 +842,6 @@ rankings_prime_market = 310, 63
 rankings_alphanumeric_column = 331, 152, 63, 661
 watchlists_second_watchlist = 41, 115
 watchlists_list = 1612, 41
-watchlists_third_watchlist = 41, 138
 summary_order_execution_long = 341, 952, 118, 20, 0
 summary_margin_trading_type = 254, 750
 summary_market_order_long = 499, 818

@@ -31,7 +31,7 @@ and post-startup and during running.
 # Save the customer margin ratios and the previous market data, start the mouse
 # and keyboard listeners and the scheduler, and execute the 'login' action in
 # the 'Login' section.
-post_start_options = -rdlsa login
+post_start_options = -rlsa login
 # Start the mouse and keyboard listeners and the scheduler, and execute the
 # 'login' action.
 running_options = -lsa login

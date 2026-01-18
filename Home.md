@@ -41,6 +41,7 @@ running_options = -lsa login
 
 #### Open Tick Count Rankings
 
+``` ini
 open_tick_count_rankings = [
     ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.
     ('wait_for_window', 'ランキング'), # Wait for the window.
@@ -52,6 +53,7 @@ open_tick_count_rankings = [
     # Click the 'Prime Market' button.
     ('click', '${HYPERSBI2 Variables:rankings_prime_market}'),
     ('sleep', '0.4')]           # Sleep for 0.4 seconds.
+```
 
 #### Save Market Data
 

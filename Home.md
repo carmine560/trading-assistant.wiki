@@ -819,11 +819,11 @@ speak_25_minutes_since_11 = ('11:24:50', 'speak_minutes_since_hour')
 
 ### UI Element Geometries
 
-The actions in the “[Actions](#actions)” and “[Input Map](#input-map)” sections
-use the following variables, which define UI element coordinates and
-geometries. Each variable name follows the `WINDOW_ELEMENT[_SPECIFIER]` naming
-convention and represents either a coordinate (`X, Y`) or a geometry (`X, Y,
-WIDTH, HEIGHT[, INDEX]`).
+The actions in the “[Actions](#actions)”, “[Sub-actions](#sub-actions)”, and
+“[Input Map](#input-map)” sections use the following variables, which define UI
+element coordinates and geometries. Each variable name follows the
+`WINDOW_ELEMENT[_SPECIFIER]` naming convention and represents either a
+coordinate (`X, Y`) or a geometry (`X, Y, WIDTH, HEIGHT[, INDEX]`).
 
 > **Note**: These examples were tested in a 1080p resolution environment, a
 > maximized “Watchlists” window, a left-snapped “Summary” window, and a

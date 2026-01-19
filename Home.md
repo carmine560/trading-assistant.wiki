@@ -428,6 +428,9 @@ place_long_stop_market_order = [
 
 #### Open Tick Count Rankings
 
+The following `open_tick_count_rankings` sub-action opens the “Rankings”
+window, selects the “Tick Count” ranking, and filters it to the Prime Market.
+
 ``` ini
 open_tick_count_rankings = [
     ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.

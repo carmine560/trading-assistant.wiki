@@ -125,6 +125,7 @@ save_market_data = [
     ('press_key', 'enter'),       # Press the 'Save' button.
     ('sleep', '0.8'),             # Sleep for 0.8 seconds.
     ('press_hotkeys', 'alt, f4'), # Close the window.
+    ('sleep', '0.2'),             # Sleep for 0.2 seconds.
     ('save_market_data',)]        # Save the market data.
 ```
 
@@ -442,7 +443,7 @@ open_tick_count_rankings = [
     ('click', '${HYPERSBI2 Variables:rankings_tick_count}'),
     # Click the 'Prime Market' button.
     ('click', '${HYPERSBI2 Variables:rankings_prime_market}'),
-    ('sleep', '0.4')]           # Sleep for 0.4 seconds.
+    ('sleep', '0.6')]           # Sleep for 0.6 seconds.
 ```
 
 #### Prepare Order Entry

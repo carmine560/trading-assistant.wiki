@@ -75,7 +75,6 @@ login = [
         ('is_now_after', '${HYPERSBI2:end_time}',
          'initialize_watchlists_intervals')]),
     ('is_trading_day', 'False', 'initialize_watchlists_intervals'),
-    ('sleep', '0.2'),            # Sleep for 0.2 seconds.
     ('hide_window', '登録銘柄'), # Hide the 'Watchlists' window.
     ('hide_window', '通知設定'), # Hide the 'Notifications' window.
     # Execute the 'initialize_chart_intervals' action in the 'Initialize Chart
@@ -202,7 +201,8 @@ initialize_watchlists_intervals = [
     ('press_key', 'home'),      # Select the 'Tick' time frame.
     ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
-    ('back_to',)]          # Return the mouse pointer to its previous position.
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    ('sleep', '0.2')]      # Sleep for 0.2 seconds.
 ```
 
 #### Initialize Chart Intervals

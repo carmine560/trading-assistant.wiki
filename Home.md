@@ -48,7 +48,7 @@ in the “Pre-authentication of Trading Password” dialog box.
 [HYPERSBI2 Actions]
 login = [
     # Wait for and locate the 'Login' button in the region, then click it.
-    ('click_widget', 'login.png', '${HYPERSBI2 Variables:hyper_sbi_2_login}'),
+    ('click_widget', 'login.png', '${HYPERSBI2 Geometries:hyper_sbi_2_login}'),
     # Wait for the 'Pre-authentication of Trading Password' dialog box.
     ('wait_for_window', '取引パスワードのプレ認証'),
     ('show_window', '取引パスワードのプレ認証'), # Show the dialog box.
@@ -59,7 +59,7 @@ login = [
     ('press_key', 'tab'),       # Focus on the 'Authenticate' button.
     ('press_key', 'enter'),     # Press the button.
     # Wait for and locate the 'OK' button in the region, then click it.
-    ('click_widget', 'ok.png', '${HYPERSBI2 Variables:hyper_sbi_2_ok}'),
+    ('click_widget', 'ok.png', '${HYPERSBI2 Geometries:hyper_sbi_2_ok}'),
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Execute the 'save_market_data' action in the 'Save Market Data' section
     # if the current system time is after ${Market Data:closing_time}.
@@ -87,9 +87,9 @@ login = [
     # is before ${HYPERSBI2:end_time}.
     ('is_trading_day', 'True', [
         ('is_now_before', '${HYPERSBI2:end_time}', [
-            ('click', '${HYPERSBI2 Variables:summary_new_order}'),
+            ('click', '${HYPERSBI2 Geometries:summary_new_order}'),
             ('click',
-             '${HYPERSBI2 Variables:summary_skip_confirmation_screen}'),
+             '${HYPERSBI2 Geometries:summary_skip_confirmation_screen}'),
             ('back_to',)])]),
     # Open the 'News' window if the current system time is before the open.
     ('is_trading_day', 'True', [
@@ -117,7 +117,7 @@ save_market_data = [
     # Rankings' section.
     ('execute_action', 'open_tick_count_rankings'),
     # Click the 'CSV Export' button.
-    ('click', '${HYPERSBI2 Variables:rankings_csv_export}'),
+    ('click', '${HYPERSBI2 Geometries:rankings_csv_export}'),
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Enter the path to the rankings.
     ('write_string', '${Market Data:rankings}'),
@@ -138,66 +138,66 @@ intervals for the “Watchlists” window.
 initialize_watchlists_intervals = [
     ('show_window', '登録銘柄'), # Show the 'Watchlists' window.
     # Select the 'Tile' view.
-    ('click', '${HYPERSBI2 Variables:watchlists_tile}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_tile}'),
     ('press_key', 'tab, 11'),   # Focus on the 'Chart' button.
     ('press_key', 'space'),     # Press the button.
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
     ('press_key', 'down'),      # Select the '1-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_6}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '3-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_6}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_6}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '10-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_6}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '15-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_6}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '30-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_6}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '1-hour' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_6}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the 'Session' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_3}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_3}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the 'Daily' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:watchlists_chart_interval_5}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_5}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:watchlists_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
     ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
@@ -217,46 +217,46 @@ initialize_chart_intervals = [
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)：.*', '2'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
     ('press_key', 'down, 4'),   # Select the '10-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:chart_chart_interval_7}'),
+    ('click', '${HYPERSBI2 Geometries:chart_chart_interval_7}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Select the '15-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:chart_chart_interval_7}'),
+    ('click', '${HYPERSBI2 Geometries:chart_chart_interval_7}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Select the '30-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:chart_chart_interval_7}'),
+    ('click', '${HYPERSBI2 Geometries:chart_chart_interval_7}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Select the '1-hour' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:chart_chart_interval_6}'),
+    ('click', '${HYPERSBI2 Geometries:chart_chart_interval_6}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Select the 'Session' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Variables:chart_chart_interval_4}'),
+    ('click', '${HYPERSBI2 Geometries:chart_chart_interval_4}'),
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Select the 'Daily' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Open the chart interval drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_chart_interval}'),
+    ('click', '${HYPERSBI2 Geometries:chart_chart_interval}'),
     ('press_key', 'down, 4'),   # Select the '100-bars' chart interval.
     ('press_key', 'enter'),     # Close the menu.
     # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
     ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
@@ -269,10 +269,8 @@ The following `watch_tick_count` action replaces the stocks in the “Watchlists
 window with new ones recognized in the “Rankings” window.
 
 > **Note**: Hyper SBI 2 updates the “Rankings” window in real time, but the
-> text recognition by Tesseract is not as accurate as the scraped market data
-> in the “[Create Startup
-> Script](https://github.com/carmine560/trading-assistant#create-startup-script)”
-> section in the `README.md` file.
+> text recognition by Tesseract is not as accurate as the saved market data in
+> the “[Save Market Data](#save-market-data)” section.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -284,13 +282,13 @@ watch_tick_count = [
     # Recognize an alphanumeric column in the region, then copy symbols to the
     # clipboard.
     ('copy_symbols_from_column',
-     '${HYPERSBI2 Variables:rankings_alphanumeric_column}'),
+     '${HYPERSBI2 Geometries:rankings_alphanumeric_column}'),
     ('press_hotkeys', 'alt, f4'), # Close the window.
     ('sleep', '0.2'),             # Sleep for 0.2 seconds.
     # Select the second watchlist.
-    ('click', '${HYPERSBI2 Variables:watchlists_second_watchlist}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_second_watchlist}'),
     # Select the 'List' view.
-    ('click', '${HYPERSBI2 Variables:watchlists_list}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_list}'),
     ('press_key', 'tab, 3'),      # Focus on the stock list pane.
     ('press_hotkeys', 'ctrl, a'), # Select all stocks.
     ('press_key', 'del'),         # Delete them.
@@ -299,7 +297,7 @@ watch_tick_count = [
     ('press_key', 'enter'),       # Confirm the registration.
     ('sleep', '0.6'),             # Sleep for 0.6 seconds.
     # Select the 'Tile' view.
-    ('click', '${HYPERSBI2 Variables:watchlists_tile}'),
+    ('click', '${HYPERSBI2 Geometries:watchlists_tile}'),
     ('press_key', 'tab, 11'),   # Focus on the 'Chart' button.
     ('press_key', 'space'),     # Press the button.
     ('back_to',)]          # Return the mouse pointer to its previous position.
@@ -319,7 +317,7 @@ place_long_market_order = [
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     # Click the 'Market Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_market_order_long}'),
+    ('click', '${HYPERSBI2 Geometries:summary_market_order_long}'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
     ('write_share_size',),           # Enter the calculated share size.
     ('press_key', 'tab, 4'),         # Focus on the 'Buy Order' button.
@@ -332,10 +330,10 @@ place_long_market_order = [
     ('wait_for_key_count_down', 'space', [
         ('press_hotkeys', 'shift, tab')]),
     # Wait for the order execution.
-    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution_long}'),
+    ('wait_for_price', '${HYPERSBI2 Geometries:summary_order_execution_long}'),
 
     # Select the 'Sell to Close' tab.
-    ('click', '${HYPERSBI2 Variables:summary_sell_to_close}'),
+    ('click', '${HYPERSBI2 Geometries:summary_sell_to_close}'),
     # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
     # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
@@ -358,7 +356,7 @@ place_long_limit_order = [
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     # Click the 'Limit Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_limit_order_long}'),
+    ('click', '${HYPERSBI2 Geometries:summary_limit_order_long}'),
     ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
     ('write_share_size',),           # Enter the calculated share size.
     ('press_key', 'tab, 2'),         # Focus on the 'Limit Price' text box.
@@ -372,11 +370,11 @@ place_long_limit_order = [
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for the order execution. If the 'Esc' key is pressed, execute the
     # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
-    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution_long}',
+    ('wait_for_price', '${HYPERSBI2 Geometries:summary_order_execution_long}',
      'cancel_all_orders'),
 
     # Select the 'Sell to Close' tab.
-    ('click', '${HYPERSBI2 Variables:summary_sell_to_close}'),
+    ('click', '${HYPERSBI2 Geometries:summary_sell_to_close}'),
     # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
     # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
@@ -400,7 +398,7 @@ place_long_stop_market_order = [
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
     # Click the 'To Stop Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_to_stop_order_long}'),
+    ('click', '${HYPERSBI2 Geometries:summary_to_stop_order_long}'),
     ('press_key', 'tab'),         # Focus on the 'Stop Price' text box.
     ('press_hotkeys', 'ctrl, v'), # Paste the target price copied above.
     # Round up the price to a valid tick size using ceiling rounding.
@@ -415,11 +413,11 @@ place_long_stop_market_order = [
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for the order execution. If the 'Esc' key is pressed, execute the
     # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
-    ('wait_for_price', '${HYPERSBI2 Variables:summary_order_execution_long}',
+    ('wait_for_price', '${HYPERSBI2 Geometries:summary_order_execution_long}',
      'cancel_all_orders'),
 
     # Select the 'Sell to Close' tab.
-    ('click', '${HYPERSBI2 Variables:summary_sell_to_close}'),
+    ('click', '${HYPERSBI2 Geometries:summary_sell_to_close}'),
     # Execute the 'prepare_to_close_position' sub-action in the 'Prepare to
     # Close Position' section.
     ('execute_action', 'prepare_to_close_position')]
@@ -438,11 +436,11 @@ open_tick_count_rankings = [
     ('wait_for_window', 'ランキング'), # Wait for the window.
     ('show_window', 'ランキング'),     # Show the window.
     # Select the 'Rankings' tab.
-    ('click', '${HYPERSBI2 Variables:rankings_rankings}'),
+    ('click', '${HYPERSBI2 Geometries:rankings_rankings}'),
     # Select the 'Tick Count' ranking.
-    ('click', '${HYPERSBI2 Variables:rankings_tick_count}'),
+    ('click', '${HYPERSBI2 Geometries:rankings_tick_count}'),
     # Click the 'Prime Market' button.
-    ('click', '${HYPERSBI2 Variables:rankings_prime_market}'),
+    ('click', '${HYPERSBI2 Geometries:rankings_prime_market}'),
     ('sleep', '0.6')]           # Sleep for 0.6 seconds.
 ```
 
@@ -458,7 +456,7 @@ prepare_order_entry = [
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
     # Select the 'New Order' tab.
-    ('click', '${HYPERSBI2 Variables:summary_new_order}'),
+    ('click', '${HYPERSBI2 Geometries:summary_new_order}'),
     # Get the symbol from the 'Summary' window.
     ('get_symbol',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
@@ -482,14 +480,14 @@ readiness for a closing market order.
 [HYPERSBI2 Actions]
 prepare_to_close_position = [
     # Click the 'All Shares' button.
-    ('click', '${HYPERSBI2 Variables:summary_all_shares}'),
+    ('click', '${HYPERSBI2 Geometries:summary_all_shares}'),
     # Click the 'Market Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_market_order_close}'),
+    ('click', '${HYPERSBI2 Geometries:summary_market_order_close}'),
     ('press_key', 'tab, 5'), # Focus on the 'Sell Order' or 'Buy Order' button.
     ('count_trades', '-10.0'),  # Count the number of trades for the day.
     # Speak the number above and notify you of the readiness for the closing
     # market order.
-    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
+    ('speak_config', 'HYPERSBI2 Geometries', 'current_number_of_trades'),
     ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for a 'Space' key press and speak a countdown until the next
     # 1-minute candle close.
@@ -512,21 +510,21 @@ copy_target_price = [
     ('wait_for_window', '通知設定'), # Wait for the window.
     ('show_window', '通知設定'),     # Show the window.
     # Select the 'Alert List' tab.
-    ('click', '${HYPERSBI2 Variables:notifications_alert_list}'),
+    ('click', '${HYPERSBI2 Geometries:notifications_alert_list}'),
     # Click the 'Change' button.
-    ('click', '${HYPERSBI2 Variables:notifications_change}'),
+    ('click', '${HYPERSBI2 Geometries:notifications_change}'),
     # Wait for the 'Edit Alert Settings' dialog box.
     ('wait_for_window', 'アラート設定編集', [
         ('hide_window', '通知設定'),
         ('back_to',)]),
     ('show_window', 'アラート設定編集'), # Show the dialog box.
     # Click the 'Target Price' text box.
-    ('click', '${HYPERSBI2 Variables:edit_alert_settings_target_price}'),
+    ('click', '${HYPERSBI2 Geometries:edit_alert_settings_target_price}'),
     ('press_hotkeys', 'ctrl, a'), # Select the existing value.
     ('press_hotkeys', 'ctrl, c'), # Copy the target price.
     ('press_hotkeys', 'alt, f4'), # Close the dialog box.
     # Click the 'Delete' button.
-    ('click', '${HYPERSBI2 Variables:edit_alert_settings_delete}'),
+    ('click', '${HYPERSBI2 Geometries:edit_alert_settings_delete}'),
     ('hide_window', '通知設定'), # Hide the window.
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
@@ -540,11 +538,11 @@ and switches to the standard order screen.
 [HYPERSBI2 Actions]
 place_stop_market_order = [
     # Click the 'Market Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_market_order_stop}'),
+    ('click', '${HYPERSBI2 Geometries:summary_market_order_stop}'),
     ('press_key', 'tab, 3'), # Focus on the 'Buy Order' or 'Sell Order' button.
     ('press_key', 'space'),  # Place the stop market order.
     # Click the 'To Standard Order' button.
-    ('click', '${HYPERSBI2 Variables:summary_to_regular_order}')]
+    ('click', '${HYPERSBI2 Geometries:summary_to_regular_order}')]
 ```
 
 #### Cancel All Orders
@@ -555,9 +553,9 @@ The following `cancel_all_orders` sub-action cancels all pending orders.
 [HYPERSBI2 Actions]
 cancel_all_orders = [
     # Select the 'Cancel' tab.
-    ('click', '${HYPERSBI2 Variables:summary_cancel}'),
+    ('click', '${HYPERSBI2 Geometries:summary_cancel}'),
     # Click the 'Cancel All' button.
-    ('click', '${HYPERSBI2 Variables:summary_cancel_all}'),
+    ('click', '${HYPERSBI2 Geometries:summary_cancel_all}'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
@@ -616,9 +614,9 @@ update_chart = [
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)：.*', '2'),
     # Click the 'Update' button.
-    ('click', '${HYPERSBI2 Variables:chart_update}'),
+    ('click', '${HYPERSBI2 Geometries:chart_update}'),
     # Click the 'Update' button.
-    ('click', '${HYPERSBI2 Variables:chart_update_2}'),
+    ('click', '${HYPERSBI2 Geometries:chart_update_2}'),
     # Show the 'Summary' window.
     ('show_window',
      '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
@@ -632,7 +630,7 @@ decrease_chart_time_frame = [
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)：.*', '2'),
     # Focus on the time frame drop-down menu.
-    ('right_click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('right_click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'up'),        # Decrease the chart time frame.
     # Show the 'Summary' window.
     ('show_window',
@@ -643,7 +641,7 @@ increase_chart_time_frame = [
     ('show_window',
      '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\)：.*', '2'),
     # Focus on the time frame drop-down menu.
-    ('right_click', '${HYPERSBI2 Variables:chart_time_frame}'),
+    ('right_click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Increase the chart time frame.
     # Show the 'Summary' window.
     ('show_window',
@@ -831,7 +829,7 @@ coordinate (`X, Y`) or a geometry (`X, Y, WIDTH, HEIGHT[, INDEX]`).
 > right-snapped “Chart” window.
 
 ``` ini
-[HYPERSBI2 Variables]
+[HYPERSBI2 Geometries]
 rankings_csv_export = 1858, 112
 hyper_sbi_2_login = 749, 309, 402, 384
 hyper_sbi_2_ok = 783, 442, 334, 118

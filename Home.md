@@ -268,9 +268,8 @@ initialize_chart_intervals = [
 The following `watch_tick_count` action replaces the stocks in the “Watchlists”
 window with new ones recognized in the “Rankings” window.
 
-> **Note**: Hyper SBI 2 updates the “Rankings” window in real time, but the
-> text recognition by Tesseract is not as accurate as the saved market data in
-> the “[Save Market Data](#save-market-data)” section.
+> **Note**: Text recognition by Tesseract is not as accurate as the saved
+> market data in the “[Save Market Data](#save-market-data)” section.
 
 ``` ini
 [HYPERSBI2 Actions]

@@ -823,7 +823,7 @@ element coordinates and geometries. Each variable name follows the
 `WINDOW_ELEMENT[_SPECIFIER]` naming convention and represents either a
 coordinate (`X, Y`) or a geometry (`X, Y, WIDTH, HEIGHT[, INDEX]`).
 
-> **Note**: These examples were tested in a 1080p resolution environment, a
+> **Note**: These examples were tested in a 1080p resolution environment with a
 > maximized “Watchlists” window, a left-snapped “Summary” window, and a
 > right-snapped “Chart” window.
 

@@ -330,6 +330,8 @@ place_long_market_order = [
         ('press_hotkeys', 'shift, tab')]),
     # Wait for the order execution.
     ('wait_for_price', '${HYPERSBI2 Geometries:summary_order_execution_long}'),
+    # Speak to notify that the long order has been executed.
+    ('speak_text', 'Long order executed.'),
 
     # Select the 'Sell to Close' tab.
     ('click', '${HYPERSBI2 Geometries:summary_sell_to_close}'),
@@ -371,6 +373,8 @@ place_long_limit_order = [
     # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
     ('wait_for_price', '${HYPERSBI2 Geometries:summary_order_execution_long}',
      'cancel_all_orders'),
+    # Speak to notify that the long order has been executed.
+    ('speak_text', 'Long order executed.'),
 
     # Select the 'Sell to Close' tab.
     ('click', '${HYPERSBI2 Geometries:summary_sell_to_close}'),
@@ -414,6 +418,8 @@ place_long_stop_market_order = [
     # 'cancel_all_orders' sub-action in the 'Cancel All Orders' section.
     ('wait_for_price', '${HYPERSBI2 Geometries:summary_order_execution_long}',
      'cancel_all_orders'),
+    # Speak to notify that the long order has been executed.
+    ('speak_text', 'Long order executed.'),
 
     # Select the 'Sell to Close' tab.
     ('click', '${HYPERSBI2 Geometries:summary_sell_to_close}'),

@@ -542,19 +542,32 @@ readiness for a closing market order.
 ``` ini
 [HYPERSBI2 Actions]
 prepare_to_close_position = [
+    # Execute the 'prepare_market_close_order' sub-action in the 'Prepare
+    # Market Close Order' section.
+    ('execute_action', 'prepare_market_close_order'),
+    ('count_trades', '-10.0'),  # Count the number of trades for the day.
+    # Speak the number above and notify you of the readiness for the closing
+    # market order.
+    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
+    # Wait for a 'Space' key press and speak a countdown until the next
+    # 1-minute candle close.
+    ('wait_for_key_count_down', 'space')]
+```
+
+#### Prepare Market Close Order (In Progress)
+
+The following `prepare_market_close_order` sub-action performs the minimum UI
+operations required to prepare a market order to close the current position.
+
+``` ini
+[HYPERSBI2 Actions]
+prepare_market_close_order = [
     # Click the 'All Shares' button.
     ('click', '${HYPERSBI2 Geometries:summary_all_shares}'),
     # Click the 'Market Order' button.
     ('click', '${HYPERSBI2 Geometries:summary_market_order_close}'),
     ('press_key', 'tab, 5'), # Focus on the 'Sell Order' or 'Buy Order' button.
-    ('count_trades', '-10.0'),  # Count the number of trades for the day.
-    # Speak the number above and notify you of the readiness for the closing
-    # market order.
-    ('speak_config', 'HYPERSBI2 Variables', 'current_number_of_trades'),
-    ('back_to',),          # Return the mouse pointer to its previous position.
-    # Wait for a 'Space' key press and speak a countdown until the next
-    # 1-minute candle close.
-    ('wait_for_key_count_down', 'space')]
+    ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
 #### Cancel All Orders or Prepare to Close Long Position (In Progress)
@@ -563,15 +576,18 @@ The following `cancel_all_orders_prepare_to_close_long_position` sub-action
 cancels all pending orders or prepares to close the long position.
 
 ``` ini
+[HYPERSBI2 Actions]
 cancel_all_orders_prepare_to_close_long_position = [
     # Execute the 'cancel_all_orders' sub-action in the 'Cancel All Orders'
     # section. If the order has already been executed, it harmlessly clicks
     # inactive buttons.
     ('execute_action', 'cancel_all_orders'),
-    # Execute the 'prepare_to_close_long_position' sub-action in the 'Prepare
-    # to Close Long Position' section. If the order has already been canceled,
-    # it harmlessly clicks inactive buttons.
-    ('execute_action', 'prepare_to_close_long_position')]
+    # Select the 'Sell to Close' tab.
+    ('click', '${HYPERSBI2 Geometries:summary_sell_to_close}'),
+    # Execute the 'prepare_market_close_order' sub-action in the 'Prepare
+    # Market Close Order' section. If the order has already been canceled, it
+    # harmlessly clicks inactive buttons.
+    ('execute_action', 'prepare_market_close_order')]
 ```
 
 #### Cancel All Orders

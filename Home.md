@@ -40,18 +40,18 @@ running_options = -lsa login
 
 #### Login
 
-The following `login` action waits for the “Login” dialog box to appear and
-then clicks its button. Next, it enters your trading password and authenticates
-in the “Pre-authentication of Trading Password” dialog box.
+The following `login` action waits for the “Login” dialog to appear and then
+clicks its button. Next, it enters your trading password and authenticates in
+the “Pre-authentication of Trading Password” dialog.
 
 ``` ini
 [HYPERSBI2 Actions]
 login = [
     # Wait for and locate the 'Login' button in the region, then click it.
     ('click_widget', 'login.png', '${HYPERSBI2 Geometries:hyper_sbi_2_login}'),
-    # Wait for the 'Pre-authentication of Trading Password' dialog box.
+    # Wait for the 'Pre-authentication of Trading Password' dialog.
     ('wait_for_window', '取引パスワードのプレ認証'),
-    ('show_window', '取引パスワードのプレ認証'), # Show the dialog box.
+    ('show_window', '取引パスワードのプレ認証'), # Show the dialog.
     # Enter your trading password.
     ('write_string', '${HYPERSBI2 Variables:trading_password}'),
     ('press_key', 'tab'),       # Focus on the 'Acknowledgment' checkbox.
@@ -487,16 +487,16 @@ copy_target_price = [
     ('click', '${HYPERSBI2 Geometries:notifications_alert_list}'),
     # Click the 'Change' button.
     ('click', '${HYPERSBI2 Geometries:notifications_change}'),
-    # Wait for the 'Edit Alert Settings' dialog box.
+    # Wait for the 'Edit Alert Settings' dialog.
     ('wait_for_window', 'アラート設定編集', [
         ('hide_window', '通知設定'),
         ('back_to',)]),
-    ('show_window', 'アラート設定編集'), # Show the dialog box.
+    ('show_window', 'アラート設定編集'), # Show the dialog.
     # Click the 'Target Price' text box.
     ('click', '${HYPERSBI2 Geometries:edit_alert_settings_target_price}'),
     ('press_hotkeys', 'ctrl, a'), # Select the existing value.
     ('press_hotkeys', 'ctrl, c'), # Copy the target price.
-    ('press_hotkeys', 'alt, f4'), # Close the dialog box.
+    ('press_hotkeys', 'alt, f4'), # Close the dialog.
     # Click the 'Delete' button.
     ('click', '${HYPERSBI2 Geometries:edit_alert_settings_delete}'),
     ('hide_window', '通知設定'), # Hide the window.

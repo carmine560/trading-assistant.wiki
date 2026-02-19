@@ -803,6 +803,8 @@ speak_30_seconds_until_reopen = ('12:29:30', 'speak_seconds_until_reopen')
 speak_60_seconds_until_last_order = ('15:24:00',
                                      'speak_seconds_until_last_order')
 
+# Trigger the 'speak_minutes_since_hour' action at 09:04:50.
+speak_5_minutes_since_9 = ('09:04:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 09:09:50.
 speak_10_minutes_since_9 = ('09:09:50', 'speak_minutes_since_hour')
 # Trigger the 'speak_minutes_since_hour' action at 09:14:50.

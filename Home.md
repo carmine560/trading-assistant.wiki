@@ -75,14 +75,15 @@ login = [
         ('is_now_after', '${HYPERSBI2:end_time}',
          'initialize_watchlists_intervals')]),
     ('is_trading_day', 'False', 'initialize_watchlists_intervals'),
-    ('hide_window', '登録銘柄'), # Hide the 'Watchlists' window.
-    ('hide_window', '通知設定'), # Hide the 'Notifications' window.
+    # Hide the 'Watchlists' window.
+    ('hide_window', '${HYPERSBI2 Window Titles:watchlists}'),
+    # Hide the 'Notifications' window.
+    ('hide_window', '${HYPERSBI2 Window Titles:notifications}'),
     # Execute the 'initialize_chart_intervals' action in the 'Initialize Chart
     # Intervals' section.
     ('execute_action', 'initialize_chart_intervals'),
     # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('show_window', '${HYPERSBI2 Window Titles:summary}'),
     # Check the 'Skip Confirmation Screen' checkbox if the current system time
     # is before ${HYPERSBI2:end_time}.
     ('is_trading_day', 'True', [
@@ -136,7 +137,8 @@ intervals for the “Watchlists” window.
 ``` ini
 [HYPERSBI2 Actions]
 initialize_watchlists_intervals = [
-    ('show_window', '登録銘柄'), # Show the 'Watchlists' window.
+    # Show the 'Watchlists' window.
+    ('show_window', '${HYPERSBI2 Window Titles:watchlists}'),
     # Select the 'Tile' view.
     ('click', '${HYPERSBI2 Geometries:watchlists_tile}'),
     ('press_key', 'tab, 11'),   # Focus on the 'Chart' button.
@@ -244,8 +246,7 @@ intervals for the “Chart” window.
 [HYPERSBI2 Actions]
 initialize_chart_intervals = [
     # Show the 'Chart' window.
-    ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\).*', '2'),
+    ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
@@ -314,7 +315,8 @@ window with new ones recognized in the “Rankings” window.
 ``` ini
 [HYPERSBI2 Actions]
 watch_tick_count = [
-    ('show_window', '登録銘柄'), # Show the 'Watchlists' window.
+    # Show the 'Watchlists' window.
+    ('show_window', '${HYPERSBI2 Window Titles:watchlists}'),
     # Execute the 'open_tick_count_rankings' action in the 'Open Tick Count
     # Rankings' section.
     ('execute_action', 'open_tick_count_rankings'),
@@ -469,9 +471,11 @@ window, selects the “Tick Count” ranking, and filters it to the Prime Market
 
 ``` ini
 open_tick_count_rankings = [
-    ('press_hotkeys', 'ctrl, 7'),      # Open the 'Rankings' window.
-    ('wait_for_window', 'ランキング'), # Wait for the window.
-    ('show_window', 'ランキング'),     # Show the window.
+    ('press_hotkeys', 'ctrl, 7'), # Open the 'Rankings' window.
+    # Wait for the window.
+    ('wait_for_window', '${HYPERSBI2 Window Titles:rankings}'),
+    # Show the window.
+    ('show_window', '${HYPERSBI2 Window Titles:rankings}'),
     # Select the 'Rankings' tab.
     ('click', '${HYPERSBI2 Geometries:rankings_rankings}'),
     # Select the 'Tick Count' ranking.
@@ -490,13 +494,11 @@ enforces risk controls.
 [HYPERSBI2 Actions]
 prepare_order_entry = [
     # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('show_window', '${HYPERSBI2 Window Titles:summary}'),
     # Select the 'New Order' tab.
     ('click', '${HYPERSBI2 Geometries:summary_new_order}'),
     # Get the symbol from the 'Summary' window.
-    ('get_symbol',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('get_symbol', '${HYPERSBI2 Window Titles:summary}'),
     # Recognize the cash balance on the 'Summary' window.
     ('get_cash_balance',),
     # Check if the loss has reached the daily loss limit. If it has, speak the
@@ -520,16 +522,18 @@ the alert settings and copies it to the clipboard.
 ``` ini
 [HYPERSBI2 Actions]
 copy_target_price = [
-    ('press_hotkeys', 'ctrl, g'),    # Open the 'Notifications' window.
-    ('wait_for_window', '通知設定'), # Wait for the window.
-    ('show_window', '通知設定'),     # Show the window.
+    ('press_hotkeys', 'ctrl, g'), # Open the 'Notifications' window.
+    # Wait for the window.
+    ('wait_for_window', '${HYPERSBI2 Window Titles:notifications}'),
+    # Show the window.
+    ('show_window', '${HYPERSBI2 Window Titles:notifications}'),
     # Select the 'Alert List' tab.
     ('click', '${HYPERSBI2 Geometries:notifications_alert_list}'),
     # Click the 'Change' button.
     ('click', '${HYPERSBI2 Geometries:notifications_change}'),
     # Wait for the 'Edit Alert Settings' dialog.
     ('wait_for_window', 'アラート設定編集', [
-        ('hide_window', '通知設定'),
+        ('hide_window', '${HYPERSBI2 Window Titles:notifications}'),
         ('back_to',)]),
     ('show_window', 'アラート設定編集'), # Show the dialog.
     # Click the 'Target Price' text box.
@@ -539,7 +543,8 @@ copy_target_price = [
     ('press_hotkeys', 'alt, f4'), # Close the dialog.
     # Click the 'Delete' button.
     ('click', '${HYPERSBI2 Geometries:edit_alert_settings_delete}'),
-    ('hide_window', '通知設定'), # Hide the window.
+    # Hide the window.
+    ('hide_window', '${HYPERSBI2 Window Titles:notifications}'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
@@ -696,39 +701,34 @@ input_map = {
 [HYPERSBI2 Actions]
 update_chart = [
     # Show the 'Chart' window.
-    ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\).*', '2'),
+    ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
     # Click the 'Update' button.
     ('click', '${HYPERSBI2 Geometries:chart_update}'),
     # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('show_window', '${HYPERSBI2 Window Titles:summary}'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 show_hide_indicator = [
     ('show_hide_indicator',)]   # Show or hide the indicator.
 show_hide_watchlists = [
-    ('show_hide_window', '登録銘柄')] # Show or hide the 'Watchlists' window.
+    # Show or hide the 'Watchlists' window.
+    ('show_hide_window', '${HYPERSBI2 Window Titles:watchlists}')]
 decrease_chart_time_frame = [
     # Show the 'Chart' window.
-    ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\).*', '2'),
+    ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
     # Focus on the time frame drop-down menu.
     ('right_click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'up'),        # Decrease the chart time frame.
     # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('show_window', '${HYPERSBI2 Window Titles:summary}'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 increase_chart_time_frame = [
     # Show the 'Chart' window.
-    ('show_window',
-     '個別チャート\\s.*\\((${Market Data:securities_code_regex})\\).*', '2'),
+    ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
     # Focus on the time frame drop-down menu.
     ('right_click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Increase the chart time frame.
     # Show the 'Summary' window.
-    ('show_window',
-     '個別銘柄\\s.*\\((${Market Data:securities_code_regex})\\)'),
+    ('show_window', '${HYPERSBI2 Window Titles:summary}'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 

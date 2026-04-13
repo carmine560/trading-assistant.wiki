@@ -294,8 +294,10 @@ initialize_chart_intervals = [
     ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Select the 'Daily' time frame.
     ('press_key', 'enter'),     # Close the menu.
-    # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Geometries:chart_chart_interval_12}'),
+    # Open the chart interval drop-down menu.
+    ('click', '${HYPERSBI2 Geometries:chart_chart_interval}'),
+    ('press_key', 'down, 4'),   # Select the '100-bars' chart interval.
+    ('press_key', 'enter'),     # Close the menu.
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
@@ -704,6 +706,8 @@ update_chart = [
     ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
     # Click the 'Update' button.
     ('click', '${HYPERSBI2 Geometries:chart_update}'),
+    # Click the 'Update' button.
+    ('click', '${HYPERSBI2 Geometries:chart_update_2}'),
     # Show the 'Summary' window.
     ('show_window', '${HYPERSBI2 Window Titles:summary}'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
@@ -915,12 +919,13 @@ coordinate (`X, Y`) or a geometry (`X, Y, WIDTH, HEIGHT[, INDEX]`).
 
 ``` ini
 [HYPERSBI2 Geometries]
-chart_chart_interval_12 = 1643, 102
-chart_chart_interval_4 = 1243, 102
-chart_chart_interval_6 = 1343, 102
-chart_chart_interval_7 = 1393, 102
-chart_time_frame = 1023, 103
+chart_chart_interval = 1665, 76
+chart_chart_interval_4 = 1416, 76
+chart_chart_interval_6 = 1516, 76
+chart_chart_interval_7 = 1566, 76
+chart_time_frame = 1121, 76
 chart_update = 1862, 48
+chart_update_2 = 1862, 573
 edit_alert_settings_delete = 922, 170
 edit_alert_settings_target_price = 142, 172
 hyper_sbi_2_login = 749, 309, 402, 384

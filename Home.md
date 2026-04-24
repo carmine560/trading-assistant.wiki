@@ -348,9 +348,9 @@ watch_tick_count = [
 
 #### Place Long Market Order
 
-The following `place_long_market_order` action prepares and waits for a long
-market order with the maximum number of shares. If you place the order, it
-prepares a sell market order for repayment.
+The following `place_long_market_order` action prepares a long market order for
+the maximum number of shares and waits for user confirmation. Once the order is
+filled, it prepares a sell market order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -384,9 +384,10 @@ place_long_market_order = [
 
 #### Place Long Limit Order
 
-The following `place_long_limit_order` action prepares and waits for a long
-limit order with the maximum number of shares. If you place the order, it
-prepares a sell market order for repayment.
+The following `place_long_limit_order` action prepares and places a long limit
+order for the maximum number of shares at the target price copied from an
+existing price alert. Once the order is filled, it prepares a sell market order
+for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]
@@ -425,9 +426,9 @@ place_long_limit_order = [
 #### Place Long Stop Market Order
 
 The following `place_long_stop_market_order` action prepares and places a long
-stop market order, using the target price copied from an existing alert, with
-the maximum number of shares. If the position is executed, it prepares a sell
-market order for repayment.
+stop market order for the maximum number of shares at the target price copied
+from an existing price alert. Once the order is triggered and filled, it
+prepares a sell market order for repayment.
 
 ``` ini
 [HYPERSBI2 Actions]

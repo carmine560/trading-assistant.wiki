@@ -108,25 +108,23 @@ login = [
 #### Save Market Data
 
 The following `save_market_data` action opens the “Tick Count” ranking for the
-Prime Market, exports the rankings to a CSV file, and splits it by the first
-digit of the securities code.
+Prime Market and exports it to a CSV file.
 
 ``` ini
 [HYPERSBI2 Actions]
 save_market_data = [
+    # Archive today's existing market data files before exporting the current
+    # ranking to a CSV file.
+    ('archive_market_data',),
     # Execute the 'open_tick_count_rankings' action in the 'Open Tick Count
     # Rankings' section.
     ('execute_action', 'open_tick_count_rankings'),
     # Click the 'CSV Export' button.
     ('click', '${HYPERSBI2 Geometries:rankings_csv_export}'),
     ('back_to',),          # Return the mouse pointer to its previous position.
-    # Enter the path to the rankings.
-    ('write_string', '${Market Data:rankings}'),
     ('press_key', 'enter'),       # Press the 'Save' button.
     ('sleep', '0.8'),             # Sleep for 0.8 seconds.
-    ('press_hotkeys', 'alt, f4'), # Close the window.
-    ('sleep', '0.2'),             # Sleep for 0.2 seconds.
-    ('save_market_data',)]        # Save the market data.
+    ('press_hotkeys', 'alt, f4')] # Close the window.
 ```
 
 #### Initialize Watchlists Intervals
@@ -602,7 +600,7 @@ prepare_to_close_position = [
     ('wait_for_key_count_down', 'space')]
 ```
 
-#### Prepare Market Close Order (In Progress)
+#### Prepare Market Close Order
 
 The following `prepare_market_close_order` sub-action performs the minimum UI
 operations required to prepare a market order to close the current position.

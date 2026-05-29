@@ -117,7 +117,7 @@ save_market_data = [
     # ranking to a CSV file.
     ('archive_market_data',),
     # Execute the 'open_tick_count_ranking_copy_symbols' action in the 'Open
-    # Tick Count Ranking and Copy Symbols' section.
+    # Tick Count Ranking and Copy Securities Codes' section.
     ('execute_action', 'open_tick_count_ranking_copy_symbols'),
     # Click the 'CSV Export' button.
     ('click', '${HYPERSBI2 Geometries:rankings_csv_export}'),
@@ -318,7 +318,7 @@ watch_tick_count = [
     # Show the 'Watchlists' window.
     ('show_window', '${HYPERSBI2 Window Titles:watchlists}'),
     # Execute the 'open_tick_count_ranking_copy_symbols' action in the 'Open
-    # Tick Count Ranking and Copy Symbols' section.
+    # Tick Count Ranking and Copy Securities Codes' section.
     ('execute_action', 'open_tick_count_ranking_copy_symbols'),
     ('press_hotkeys', 'alt, f4'), # Close the window.
     ('sleep', '0.2'),             # Sleep for 0.2 seconds.
@@ -330,7 +330,7 @@ watch_tick_count = [
     ('press_hotkeys', 'ctrl, a'), # Select all stocks.
     ('press_key', 'del'),         # Delete them.
     ('sleep', '0.6'),             # Sleep for 0.6 seconds.
-    ('press_hotkeys', 'ctrl, v'), # Paste the symbols copied above.
+    ('press_hotkeys', 'ctrl, v'), # Paste the securities codes copied above.
     ('press_key', 'enter'),       # Confirm the registration.
     ('sleep', '0.6'),             # Sleep for 0.6 seconds.
     # Select the 'Tile' view.
@@ -461,7 +461,7 @@ place_long_stop_market_order = [
 
 ### Sub-actions
 
-#### Open Tick Count Ranking and Copy Symbols
+#### Open Tick Count Ranking and Copy Securities Codes
 
 The following `open_tick_count_ranking_copy_symbols` sub-action opens the
 “Rankings” window, selects the “Tick Count” ranking, filters it to the Prime
@@ -498,7 +498,7 @@ prepare_order_entry = [
     ('show_window', '${HYPERSBI2 Window Titles:summary}'),
     # Select the 'New Order' tab.
     ('click', '${HYPERSBI2 Geometries:summary_new_order}'),
-    # Get the symbol from the 'Summary' window.
+    # Get the securities code from the 'Summary' window.
     ('get_symbol', '${HYPERSBI2 Window Titles:summary}'),
     # Recognize the cash balance on the 'Summary' window.
     ('get_cash_balance',),

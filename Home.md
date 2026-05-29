@@ -116,9 +116,9 @@ save_market_data = [
     # Archive today's existing market data files before exporting the current
     # ranking to a CSV file.
     ('archive_market_data',),
-    # Execute the 'open_tick_count_rankings' action in the 'Open Tick Count
-    # Rankings' section.
-    ('execute_action', 'open_tick_count_rankings'),
+    # Execute the 'open_tick_count_ranking_copy_symbols' action in the 'Open
+    # Tick Count Ranking and Copy Symbols' section.
+    ('execute_action', 'open_tick_count_ranking_copy_symbols'),
     # Click the 'CSV Export' button.
     ('click', '${HYPERSBI2 Geometries:rankings_csv_export}'),
     ('back_to',),          # Return the mouse pointer to its previous position.
@@ -317,13 +317,9 @@ window with new ones recognized in the “Rankings” window.
 watch_tick_count = [
     # Show the 'Watchlists' window.
     ('show_window', '${HYPERSBI2 Window Titles:watchlists}'),
-    # Execute the 'open_tick_count_rankings' action in the 'Open Tick Count
-    # Rankings' section.
-    ('execute_action', 'open_tick_count_rankings'),
-    # Recognize an alphanumeric column in the region, then copy symbols to the
-    # clipboard.
-    ('copy_symbols_from_column',
-     '${HYPERSBI2 Geometries:rankings_alphanumeric_column}'),
+    # Execute the 'open_tick_count_ranking_copy_symbols' action in the 'Open
+    # Tick Count Ranking and Copy Symbols' section.
+    ('execute_action', 'open_tick_count_ranking_copy_symbols'),
     ('press_hotkeys', 'alt, f4'), # Close the window.
     ('sleep', '0.2'),             # Sleep for 0.2 seconds.
     # Select the second watchlist.
@@ -465,13 +461,14 @@ place_long_stop_market_order = [
 
 ### Sub-actions
 
-#### Open Tick Count Rankings
+#### Open Tick Count Ranking and Copy Symbols
 
-The following `open_tick_count_rankings` sub-action opens the “Rankings”
-window, selects the “Tick Count” ranking, and filters it to the Prime Market.
+The following `open_tick_count_ranking_copy_symbols` sub-action opens the
+“Rankings” window, selects the “Tick Count” ranking, filters it to the Prime
+Market, and copies the securities codes to the clipboard.
 
 ``` ini
-open_tick_count_rankings = [
+open_tick_count_ranking_copy_symbols = [
     ('press_hotkeys', 'ctrl, 7'), # Open the 'Rankings' window.
     # Wait for the window.
     ('wait_for_window', '${HYPERSBI2 Window Titles:rankings}'),
@@ -483,7 +480,10 @@ open_tick_count_rankings = [
     ('click', '${HYPERSBI2 Geometries:rankings_tick_count}'),
     # Click the 'Prime Market' button.
     ('click', '${HYPERSBI2 Geometries:rankings_prime_market}'),
-    ('sleep', '0.6')]           # Sleep for 0.6 seconds.
+    # Recognize an alphanumeric column in the region, then copy the securities
+    # codes to the clipboard.
+    ('copy_symbols_from_column',
+     '${HYPERSBI2 Geometries:rankings_alphanumeric_column}')]
 ```
 
 #### Prepare Order Entry

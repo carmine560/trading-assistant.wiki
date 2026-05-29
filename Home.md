@@ -110,6 +110,10 @@ login = [
 The following `save_market_data` action opens the “Tick Count” ranking for the
 Prime Market and exports it to a CSV file.
 
+> **Note**: This action uses the `copy_symbols_from_column` command in the
+> `open_tick_count_ranking_copy_symbols` action only to wait until the
+> securities codes appear in the ranking. It does not use them.
+
 ``` ini
 [HYPERSBI2 Actions]
 save_market_data = [

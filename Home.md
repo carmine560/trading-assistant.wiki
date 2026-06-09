@@ -234,7 +234,7 @@ intervals for the “Chart” window.
 ``` ini
 [HYPERSBI2 Actions]
 initialize_chart_intervals = [
-    # Show the 'Chart' window.
+    # Show the 'Chart' windows.
     ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
@@ -667,7 +667,7 @@ input_map = {
     # Execute the 'place_long_market_order' action in the 'Place Long Market
     # Order' section.
     'f2': 'place_long_market_order',
-    'f3': 'update_chart',     # Execute the 'update_chart' action below.
+    'f3': 'refresh_views',    # Execute the 'refresh_views' action below.
     # Execute the 'show_hide_indicator' action below.
     'f4': 'show_hide_indicator',
     # Execute the 'show_hide_watchlists' action below.
@@ -691,15 +691,17 @@ input_map = {
     'f12': 'place_long_stop_market_order'}
 
 [HYPERSBI2 Actions]
-update_chart = [
-    # Show the 'Chart' window.
+refresh_views = [
+    # Show the 'Chart' windows.
     ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
-    # Click the 'Update' button.
-    ('click', '${HYPERSBI2 Geometries:chart_update}'),
-    # Click the 'Update' button.
-    ('click', '${HYPERSBI2 Geometries:chart_update_2}'),
+    # Click the 'Refresh' button.
+    ('click', '${HYPERSBI2 Geometries:chart_refresh}'),
+    # Click the 'Refresh' button.
+    ('click', '${HYPERSBI2 Geometries:chart_refresh_2}'),
     # Show the 'Summary' window.
     ('show_window', '${HYPERSBI2 Window Titles:summary}'),
+    # Click the 'Refresh' button.
+    ('click', '${HYPERSBI2 Geometries:summary_refresh}'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 show_hide_indicator = [
     ('show_hide_indicator',)]   # Show or hide the indicator.
@@ -707,7 +709,7 @@ show_hide_watchlists = [
     # Show or hide the 'Watchlists' window.
     ('show_hide_window', '${HYPERSBI2 Window Titles:watchlists}')]
 decrease_chart_time_frame = [
-    # Show the 'Chart' window.
+    # Show the 'Chart' windows.
     ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
     # Focus on the time frame drop-down menu.
     ('right_click', '${HYPERSBI2 Geometries:chart_time_frame}'),
@@ -716,7 +718,7 @@ decrease_chart_time_frame = [
     ('show_window', '${HYPERSBI2 Window Titles:summary}'),
     ('back_to',)]          # Return the mouse pointer to its previous position.
 increase_chart_time_frame = [
-    # Show the 'Chart' window.
+    # Show the 'Chart' windows.
     ('show_window', '${HYPERSBI2 Window Titles:chart}', '2'),
     # Focus on the time frame drop-down menu.
     ('right_click', '${HYPERSBI2 Geometries:chart_time_frame}'),
@@ -929,9 +931,9 @@ chart_chart_interval = 1665, 76
 chart_chart_interval_4 = 1416, 76
 chart_chart_interval_6 = 1516, 76
 chart_chart_interval_7 = 1566, 76
+chart_refresh = 1862, 48
+chart_refresh_2 = 1862, 573
 chart_time_frame = 1121, 76
-chart_update = 1862, 48
-chart_update_2 = 1862, 573
 edit_alert_settings_delete = 922, 170
 edit_alert_settings_target_price = 142, 172
 hyper_sbi_2_login = 749, 309, 402, 384
@@ -952,6 +954,7 @@ summary_market_order_long = 499, 818
 summary_market_order_stop = 456, 818
 summary_new_order = 231, 727
 summary_order_execution_long = 341, 952, 118, 20, 0
+summary_refresh = 905, 45
 summary_sell_to_close = 315, 727
 summary_skip_confirmation_screen = 278, 838
 summary_to_regular_order = 235, 796

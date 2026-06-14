@@ -27,15 +27,19 @@ running_options = -lsa login
 
 #### Login
 
-The following `login` action waits for the “Login” dialog to appear and then
-clicks its button. Next, it enters your trading password and authenticates in
-the “Pre-authentication of Trading Password” dialog.
+The following `login` action waits for the “Sign in with a Passkey” button to
+appear and then clicks it. Next, it enters your trading password and
+authenticates in the “Pre-authentication of Trading Password” dialog.
 
 ``` ini
 [HYPERSBI2 Actions]
 login = [
-    # Wait for and locate the 'Login' button in the region, then click it.
-    ('click_widget', 'login.png', '${HYPERSBI2 Geometries:hyper_sbi_2_login}'),
+    # Wait for and locate the 'Sign in with a Passkey' button in the region,
+    # then click it.
+    ('click_widget', 'sign_in_with_passkey.png',
+     '${HYPERSBI2 Geometries:hyper_sbi_2_sign_in_with_passkey}'),
+    # Wait for the 'Windows Security' dialog, then enter your PIN manually.
+    ('wait_for_window', 'Windows Security'),
     # Wait for the 'Pre-authentication of Trading Password' dialog.
     ('wait_for_window', '取引パスワードのプレ認証'),
     ('show_window', '取引パスワードのプレ認証'), # Show the dialog.
@@ -936,8 +940,8 @@ chart_refresh_2 = 1862, 573
 chart_time_frame = 1121, 76
 edit_alert_settings_delete = 922, 170
 edit_alert_settings_target_price = 142, 172
-hyper_sbi_2_login = 749, 309, 402, 384
 hyper_sbi_2_ok = 783, 442, 334, 118
+hyper_sbi_2_sign_in_with_passkey = 738, 265, 424, 670
 notifications_alert_list = 60, 75
 notifications_change = 885, 170
 rankings_alphanumeric_column = 331, 152, 63, 661

@@ -145,19 +145,7 @@ initialize_watchlists_intervals = [
     ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
-    ('press_key', 'down'),      # Select the '2-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '3-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
-    ('press_key', 'down'),      # Select the '4-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
     ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
@@ -169,31 +157,13 @@ initialize_watchlists_intervals = [
     ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
-    ('press_key', 'down'),      # Select the '6-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '10-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
     ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
-    ('press_key', 'down'),      # Select the '12-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'down'),      # Select the '15-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
-    ('press_key', 'down'),      # Select the '20-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
     ('click', '${HYPERSBI2 Geometries:watchlists_chart_interval_6}'),
@@ -224,7 +194,7 @@ initialize_watchlists_intervals = [
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:watchlists_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
-    ('press_key', 'down, 5'),   # Select the '5-minute' time frame.
+    ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     ('back_to',),          # Return the mouse pointer to its previous position.
     ('sleep', '0.2')]      # Sleep for 0.2 seconds.
@@ -243,25 +213,13 @@ initialize_chart_intervals = [
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
-    ('press_key', 'down, 7'),   # Select the '10-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Geometries:chart_chart_interval_7}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
-    ('press_key', 'down'),      # Select the '12-minute' time frame.
+    ('press_key', 'down, 4'),   # Select the '10-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
     ('click', '${HYPERSBI2 Geometries:chart_chart_interval_7}'),
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'down'),      # Select the '15-minute' time frame.
-    ('press_key', 'enter'),     # Close the menu.
-    # Select the '100-bars' chart interval.
-    ('click', '${HYPERSBI2 Geometries:chart_chart_interval_7}'),
-    # Open the time frame drop-down menu.
-    ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
-    ('press_key', 'down'),      # Select the '20-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     # Select the '100-bars' chart interval.
     ('click', '${HYPERSBI2 Geometries:chart_chart_interval_7}'),
@@ -294,7 +252,7 @@ initialize_chart_intervals = [
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
-    ('press_key', 'down, 5'),   # Select the '5-minute' time frame.
+    ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```

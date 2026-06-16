@@ -320,9 +320,10 @@ place_long_market_order = [
     ('wait_for_key_count_down', 'space', [
         ('press_hotkeys', 'shift, tab')]),
     # Wait for the order execution. If the 'Esc' key is pressed, execute the
-    # sub-action below.
+    # 'cancel_all_orders_prepare_to_close_long_position' sub-action in the
+    # 'Cancel All Orders or Prepare to Close Long Position' section.
     ('wait_for_price', '${HYPERSBI2 Geometries:summary_order_execution_long}',
-     'prepare_to_close_long_position'),
+     'cancel_all_orders_prepare_to_close_long_position'),
 
     # Execute the 'prepare_to_close_long_position' sub-action in the 'Prepare
     # to Close Long Position' section.

@@ -252,7 +252,7 @@ initialize_chart_intervals = [
     # Open the time frame drop-down menu.
     ('click', '${HYPERSBI2 Geometries:chart_time_frame}'),
     ('press_key', 'home'),      # Select the 'Tick' time frame.
-    ('press_key', 'down, 3'),   # Select the '5-minute' time frame.
+    ('press_key', 'down, 2'),   # Select the '3-minute' time frame.
     ('press_key', 'enter'),     # Close the menu.
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
@@ -340,26 +340,22 @@ for repayment.
 ``` ini
 [HYPERSBI2 Actions]
 place_long_limit_order = [
-    # Execute the 'copy_target_price' sub-action in the 'Copy Target Price'
-    # section.
-    ('execute_action', 'copy_target_price'),
     # Execute the 'prepare_order_entry' sub-action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    # Click the 'Limit Order' button.
-    ('click', '${HYPERSBI2 Geometries:summary_limit_order_long}'),
-    ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
-    ('write_share_size',),           # Enter the calculated share size.
-    ('press_key', 'tab, 2'),         # Focus on the 'Limit Price' text box.
-    ('press_hotkeys', 'ctrl, v'),    # Paste the target price copied above.
-    # Round down the price to a valid tick size using floor rounding.
-    ('press_key', 'down'),
-    ('press_key', 'tab, 4'),    # Focus on the 'Buy Order' button.
-    ('press_key', 'space'),     # Place the stop market order.
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    ('right_click',),      # Open the context menu.
+    ('press_key', 'up, 3'),   # Select the 'Trade' menu item.
+    ('press_key', 'enter'),   # Open the menu.
+    ('press_key', 'down'),    # Select the 'Place Margin Long Order' menu item.
+    ('press_key', 'enter'),   # Open the 'New Order' dialog.
+    ('write_share_size',),    # Enter the calculated share size.
+    ('press_hotkeys', 'shift, tab'), # Focus on the 'Buy Order' button.
+    ('press_hotkeys', 'shift, tab'),
+    ('press_key', 'space'),     # Press the button.
     # Speak to confirm that the long market order is ready.
     ('speak_text', 'Long limit order.'),
-    ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for the order execution. If the 'Esc' key is pressed, execute the
     # 'cancel_all_orders_prepare_to_close_long_position' sub-action in the
     # 'Cancel All Orders or Prepare to Close Long Position' section.
@@ -381,27 +377,34 @@ prepares a sell market order for repayment.
 ``` ini
 [HYPERSBI2 Actions]
 place_long_stop_market_order = [
-    # Execute the 'copy_target_price' sub-action in the 'Copy Target Price'
-    # section.
-    ('execute_action', 'copy_target_price'),
     # Execute the 'prepare_order_entry' sub-action in the 'Prepare Order Entry'
     # section.
     ('execute_action', 'prepare_order_entry'),
     ('calculate_share_size', 'long'), # Calculate the share size.
-    # Click the 'To Stop Order' button.
-    ('click', '${HYPERSBI2 Geometries:summary_to_stop_order_long}'),
-    ('press_key', 'tab'),         # Focus on the 'Stop Price' text box.
-    ('press_hotkeys', 'ctrl, v'), # Paste the target price copied above.
-    # Round up the price to a valid tick size using ceiling rounding.
-    ('press_key', 'up'),
-    ('press_hotkeys', 'shift, tab'), # Focus on the 'Share Size' text box.
-    ('write_share_size',),           # Enter the calculated share size.
-    # Execute the 'place_stop_market_order' sub-action in the 'Place Stop
-    # Market Order' section.
-    ('execute_action', 'place_stop_market_order'),
+    ('back_to',),          # Return the mouse pointer to its previous position.
+    ('right_click',),      # Open the context menu.
+    ('press_key', 'up, 3'),   # Select the 'Trade' menu item.
+    ('press_key', 'enter'),   # Open the menu.
+    ('press_key', 'down'),    # Select the 'Place Margin Long Order' menu item.
+    ('press_key', 'enter'),   # Open the 'New Order' dialog.
+    ('write_share_size',),    # Enter the calculated share size.
+    ('press_hotkeys', 'shift, tab'), # Focus on the 'Limit Price' text box.
+    ('press_hotkeys', 'shift, tab'),
+    ('press_hotkeys', 'shift, tab'),
+    ('press_hotkeys', 'shift, tab'),
+    ('press_hotkeys', 'shift, tab'),
+    ('press_hotkeys', 'ctrl, c'),    # Copy the limit price.
+    ('press_hotkeys', 'shift, tab'), # Focus on the 'Stop Order' button.
+    ('press_key', 'space'),          # Press the button.
+    ('press_key', 'tab'),            # Focus on the 'Stop Price' text box.
+    ('press_hotkeys', 'ctrl, v'),    # Paste the limit price copied above.
+    ('press_key', 'tab, 5'),         # Focus on the 'Market Order' button.
+    ('press_key', 'space'),          # Press the button.
+    ('press_hotkeys', 'shift, tab'), # Focus on the 'Buy Order' button.
+    ('press_key', 'space'),          # Press the button.
+
     # Speak to confirm the placement of the long stop market order.
     ('speak_text', 'Long stop market order.'),
-    ('back_to',),          # Return the mouse pointer to its previous position.
     # Wait for the order execution. If the 'Esc' key is pressed, execute the
     # 'cancel_all_orders_prepare_to_close_long_position' sub-action in the
     # 'Cancel All Orders or Prepare to Close Long Position' section.
@@ -463,60 +466,6 @@ prepare_order_entry = [
     # daily number of trades. If it does, speak the alert text and exit.
     ('check_maximum_daily_number_of_trades',
      'Maximum daily number of trades exceeded.')]
-```
-
-#### Copy Target Price
-
-The following `copy_target_price` sub-action retrieves the target price from
-the alert settings and copies it to the clipboard.
-
-> **Note**: Pressing the `Tab` key multiple times may fail to focus on the
-> “Target Price” text box, causing the clipboard to retain an outdated value.
-> An incorrect target price could result in unintended order execution.
-
-``` ini
-[HYPERSBI2 Actions]
-copy_target_price = [
-    ('press_hotkeys', 'ctrl, g'), # Open the 'Notifications' window.
-    # Wait for the window.
-    ('wait_for_window', '${HYPERSBI2 Window Titles:notifications}'),
-    # Show the window.
-    ('show_window', '${HYPERSBI2 Window Titles:notifications}'),
-    # Select the 'Alert List' tab.
-    ('click', '${HYPERSBI2 Geometries:notifications_alert_list}'),
-    # Click the 'Change' button.
-    ('click', '${HYPERSBI2 Geometries:notifications_change}'),
-    # Wait for the 'Edit Alert Settings' dialog.
-    ('wait_for_window', 'アラート設定編集', [
-        ('hide_window', '${HYPERSBI2 Window Titles:notifications}'),
-        ('back_to',)]),
-    ('show_window', 'アラート設定編集'), # Show the dialog.
-    # Click the 'Target Price' text box.
-    ('click', '${HYPERSBI2 Geometries:edit_alert_settings_target_price}'),
-    ('press_hotkeys', 'ctrl, a'), # Select the existing value.
-    ('press_hotkeys', 'ctrl, c'), # Copy the target price.
-    ('press_hotkeys', 'alt, f4'), # Close the dialog.
-    # Click the 'Delete' button.
-    ('click', '${HYPERSBI2 Geometries:edit_alert_settings_delete}'),
-    # Hide the window.
-    ('hide_window', '${HYPERSBI2 Window Titles:notifications}'),
-    ('back_to',)]          # Return the mouse pointer to its previous position.
-```
-
-#### Place Stop Market Order
-
-The following `place_stop_market_order` sub-action places a stop market order
-and switches to the standard order screen.
-
-``` ini
-[HYPERSBI2 Actions]
-place_stop_market_order = [
-    # Click the 'Market Order' button.
-    ('click', '${HYPERSBI2 Geometries:summary_market_order_stop}'),
-    ('press_key', 'tab, 3'), # Focus on the 'Buy Order' or 'Sell Order' button.
-    ('press_key', 'space'),  # Place the stop market order.
-    # Click the 'To Standard Order' button.
-    ('click', '${HYPERSBI2 Geometries:summary_to_regular_order}')]
 ```
 
 #### Prepare to Close Long Position
@@ -897,12 +846,8 @@ chart_chart_interval_7 = 1566, 76
 chart_refresh = 1862, 48
 chart_refresh_2 = 1862, 573
 chart_time_frame = 1121, 76
-edit_alert_settings_delete = 922, 170
-edit_alert_settings_target_price = 142, 172
 hyper_sbi_2_ok = 783, 442, 334, 118
 hyper_sbi_2_sign_in_with_passkey = 738, 265, 424, 670
-notifications_alert_list = 60, 75
-notifications_change = 885, 170
 rankings_alphanumeric_column = 331, 152, 63, 661
 rankings_csv_export = 1858, 112
 rankings_prime_market = 310, 63
@@ -911,17 +856,13 @@ rankings_tick_count = 88, 311
 summary_all_shares = 636, 859
 summary_cancel = 567, 727
 summary_cancel_all = 221, 998
-summary_limit_order_long = 465, 818
 summary_market_order_close = 470, 932
 summary_market_order_long = 499, 818
-summary_market_order_stop = 456, 818
 summary_new_order = 231, 727
 summary_order_execution_long = 341, 952, 118, 20, 0
 summary_refresh = 905, 45
 summary_sell_to_close = 315, 727
 summary_skip_confirmation_screen = 278, 838
-summary_to_regular_order = 235, 796
-summary_to_stop_order_long = 481, 797
 watchlists_chart_interval_3 = 781, 89
 watchlists_chart_interval_5 = 881, 89
 watchlists_chart_interval_6 = 931, 89

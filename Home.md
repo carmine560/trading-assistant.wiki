@@ -659,13 +659,16 @@ start_manual_recording = [
                 ('speak_text', 'Not recording.')])])])]
 create_opening_chapter = [
     # Write the 'Opening' chapter section for FFmpeg metadata.
-    ('write_chapter', 'Opening', 'Pre-market')]
+    ('is_recording', 'True', [
+        ('write_chapter', 'Opening', 'Pre-market')])]
 create_midday_break_chapter = [
     # Write the 'Midday Break' chapter section for FFmpeg metadata.
-    ('write_chapter', 'Midday Break')]
+    ('is_recording', 'True', [
+        ('write_chapter', 'Midday Break')])]
 create_reopening_chapter = [
     # Write the 'Reopening' chapter section for FFmpeg metadata.
-    ('write_chapter', 'Reopening')]
+    ('is_recording', 'True', [
+        ('write_chapter', 'Reopening')])]
 stop_manual_recording = [
     # Stop a recording if one is currently in progress.
     ('is_recording', 'True', [

@@ -351,8 +351,7 @@ place_long_limit_order = [
     ('press_key', 'down'),    # Select the 'Place Margin Long Order' menu item.
     ('press_key', 'enter'),   # Open the 'New Order' dialog.
     ('write_share_size',),    # Enter the calculated share size.
-    ('press_hotkeys', 'shift, tab'), # Focus on the 'Buy Order' button.
-    ('press_hotkeys', 'shift, tab'),
+    ('press_key', 'tab, 10'), # Focus on the 'Buy Order' button.
     ('press_key', 'space'),     # Press the button.
     # Speak to confirm that the long market order is ready.
     ('speak_text', 'Long limit order.'),
@@ -388,19 +387,16 @@ place_long_stop_market_order = [
     ('press_key', 'down'),    # Select the 'Place Margin Long Order' menu item.
     ('press_key', 'enter'),   # Open the 'New Order' dialog.
     ('write_share_size',),    # Enter the calculated share size.
-    ('press_hotkeys', 'shift, tab'), # Focus on the 'Limit Price' text box.
-    ('press_hotkeys', 'shift, tab'),
-    ('press_hotkeys', 'shift, tab'),
-    ('press_hotkeys', 'shift, tab'),
-    ('press_hotkeys', 'shift, tab'),
+    ('press_key', 'tab, 7'),  # Focus on the 'Limit Price' text box.
     ('press_hotkeys', 'ctrl, c'),    # Copy the limit price.
-    ('press_hotkeys', 'shift, tab'), # Focus on the 'Stop Order' button.
-    ('press_key', 'space'),          # Press the button.
+    ('press_hotkeys', 'shift, tab'), # Focus on the 'Regular Order' button.
+    ('press_hotkeys', 'shift, tab'),
+    ('press_key', 'right'),          # Select the 'Stop Order' button.
     ('press_key', 'tab'),            # Focus on the 'Stop Price' text box.
     ('press_hotkeys', 'ctrl, v'),    # Paste the limit price copied above.
-    ('press_key', 'tab, 5'),         # Focus on the 'Market Order' button.
-    ('press_key', 'space'),          # Press the button.
-    ('press_hotkeys', 'shift, tab'), # Focus on the 'Buy Order' button.
+    ('press_key', 'tab'),            # Focus on the 'Limit Order' button.
+    ('press_key', 'right'),          # Select the 'Market Order' button.
+    ('press_key', 'tab, 3'),         # Focus on the 'Buy Order' button.
     ('press_key', 'space'),          # Press the button.
 
     # Speak to confirm the placement of the long stop market order.

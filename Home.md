@@ -515,7 +515,7 @@ prepare_market_close_order = [
     ('back_to',)]          # Return the mouse pointer to its previous position.
 ```
 
-#### Cancel All Orders or Prepare to Close Long Position (In Progress)
+#### Cancel All Orders or Prepare to Close Long Position
 
 The following `cancel_all_orders_prepare_to_close_long_position` sub-action
 cancels all pending orders or prepares to close the long position.

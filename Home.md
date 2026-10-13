@@ -351,8 +351,9 @@ place_long_limit_order = [
     ('press_key', 'down'),    # Select the 'Place Margin Long Order' menu item.
     ('press_key', 'enter'),   # Open the 'New Order' dialog.
     ('write_share_size',),    # Enter the calculated share size.
-    ('press_key', 'tab, 10'), # Focus on the 'Buy Order' button.
-    ('press_key', 'space'),   # Press the button.
+    # Focus on the 'Buy Order' button.
+    ('press_key', 'tab, ${HYPERSBI2 Variables:limit_order_tab_presses}'),
+    ('press_key', 'space'),     # Press the button.
     # Speak to confirm that the long market order is ready.
     ('speak_text', 'Long limit order.'),
     # Wait for the order execution. If the 'Esc' key is pressed, execute the
@@ -396,8 +397,9 @@ place_long_stop_market_order = [
     ('press_hotkeys', 'ctrl, v'), # Paste the limit price copied above.
     ('press_key', 'tab'),         # Focus on the 'Limit Order' button.
     ('press_key', 'right'),       # Select the 'Market Order' button.
-    ('press_key', 'tab, 3'),      # Focus on the 'Buy Order' button.
-    ('press_key', 'space'),       # Press the button.
+    # Focus on the 'Buy Order' button.
+    ('press_key', 'tab, ${HYPERSBI2 Variables:stop_market_order_tab_presses}'),
+    ('press_key', 'space'),     # Press the button.
 
     # Speak to confirm the placement of the long stop market order.
     ('speak_text', 'Long stop market order.'),
@@ -869,4 +871,20 @@ watchlists_list = 1622, 41
 watchlists_second_watchlist = 41, 115
 watchlists_tile = 1682, 41
 watchlists_time_frame = 611, 89
+```
+
+### Variables
+
+Variables define configurable values used by commands in this configuration
+file.
+
+The `limit_order_tab_presses` and `stop_market_order_tab_presses` variables
+allow the number of `Tab` key presses required to focus the order button to be
+adjusted for different margin trading types in Hyper SBI 2.
+
+```ini
+[HYPERSBI2 Variables]
+trading_password = TRADING_PASSWORD
+limit_order_tab_presses = 10
+stop_market_order_tab_presses = 3
 ```

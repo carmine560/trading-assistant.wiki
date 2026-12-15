@@ -735,8 +735,8 @@ speak_minutes_since_hour = [
         ('speak_minutes_since_hour',)])]
 
 [HYPERSBI2 Schedules]
-# Trigger the 'speak_seconds_until_open' action at 08:57:00.
-speak_180_seconds_until_open = ('08:57:00', 'speak_seconds_until_open')
+# Trigger the 'speak_seconds_until_open' action at 08:54:00.
+speak_360_seconds_until_open = ('08:54:00', 'speak_seconds_until_open')
 # Trigger the 'speak_seconds_until_open' action at 08:59:00.
 speak_60_seconds_until_open = ('08:59:00', 'speak_seconds_until_open')
 # Trigger the 'speak_seconds_until_open' action at 08:59:30.
